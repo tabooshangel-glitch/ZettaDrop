@@ -10500,17 +10500,42 @@ async function startSaturnRound() {
         saturnPlayer.visible = true;
     }
 
+
     saturnAttemptConsumed = true;
 
     saturnPaused = false;
 
-    saturnRunning = true;
+    saturnRunning = false;
 
     saturnPointerActive = false;
 
     // RESET WORLD
 
-    initializeSaturnTrack();
+    try {
+
+        initializeSaturnTrack();
+
+    } catch (error) {
+
+        console.error(
+            'SATURN TRACK INITIALIZATION FAILED:',
+            error
+        );
+
+        alert(
+            'SATURN TRACK ERROR\n\n' +
+            error.message
+        );
+
+        saturnRunning = false;
+
+        return;
+    }
+
+    // CONFIRM GAME START
+
+    saturnRunning = true;
+
 
     // RESET HUD
 
