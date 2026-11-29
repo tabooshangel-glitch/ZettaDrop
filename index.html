@@ -8353,17 +8353,16 @@ function updateSaturnPlayer(delta) {
 // =============================================
 
 
+
 function updateSaturnCamera(delta) {
 
     if (!saturnCamera || !saturnPlayer) return;
 
-    // =====================================
     // CAMERA FOLLOW TARGET
-    // =====================================
 
     const cameraTargetX =
         saturnPlayer.position.x * 0.42 -
-        saturnPlayerVelocityX * 0.12;
+        saturnVelocityX * 0.12;
 
     const cameraTargetY =
         4.2 + saturnPlayer.position.y * 0.28;
@@ -8375,9 +8374,7 @@ function updateSaturnCamera(delta) {
         1
     );
 
-    // =====================================
     // SMOOTH CAMERA MOVEMENT
-    // =====================================
 
     saturnCamera.position.x += (
         cameraTargetX - saturnCamera.position.x
@@ -8391,9 +8388,7 @@ function updateSaturnCamera(delta) {
         cameraTargetZ - saturnCamera.position.z
     ) * smoothness;
 
-    // =====================================
     // CINEMATIC CAMERA FOCUS
-    // =====================================
 
     const lookTarget = new THREE.Vector3(
         saturnPlayer.position.x * 0.18,
@@ -8403,12 +8398,10 @@ function updateSaturnCamera(delta) {
 
     saturnCamera.lookAt(lookTarget);
 
-    // =====================================
     // SUBTLE CAMERA BANKING
-    // =====================================
 
     const targetBank = THREE.MathUtils.clamp(
-        -saturnPlayerVelocityX * 0.012,
+        -saturnVelocityX * 0.012,
         -0.045,
         0.045
     );
@@ -8417,6 +8410,7 @@ function updateSaturnCamera(delta) {
         targetBank - saturnCamera.rotation.z
     ) * Math.min(delta * 2, 1);
 }
+
 
 
 // =============================================
@@ -9498,11 +9492,11 @@ function initializeSaturnTrack() {
         saturnPlayer.userData.controlY = 0;
     }
 
-    saturnPlayerTargetX = 0;
-    saturnPlayerTargetY = 0;
+    saturnTargetX = 0;
+    saturnTargetY = 0;
 
-    saturnPlayerVelocityX = 0;
-    saturnPlayerVelocityY = 0;
+    saturnVelocityX = 0;
+    saturnVelocityY = 0;
 
     saturnGameSpeed = 12;
 
@@ -9513,119 +9507,188 @@ function initializeSaturnTrack() {
 // ⏱️ SATURN - MAIN GAME LOOP
 // =============================================
 
+
 function animateSaturn(timestamp) {
 
     if (!saturnRunning || saturnPaused) return;
 
-    saturnAnimationId = requestAnimationFrame(
-        animateSaturn
-    );
+    let currentStage = 'FRAME START';
 
-    if (!saturnLastTime) {
-        saturnLastTime = timestamp;
-    }
+    try {
 
-    const delta = Math.min(
-        (timestamp - saturnLastTime) / 1000,
-        0.05
-    );
+        if (!saturnLastTime) {
+            saturnLastTime = timestamp;
+        }
 
-    saturnLastTime = timestamp;
-
-    if (delta <= 0) return;
-
-    // UPDATE GAME TIME
-
-    saturnTime = Math.max(
-        0,
-        saturnTime - delta
-    );
-
-    // UPDATE WORLD
-
-    updateSaturnWorld(delta);
-
-    // UPDATE PLAYER
-
-    updateSaturnPlayer(delta);
-
-    // UPDATE CAMERA
-
-    updateSaturnCamera(delta);
-
-    // UPDATE CRYSTALS
-
-    updateSaturnCrystals(delta);
-
-    // SPAWN OBSTACLES AND METEORS
-
-    updateSaturnObstacleSpawning(delta);
-
-    // UPDATE OBSTACLES
-
-    updateSaturnObstacles(delta);
-
-    // SPAWN CRYSTALS
-
-    saturnCrystalTimer += delta;
-
-    if (saturnCrystalTimer >= 3.2) {
-
-        saturnCrystalTimer = 0;
-
-        spawnSaturnCrystalGroup();
-    }
-
-    // UPDATE HUD
-
-    const timerElement = document.getElementById(
-        'saturn-timer'
-    );
-
-    if (timerElement) {
-
-        timerElement.textContent = Math.ceil(
-            saturnTime
+        const delta = Math.min(
+            (timestamp - saturnLastTime) / 1000,
+            0.05
         );
-    }
 
-    // CHECK PHASE TRANSITION
+        saturnLastTime = timestamp;
 
-    if (
-        saturnTime <= 30 &&
-        !saturnMeteorWarningShown
-    ) {
+        if (delta <= 0) {
 
-        saturnPhase = 2;
+            saturnAnimationId = requestAnimationFrame(
+                animateSaturn
+            );
 
-        saturnMeteorWarningShown = true;
+            return;
+        }
 
-        saturnMeteorTimer = 0;
+        // UPDATE GAME TIME
 
-        showSaturnMeteorWarning();
+        currentStage = 'GAME TIMER';
 
-        updateSaturnMusic();
-    }
+        saturnTime = Math.max(
+            0,
+            saturnTime - delta
+        );
 
-    // FINISH AT ZERO
+        // UPDATE WORLD
 
-    if (saturnTime <= 0) {
+        currentStage = 'WORLD UPDATE';
 
-        finishSaturnGame(true);
+        updateSaturnWorld(delta);
 
-        return;
-    }
+        // UPDATE PLAYER
 
-    // RENDER
+        currentStage = 'PLAYER UPDATE';
 
-    if (saturnRenderer && saturnScene && saturnCamera) {
+        updateSaturnPlayer(delta);
 
-        saturnRenderer.render(
-            saturnScene,
+        // UPDATE CAMERA
+
+        currentStage = 'CAMERA UPDATE';
+
+        updateSaturnCamera(delta);
+
+        // UPDATE CRYSTALS
+
+        currentStage = 'CRYSTAL UPDATE';
+
+        updateSaturnCrystals(delta);
+
+        // SPAWN OBSTACLES
+
+        currentStage = 'OBSTACLE SPAWNING';
+
+        updateSaturnObstacleSpawning(delta);
+
+        // UPDATE OBSTACLES
+
+        currentStage = 'OBSTACLE UPDATE';
+
+        updateSaturnObstacles(delta);
+
+        // SPAWN CRYSTAL GROUPS
+
+        currentStage = 'CRYSTAL SPAWNING';
+
+        saturnCrystalTimer += delta;
+
+        if (saturnCrystalTimer >= 3.2) {
+
+            saturnCrystalTimer = 0;
+
+            spawnSaturnCrystalGroup();
+        }
+
+        // UPDATE HUD
+
+        currentStage = 'HUD UPDATE';
+
+        const timerElement = document.getElementById(
+            'saturn-timer'
+        );
+
+        if (timerElement) {
+
+            timerElement.textContent = Math.ceil(
+                saturnTime
+            );
+        }
+
+        // PHASE TRANSITION
+
+        currentStage = 'PHASE TRANSITION';
+
+        if (
+            saturnTime <= 30 &&
+            !saturnMeteorWarningShown
+        ) {
+
+            saturnPhase = 2;
+
+            saturnMeteorWarningShown = true;
+
+            saturnMeteorTimer = 0;
+
+            showSaturnMeteorWarning();
+
+            updateSaturnMusic();
+        }
+
+        // GAME FINISH
+
+        currentStage = 'GAME FINISH';
+
+        if (saturnTime <= 0) {
+
+            finishSaturnGame(true);
+
+            return;
+        }
+
+        // RENDER SCENE
+
+        currentStage = 'SCENE RENDER';
+
+        if (
+            saturnRenderer &&
+            saturnScene &&
             saturnCamera
+        ) {
+
+            saturnRenderer.render(
+                saturnScene,
+                saturnCamera
+            );
+
+        } else {
+
+            throw new Error(
+                'Renderer, scene, or camera is missing.'
+            );
+        }
+
+        // NEXT FRAME
+
+        saturnAnimationId = requestAnimationFrame(
+            animateSaturn
+        );
+
+    } catch (error) {
+
+        console.error(
+            'SATURN GAME ERROR:',
+            currentStage,
+            error
+        );
+
+        saturnRunning = false;
+
+        saturnAnimationId = null;
+
+        alert(
+            'SATURN ERROR\n\n' +
+            'Stage: ' + currentStage +
+            '\n\n' +
+            'Details: ' + error.message
         );
     }
 }
+
 
 
 // =============================================
