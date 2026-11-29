@@ -9510,7 +9510,24 @@ function initializeSaturnTrack() {
 
 function animateSaturn(timestamp) {
 
-    if (!saturnRunning || saturnPaused) return;
+    if (!saturnRunning || saturnPaused) {
+
+    console.error(
+        'SATURN LOOP BLOCKED',
+        {
+            running: saturnRunning,
+            paused: saturnPaused
+        }
+    );
+
+    alert(
+        'SATURN LOOP BLOCKED\n\n' +
+        'Running: ' + saturnRunning +
+        '\nPaused: ' + saturnPaused
+    );
+
+    return;
+}
 
     let currentStage = 'FRAME START';
 
