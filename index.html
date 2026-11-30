@@ -7587,8 +7587,8 @@ function createSaturnTrack() {
             0.65 * Math.sin(angle * 2);
 
         const trackY =
-            0.55 * Math.sin(angle + 0.65) +
-            0.18 * Math.sin(angle * 2);
+            1.8 * Math.sin(angle * 2 + 0.65) +
+            0.65 * Math.sin(angle * 4);
 
         const curveX =
             curveFrequency * (
@@ -7598,8 +7598,8 @@ function createSaturnTrack() {
 
         const curveY =
             curveFrequency * (
-                0.55 * Math.cos(angle + 0.65) +
-                0.36 * Math.cos(angle * 2)
+                3.6 * Math.cos(angle * 2 + 0.65) +
+                2.6 * Math.cos(angle * 4)
             );
 
         segment.position.set(
@@ -7825,15 +7825,15 @@ function createSaturnTrack() {
 
                 const ring = new THREE.Mesh(
                     new THREE.TorusGeometry(
-                        3.1 + index * 0.12,
-                        0.045,
-                        10,
-                        72
+                        4.2 + index * 0.12,
+                        0.07,
+                        12,
+                        96
                     ),
                     new THREE.MeshStandardMaterial({
                         color: color,
                         emissive: color,
-                        emissiveIntensity: 1.8,
+                        emissiveIntensity: 2.5,
                         metalness: 0.4,
                         roughness: 0.2
                     })
@@ -8468,47 +8468,49 @@ function createSaturnCrystal(type, x, y, z) {
 
     crystal.add(glow);
 
+
     // LETTER S OR H
 
     const letterCanvas = document.createElement('canvas');
 
-    letterCanvas.width = 128;
-    letterCanvas.height = 128;
+    letterCanvas.width = 256;
+    letterCanvas.height = 256;
 
     const context = letterCanvas.getContext('2d');
 
-    context.clearRect(0, 0, 128, 128);
+    context.fillStyle = '#10152d';
+    context.beginPath();
+    context.arc(128, 128, 112, 0, Math.PI * 2);
+    context.fill();
 
-    context.font = '900 88px Arial';
+    context.font = '900 176px Arial';
     context.textAlign = 'center';
     context.textBaseline = 'middle';
 
-    context.shadowColor = '#ffffff';
-    context.shadowBlur = 15;
-
     context.fillStyle = '#ffffff';
 
-    context.fillText(
-        type,
-        64,
-        67
-    );
+    context.strokeStyle = '#10152d';
+    context.lineWidth = 9;
+
+    context.strokeText(type, 128, 135);
+    context.fillText(type, 128, 135);
 
     const letterTexture = new THREE.CanvasTexture(
         letterCanvas
     );
 
+    letterTexture.colorSpace = THREE.SRGBColorSpace;
+
     const letter = new THREE.Mesh(
-        new THREE.PlaneGeometry(0.42, 0.42),
+        new THREE.PlaneGeometry(0.62, 0.62),
         new THREE.MeshBasicMaterial({
             map: letterTexture,
-            transparent: true,
             side: THREE.DoubleSide,
-            depthWrite: false
+            toneMapped: false
         })
     );
 
-    letter.position.z = 0.3;
+    letter.position.set(0, 0, 0.34);
 
     crystal.add(letter);
 
@@ -8797,36 +8799,52 @@ function createSaturnObstacle() {
 
     }
 
-    // ENERGY CRYSTAL BARRIER
+    // COSMIC ENERGY CORE
 
     else if (type === 1) {
 
-        const geometry = new THREE.OctahedronGeometry(
+        const geometry = new THREE.DodecahedronGeometry(
             0.95,
             0
         );
 
         const material = new THREE.MeshStandardMaterial({
-            color: 0x45dfff,
-            emissive: 0x087dff,
-            emissiveIntensity: 1.1,
+            color: 0xe65b3f,
+            emissive: 0x42140c,
+            emissiveIntensity: 0.18,
             metalness: 0.35,
-            roughness: 0.25
+            roughness: 0.48
         });
 
-        const crystal = new THREE.Mesh(
+        const core = new THREE.Mesh(
             geometry,
             material
         );
 
-        crystal.scale.set(
-            1.2,
-            1.3,
-            0.7
+        core.scale.set(
+            1.15,
+            0.9,
+            1.1
         );
 
-        obstacle.add(crystal);
+        obstacle.add(core);
 
+        const detail = new THREE.Mesh(
+            new THREE.SphereGeometry(
+                0.28,
+                16,
+                16
+            ),
+            new THREE.MeshStandardMaterial({
+                color: 0xffb347,
+                emissive: 0x5c2608,
+                emissiveIntensity: 0.15,
+                metalness: 0.25,
+                roughness: 0.4
+            })
+        );
+
+        obstacle.add(detail);
     }
 
     // ENERGY RING
@@ -8884,6 +8902,7 @@ function createSaturnObstacle() {
 // =============================================
 
 
+
 function createSaturnMeteor() {
 
     const meteor = new THREE.Group();
@@ -8905,10 +8924,10 @@ function createSaturnMeteor() {
         Math.random() * 0.5;
 
     const colors = [
-        0xff8a35,
-        0xffd447,
-        0xff55a8,
-        0xa56bff
+        0xff6a18,
+        0xffc21c,
+        0xff2878,
+        0x873cff
     ];
 
     const color = colors[
@@ -8918,16 +8937,16 @@ function createSaturnMeteor() {
     // METEOR BODY
 
     const bodyGeometry = new THREE.IcosahedronGeometry(
-        0.65 + Math.random() * 0.2,
+        0.78 + Math.random() * 0.18,
         1
     );
 
     const bodyMaterial = new THREE.MeshStandardMaterial({
         color: color,
         emissive: color,
-        emissiveIntensity: 0.75,
-        roughness: 0.45,
-        metalness: 0.25
+        emissiveIntensity: 0.25,
+        roughness: 0.62,
+        metalness: 0.18
     });
 
     const body = new THREE.Mesh(
@@ -8940,16 +8959,15 @@ function createSaturnMeteor() {
     // METEOR TRAIL
 
     const trailGeometry = new THREE.ConeGeometry(
-        0.48,
-        2.6,
-        12
+        0.42,
+        2.8,
+        16
     );
 
     const trailMaterial = new THREE.MeshBasicMaterial({
         color: color,
-        transparent: true,
-        opacity: 0.55,
-        depthWrite: false
+        depthWrite: true,
+        toneMapped: false
     });
 
     const trail = new THREE.Mesh(
@@ -8966,15 +8984,13 @@ function createSaturnMeteor() {
 
     const glow = new THREE.Mesh(
         new THREE.SphereGeometry(
-            1,
+            1.05,
             20,
             20
         ),
         new THREE.MeshBasicMaterial({
             color: color,
-            transparent: true,
-            opacity: 0.12,
-            depthWrite: false
+            toneMapped: false
         })
     );
 
@@ -10918,11 +10934,12 @@ function createSaturnVictoryPlanets() {
     const planets = [];
 
     const planetData = [
-        { color: 0x35dfff, size: 1.15, x: -4.2 },
-        { color: 0xb16aff, size: 1.45, x: -2.1 },
-        { color: 0xffa45b, size: 1.2, x: 0 },
-        { color: 0x62e6b5, size: 1.5, x: 2.2 },
-        { color: 0xff70b8, size: 1.1, x: 4.3 }
+        { color: 0x35dfff, size: 0.95, x: -5.5 },
+        { color: 0xb16aff, size: 1.1, x: -3.3 },
+        { color: 0xffa45b, size: 0.9, x: -1.1 },
+        { color: 0x62e6b5, size: 1.05, x: 1.1 },
+        { color: 0xff70b8, size: 0.9, x: 3.3 },
+        { color: 0xe5a84b, size: 1.15, x: 5.5, hasRings: true }
     ];
 
     planetData.forEach((data, index) => {
@@ -10940,27 +10957,29 @@ function createSaturnVictoryPlanets() {
                 roughness: 0.55,
                 metalness: 0.2,
                 emissive: data.color,
-                emissiveIntensity: 0.35
+                emissiveIntensity: 0.25
             })
         );
 
         planet.add(body);
 
-        // PLANET RING
+        // SATURN RINGS
 
-        if (index === 1 || index === 3) {
+        if (data.hasRings) {
 
             const ring = new THREE.Mesh(
                 new THREE.TorusGeometry(
-                    data.size * 1.5,
-                    0.07,
-                    10,
-                    80
+                    data.size * 1.65,
+                    0.11,
+                    12,
+                    96
                 ),
                 new THREE.MeshStandardMaterial({
-                    color: 0xffd17a,
-                    emissive: 0xffa94d,
-                    emissiveIntensity: 0.8
+                    color: 0xe5b96b,
+                    emissive: 0x65451c,
+                    emissiveIntensity: 0.2,
+                    metalness: 0.35,
+                    roughness: 0.55
                 })
             );
 
@@ -10982,7 +11001,6 @@ function createSaturnVictoryPlanets() {
 
     return planets;
 }
-
 
 // =============================================
 // 🎆 SATURN - COSMIC FIREWORKS
@@ -11052,198 +11070,279 @@ function createSaturnFirework() {
 }
 
 
-// =============================================
-// 🎇 SATURN - VICTORY CELEBRATION
-// =============================================
 
 function startSaturnVictorySequence() {
 
-    if (!saturnPlayer) {
-
+    if (
+        !saturnScene ||
+        !saturnRenderer ||
+        !saturnCamera ||
+        !saturnPlayer
+    ) {
         showSaturnResult(true);
-
         return;
     }
 
-    // RESET VICTORY OBJECTS
+    // STOP PREVIOUS VICTORY ANIMATION
 
-    saturnVictoryPlanets = createSaturnVictoryPlanets();
+    if (saturnVictoryAnimationId) {
 
-    saturnVictoryFireworks = [];
+        cancelAnimationFrame(
+            saturnVictoryAnimationId
+        );
+
+        saturnVictoryAnimationId = null;
+    }
+
+    // CREATE VICTORY PLANETS
+
+    const victoryPlanets =
+        createSaturnVictoryPlanets();
+
+    // MOVE PLANETS INTO A CLEAR VIEW
+
+    victoryPlanets.forEach((planet, index) => {
+
+        planet.position.y = 1.5;
+
+        planet.position.z = -12;
+
+        planet.rotation.y = index * 0.35;
+    });
+
+    // RESET PLAYER SATURN
+
+    saturnPlayer.visible = true;
+
+    saturnPlayer.position.set(
+        0,
+        -0.4,
+        -6
+    );
+
+    saturnPlayer.rotation.set(
+        0,
+        0,
+        0
+    );
+
+    saturnPlayer.scale.setScalar(1.15);
+
+    // VICTORY CAMERA
+
+    saturnCamera.position.set(
+        0,
+        5,
+        18
+    );
+
+    saturnCamera.lookAt(
+        0,
+        0.5,
+        -11
+    );
+
+    // FIREWORKS STORAGE
+
+    const victoryFireworks = [];
+
+    let lastFireworkTime = 0;
+
+    let previousTime = 0;
 
     const startTime = performance.now();
 
-    const startPosition = saturnPlayer.position.clone();
+    // CLEANUP FUNCTION
 
-    const targetPosition = new THREE.Vector3(
-        0,
-        -1.4,
-        -7
-    );
+    function cleanupVictoryObjects() {
+
+        victoryPlanets.forEach(planet => {
+
+            saturnScene.remove(planet);
+
+            planet.traverse(object => {
+
+                if (object.geometry) {
+                    object.geometry.dispose();
+                }
+
+                if (object.material) {
+
+                    if (Array.isArray(object.material)) {
+
+                        object.material.forEach(material => {
+                            material.dispose();
+                        });
+
+                    } else {
+
+                        object.material.dispose();
+                    }
+                }
+            });
+        });
+
+        victoryFireworks.forEach(item => {
+
+            saturnScene.remove(item.group);
+
+            if (item.group.children.length > 0) {
+
+                item.group.children[0].geometry.dispose();
+            }
+
+            item.group.children.forEach(particle => {
+
+                if (particle.material) {
+                    particle.material.dispose();
+                }
+            });
+        });
+
+        victoryFireworks.length = 0;
+    }
+
+    // VICTORY ANIMATION
 
     function victoryFrame(timestamp) {
 
-        if (!saturnScene || !saturnRenderer) return;
+        if (
+            !saturnScene ||
+            !saturnRenderer ||
+            !saturnCamera
+        ) {
+            cleanupVictoryObjects();
 
-        const elapsed = (timestamp - startTime) / 1000;
+            saturnVictoryAnimationId = null;
 
-        const progress = Math.min(elapsed / 4, 1);
+            showSaturnResult(true);
 
-        const smoothProgress =
-            progress * progress * (3 - 2 * progress);
+            return;
+        }
 
-        // SATURN APPROACHES THE PLANETS
+        const elapsed =
+            (timestamp - startTime) / 1000;
 
-        saturnPlayer.position.lerpVectors(
-            startPosition,
-            targetPosition,
-            smoothProgress
-        );
+        const delta = previousTime
+            ? Math.min(
+                (timestamp - previousTime) / 1000,
+                0.05
+            )
+            : 0.016;
 
-        saturnPlayer.rotation.z *= 0.94;
-        saturnPlayer.rotation.x *= 0.94;
-        saturnPlayer.rotation.y += 0.012;
+        previousTime = timestamp;
 
-        // PLANETS GENTLY FLOAT
+        // KEEP PLAYER VISIBLE
 
-        saturnVictoryPlanets.forEach((planet, index) => {
+        saturnPlayer.visible = true;
+
+        // PLAYER ROTATION
+
+        saturnPlayer.rotation.y += delta * 0.35;
+
+        saturnPlayer.rotation.z =
+            Math.sin(timestamp * 0.0008) * 0.035;
+
+        // PLANETS MOVEMENT
+
+        victoryPlanets.forEach((planet, index) => {
 
             planet.position.y =
-                -1.4 +
-                Math.sin(timestamp * 0.0015 + index) * 0.18;
+                1.5 +
+                Math.sin(
+                    timestamp * 0.0015 + index
+                ) * 0.18;
 
-            planet.rotation.y += 0.004;
+            planet.rotation.y += delta * 0.18;
         });
 
-        // CAMERA MOVEMENT
+        // SPAWN FIREWORKS
 
-        saturnCamera.position.x +=
-            (0 - saturnCamera.position.x) * 0.025;
+        if (
+            elapsed < 5.5 &&
+            elapsed - lastFireworkTime > 0.38
+        ) {
 
-        saturnCamera.position.y +=
-            (2.8 - saturnCamera.position.y) * 0.025;
+            lastFireworkTime = elapsed;
 
-        saturnCamera.position.z +=
-            (12 - saturnCamera.position.z) * 0.025;
+            const firework = createSaturnFirework();
 
-        saturnCamera.lookAt(0, -0.5, -9);
-
-        // FIREWORKS
-
-        if (elapsed < 4.5 && Math.random() < 0.18) {
-
-            saturnVictoryFireworks.push({
-                object: createSaturnFirework(),
+            victoryFireworks.push({
+                group: firework,
                 age: 0
             });
         }
 
-        saturnVictoryFireworks.forEach(firework => {
-
-            firework.age += 0.016;
-
-            firework.object.children.forEach(particle => {
-
-                const velocity = particle.userData.velocity;
-
-                particle.position.addScaledVector(
-                    velocity,
-                    0.016
-                );
-
-                velocity.y -= 0.035;
-
-                particle.material.opacity = Math.max(
-                    0,
-                    1 - firework.age / 1.8
-                );
-
-                particle.material.transparent = true;
-            });
-        });
-
-        // REMOVE OLD FIREWORKS
+        // UPDATE FIREWORK PARTICLES
 
         for (
-            let i = saturnVictoryFireworks.length - 1;
+            let i = victoryFireworks.length - 1;
             i >= 0;
             i--
         ) {
 
-            const firework = saturnVictoryFireworks[i];
+            const item = victoryFireworks[i];
 
-            if (firework.age >= 1.8) {
+            item.age += delta;
 
-                saturnScene.remove(firework.object);
+            item.group.children.forEach(particle => {
 
-                if (firework.object.children.length > 0) {
+                const velocity =
+                    particle.userData.velocity;
 
-                    firework.object.children[0].geometry.dispose();
+                if (!velocity) return;
+
+                velocity.y -= 2.2 * delta;
+
+                particle.position.addScaledVector(
+                    velocity,
+                    delta
+                );
+            });
+
+            // REMOVE OLD FIREWORKS
+
+            if (item.age > 1.8) {
+
+                saturnScene.remove(item.group);
+
+                if (item.group.children.length > 0) {
+
+                    item.group.children[0].geometry.dispose();
                 }
 
-                firework.object.children.forEach(particle => {
+                item.group.children.forEach(particle => {
 
-                    particle.material.dispose();
+                    if (particle.material) {
+                        particle.material.dispose();
+                    }
                 });
 
-                saturnVictoryFireworks.splice(i, 1);
+                victoryFireworks.splice(i, 1);
             }
         }
+
+        // RENDER VICTORY SCENE
 
         saturnRenderer.render(
             saturnScene,
             saturnCamera
         );
 
-        if (elapsed < 5.2) {
+        // END VICTORY
+
+        if (elapsed < 7) {
 
             saturnVictoryAnimationId =
                 requestAnimationFrame(victoryFrame);
 
         } else {
 
-            // REMOVE VICTORY PLANETS
-
-            saturnVictoryPlanets.forEach(planet => {
-
-                saturnScene.remove(planet);
-
-                planet.traverse(object => {
-
-                    if (object.geometry) {
-                        object.geometry.dispose();
-                    }
-
-                    if (object.material) {
-
-                        if (Array.isArray(object.material)) {
-                            object.material.forEach(material => {
-                                material.dispose();
-                            });
-                        } else {
-                            object.material.dispose();
-                        }
-                    }
-                });
-            });
-
-            saturnVictoryPlanets = [];
-
-            // REMOVE REMAINING FIREWORKS
-
-            saturnVictoryFireworks.forEach(firework => {
-
-                saturnScene.remove(firework.object);
-
-                firework.object.children.forEach(particle => {
-
-                    particle.material.dispose();
-                });
-            });
-
-            saturnVictoryFireworks = [];
+            cleanupVictoryObjects();
 
             saturnVictoryAnimationId = null;
+
+            saturnPlayer.scale.setScalar(1);
 
             showSaturnResult(true);
         }
@@ -11252,6 +11351,14 @@ function startSaturnVictorySequence() {
     saturnVictoryAnimationId =
         requestAnimationFrame(victoryFrame);
 }
+
+
+
+// =============================================
+// 🎇 SATURN - VICTORY CELEBRATION
+// =============================================
+
+
 
 // =============================================
 // 🏆 SATURN - SHOW RESULT
