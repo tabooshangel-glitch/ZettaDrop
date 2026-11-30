@@ -10118,6 +10118,14 @@ function updateSaturnMusic() {
 
     saturnAmbienceNodes.forEach(master => {
 
+        if (
+            !master ||
+            !master.gain ||
+            typeof master.gain.setTargetAtTime !== 'function'
+        ) {
+            return;
+        }
+
         master.gain.setTargetAtTime(
             intensity,
             audio.currentTime,
