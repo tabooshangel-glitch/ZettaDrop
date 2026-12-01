@@ -8420,6 +8420,7 @@ function updateSaturnCamera(delta) {
 // =============================================
 
 
+
 function createSaturnCrystal(type, x, y, z) {
 
     const crystal = new THREE.Group();
@@ -8468,8 +8469,7 @@ function createSaturnCrystal(type, x, y, z) {
 
     crystal.add(glow);
 
-
-    // LETTER S OR H
+    // CRYSTAL LETTER
 
     const letterCanvas = document.createElement('canvas');
 
@@ -8478,22 +8478,35 @@ function createSaturnCrystal(type, x, y, z) {
 
     const context = letterCanvas.getContext('2d');
 
-    context.fillStyle = '#10152d';
-    context.beginPath();
-    context.arc(128, 128, 112, 0, Math.PI * 2);
-    context.fill();
+    context.clearRect(
+        0,
+        0,
+        256,
+        256
+    );
 
-    context.font = '900 176px Arial';
+    context.font = '900 190px Arial';
     context.textAlign = 'center';
     context.textBaseline = 'middle';
 
-    context.fillStyle = '#ffffff';
+    context.lineJoin = 'round';
 
     context.strokeStyle = '#10152d';
-    context.lineWidth = 9;
+    context.lineWidth = 15;
 
-    context.strokeText(type, 128, 135);
-    context.fillText(type, 128, 135);
+    context.strokeText(
+        type,
+        128,
+        133
+    );
+
+    context.fillStyle = '#ffffff';
+
+    context.fillText(
+        type,
+        128,
+        133
+    );
 
     const letterTexture = new THREE.CanvasTexture(
         letterCanvas
@@ -8502,15 +8515,21 @@ function createSaturnCrystal(type, x, y, z) {
     letterTexture.colorSpace = THREE.SRGBColorSpace;
 
     const letter = new THREE.Mesh(
-        new THREE.PlaneGeometry(0.62, 0.62),
+        new THREE.PlaneGeometry(0.48, 0.48),
         new THREE.MeshBasicMaterial({
             map: letterTexture,
+            transparent: true,
             side: THREE.DoubleSide,
+            depthWrite: false,
             toneMapped: false
         })
     );
 
-    letter.position.set(0, 0, 0.34);
+    letter.position.set(
+        0,
+        0,
+        0.29
+    );
 
     crystal.add(letter);
 
@@ -8903,13 +8922,12 @@ function createSaturnObstacle() {
 
 
 
+
 function createSaturnMeteor() {
 
     const meteor = new THREE.Group();
 
     const spawnZ = -95;
-
-    // GET ROAD POSITION
 
     const roadPosition = getSaturnRoadPosition(
         spawnZ
@@ -8924,79 +8942,99 @@ function createSaturnMeteor() {
         Math.random() * 0.5;
 
     const colors = [
-        0xff6a18,
-        0xffc21c,
-        0xff2878,
-        0x873cff
+        0x25d9d0,
+        0x9860ed,
+        0xff8247,
+        0xf05b9d,
+        0xe9bd58,
+        0x438fe8,
+        0x70d68b,
+        0xd47ae8
     ];
 
-    const color = colors[
-        Math.floor(Math.random() * colors.length)
-    ];
+    const rockCount = 12;
 
-    // METEOR BODY
+    const radiusX = 1.55;
+    const radiusY = 1.2;
 
-    const bodyGeometry = new THREE.IcosahedronGeometry(
-        0.78 + Math.random() * 0.18,
-        1
-    );
+    for (let i = 0; i < rockCount; i++) {
 
-    const bodyMaterial = new THREE.MeshStandardMaterial({
-        color: color,
-        emissive: color,
-        emissiveIntensity: 0.25,
-        roughness: 0.62,
-        metalness: 0.18
-    });
+        const angle =
+            (i / rockCount) * Math.PI * 2 +
+            (Math.random() - 0.5) * 0.22;
 
-    const body = new THREE.Mesh(
-        bodyGeometry,
-        bodyMaterial
-    );
+        const size =
+            0.32 + Math.random() * 0.19;
 
-    meteor.add(body);
+        const geometry = new THREE.IcosahedronGeometry(
+            1,
+            1
+        );
 
-    // METEOR TRAIL
+        const positions =
+            geometry.attributes.position;
 
-    const trailGeometry = new THREE.ConeGeometry(
-        0.42,
-        2.8,
-        16
-    );
+        for (
+            let vertex = 0;
+            vertex < positions.count;
+            vertex++
+        ) {
 
-    const trailMaterial = new THREE.MeshBasicMaterial({
-        color: color,
-        depthWrite: true,
-        toneMapped: false
-    });
+            const distortion =
+                0.78 + Math.random() * 0.42;
 
-    const trail = new THREE.Mesh(
-        trailGeometry,
-        trailMaterial
-    );
+            positions.setXYZ(
+                vertex,
+                positions.getX(vertex) * distortion,
+                positions.getY(vertex) * distortion,
+                positions.getZ(vertex) * distortion
+            );
+        }
 
-    trail.rotation.x = -Math.PI / 2;
-    trail.position.z = -1.5;
+        geometry.computeVertexNormals();
 
-    meteor.add(trail);
+        const color = colors[
+            Math.floor(Math.random() * colors.length)
+        ];
 
-    // OUTER GLOW
-
-    const glow = new THREE.Mesh(
-        new THREE.SphereGeometry(
-            1.05,
-            20,
-            20
-        ),
-        new THREE.MeshBasicMaterial({
+        const material = new THREE.MeshStandardMaterial({
             color: color,
-            toneMapped: false
-        })
-    );
+            roughness: 0.82,
+            metalness: 0.12,
+            flatShading: true
+        });
 
-    meteor.add(glow);
+        const rock = new THREE.Mesh(
+            geometry,
+            material
+        );
 
-    // POSITION ON TRACK
+        rock.scale.set(
+            size * 1.15,
+            size * 0.9,
+            size * 0.8
+        );
+
+        rock.position.set(
+            Math.cos(angle) * (
+                radiusX + (Math.random() - 0.5) * 0.2
+            ),
+            Math.sin(angle) * (
+                radiusY + (Math.random() - 0.5) * 0.18
+            ),
+            (Math.random() - 0.5) * 0.3
+        );
+
+        rock.rotation.set(
+            Math.random() * Math.PI,
+            Math.random() * Math.PI,
+            Math.random() * Math.PI
+        );
+
+        rock.userData.hitRadius = size * 0.8;
+
+        meteor.add(rock);
+    }
 
     meteor.position.set(
         roadPosition.x + laneOffset,
@@ -9006,8 +9044,10 @@ function createSaturnMeteor() {
 
     meteor.userData.type = 'meteor';
 
+    meteor.userData.isMeteorRing = true;
+
     meteor.userData.rotationSpeed =
-        1 + Math.random() * 2;
+        0.35 + Math.random() * 0.45;
 
     meteor.userData.hitRadius = 1.2;
 
@@ -9020,6 +9060,7 @@ function createSaturnMeteor() {
 
     saturnMeteors.push(meteor);
 }
+
 
 
 
@@ -9063,6 +9104,7 @@ function updateSaturnObstacleSpawning(delta) {
 // =============================================
 // 💥 SATURN - UPDATE OBSTACLES AND METEORS
 // =============================================
+
 
 
 function updateSaturnObstacles(delta) {
@@ -9136,35 +9178,95 @@ function updateSaturnObstacles(delta) {
             !obstacle.userData.passed
         ) {
 
-            const dx =
-                obstacle.position.x -
-                saturnPlayer.position.x;
-
-            const dy =
-                obstacle.position.y -
-                saturnPlayer.position.y;
-
-            const dz =
-                obstacle.position.z -
-                saturnPlayer.position.z;
-
-            const distance = Math.sqrt(
-                dx * dx +
-                dy * dy +
-                dz * dz
-            );
-
-            const hitDistance =
-                obstacle.userData.hitRadius * 0.65;
-
-            const horizontalDistance = Math.sqrt(
-                dx * dx + dy * dy
-            );
+            let hasCollision = false;
 
             if (
-                Math.abs(dz) < hitDistance &&
-                horizontalDistance < hitDistance
+                isMeteor &&
+                obstacle.userData.isMeteorRing
             ) {
+
+                obstacle.updateMatrixWorld(true);
+
+                const rockWorldPosition =
+                    new THREE.Vector3();
+
+                // CHECK EACH ROCK IN THE RING
+
+                for (
+                    let rockIndex = 0;
+                    rockIndex < obstacle.children.length;
+                    rockIndex++
+                ) {
+
+                    const rock =
+                        obstacle.children[rockIndex];
+
+                    rock.getWorldPosition(
+                        rockWorldPosition
+                    );
+
+                    const dx =
+                        rockWorldPosition.x -
+                        saturnPlayer.position.x;
+
+                    const dy =
+                        rockWorldPosition.y -
+                        saturnPlayer.position.y;
+
+                    const dz =
+                        rockWorldPosition.z -
+                        saturnPlayer.position.z;
+
+                    const hitDistance =
+                        0.78 +
+                        (rock.userData.hitRadius || 0.3);
+
+                    const horizontalDistance = Math.sqrt(
+                        dx * dx + dy * dy
+                    );
+
+                    if (
+                        Math.abs(dz) < hitDistance &&
+                        horizontalDistance < hitDistance
+                    ) {
+
+                        hasCollision = true;
+
+                        break;
+                    }
+                }
+
+            } else {
+
+                const dx =
+                    obstacle.position.x -
+                    saturnPlayer.position.x;
+
+                const dy =
+                    obstacle.position.y -
+                    saturnPlayer.position.y;
+
+                const dz =
+                    obstacle.position.z -
+                    saturnPlayer.position.z;
+
+                const hitDistance =
+                    obstacle.userData.hitRadius * 0.65;
+
+                const horizontalDistance = Math.sqrt(
+                    dx * dx + dy * dy
+                );
+
+                if (
+                    Math.abs(dz) < hitDistance &&
+                    horizontalDistance < hitDistance
+                ) {
+
+                    hasCollision = true;
+                }
+            }
+
+            if (hasCollision) {
 
                 obstacle.userData.passed = true;
 
@@ -9203,6 +9305,7 @@ function updateSaturnObstacles(delta) {
         }
     }
 }
+
 
 
 
@@ -9526,26 +9629,14 @@ function initializeSaturnTrack() {
 // =============================================
 
 
+
 function animateSaturn(timestamp) {
 
+    // STOP IF GAME IS NOT ACTIVE
+
     if (!saturnRunning || saturnPaused) {
-
-    console.error(
-        'SATURN LOOP BLOCKED',
-        {
-            running: saturnRunning,
-            paused: saturnPaused
-        }
-    );
-
-    alert(
-        'SATURN LOOP BLOCKED\n\n' +
-        'Running: ' + saturnRunning +
-        '\nPaused: ' + saturnPaused
-    );
-
-    return;
-}
+        return;
+    }
 
     let currentStage = 'FRAME START';
 
@@ -9705,24 +9796,20 @@ function animateSaturn(timestamp) {
 
     } catch (error) {
 
+        // KEEP TECHNICAL DETAILS IN CONSOLE ONLY
+
         console.error(
             'SATURN GAME ERROR:',
             currentStage,
             error
         );
 
-        saturnRunning = false;
+        // RETURN TO ARCADE WITHOUT POPUPS
 
-        saturnAnimationId = null;
-
-        alert(
-            'SATURN ERROR\n\n' +
-            'Stage: ' + currentStage +
-            '\n\n' +
-            'Details: ' + error.message
-        );
+        exitSaturnGame();
     }
 }
+
 
 
 
@@ -10222,30 +10309,24 @@ function saturnStopMusic() {
 // =============================================
 
 
+
 function saturnPlayCollectSound() {
 
     if (!saturnSoundEnabled) return;
 
-    const notes = [
-        660,
+    saturnPlayTone(
         880,
-        1108.73,
-        1320
-    ];
+        0.16,
+        'sine',
+        0.11
+    );
 
-    notes.forEach((frequency, index) => {
-
-        setTimeout(() => {
-
-            saturnPlayTone(
-                frequency,
-                0.22,
-                'sine',
-                0.075
-            );
-
-        }, index * 65);
-    });
+    saturnPlayTone(
+        1320,
+        0.2,
+        'sine',
+        0.065
+    );
 }
 
 
@@ -10741,6 +10822,7 @@ function resumeSaturnGame() {
 // 🏆 SATURN - FINISH GAME
 // =============================================
 
+
 function finishSaturnGame(success) {
 
     if (!saturnRunning) return;
@@ -10786,9 +10868,10 @@ function finishSaturnGame(success) {
 
         saturnPlayCollisionSound();
 
-        showSaturnResult(false);
+        exitSaturnGame();
     }
 }
+
 
 // =============================================
 // ↩️ SATURN - EXIT TO ARCADE
@@ -11071,6 +11154,7 @@ function createSaturnFirework() {
 
 
 
+
 function startSaturnVictorySequence() {
 
     if (
@@ -11094,20 +11178,84 @@ function startSaturnVictorySequence() {
         saturnVictoryAnimationId = null;
     }
 
+    // CLEAN OLD GAMEPLAY SCENE
+
+    function removeAndDispose(objects) {
+
+        objects.forEach(object => {
+
+            saturnScene.remove(object);
+
+            object.traverse(child => {
+
+                if (child.geometry) {
+                    child.geometry.dispose();
+                }
+
+                if (child.material) {
+
+                    if (Array.isArray(child.material)) {
+
+                        child.material.forEach(material => {
+                            material.dispose();
+                        });
+
+                    } else {
+
+                        child.material.dispose();
+                    }
+                }
+            });
+        });
+
+        objects.length = 0;
+    }
+
+    // REMOVE TRACK AND PORTALS
+
+    removeAndDispose(saturnTrackSegments);
+
+    // REMOVE REMAINING METEORS
+
+    removeAndDispose(saturnMeteors);
+
+    // REMOVE REMAINING CRYSTALS
+
+    removeAndDispose(saturnCrystals);
+
     // CREATE VICTORY PLANETS
 
     const victoryPlanets =
         createSaturnVictoryPlanets();
 
-    // MOVE PLANETS INTO A CLEAR VIEW
+    // ARRANGE PLANETS IN A WIDE ARC
+
+    const planetPositions = [
+        { x: -5.2, y: 1.0 },
+        { x: -3.2, y: 1.8 },
+        { x: -1.1, y: 2.3 },
+        { x: 1.1, y: 2.3 },
+        { x: 3.2, y: 1.8 },
+        { x: 5.2, y: 1.0 }
+    ];
 
     victoryPlanets.forEach((planet, index) => {
 
-        planet.position.y = 1.5;
+        const position = planetPositions[index];
 
-        planet.position.z = -12;
+        planet.position.set(
+            position.x,
+            position.y,
+            -12
+        );
 
-        planet.rotation.y = index * 0.35;
+        planet.scale.setScalar(1.35);
+
+        planet.rotation.set(
+            0.15,
+            index * 0.35,
+            0
+        );
     });
 
     // RESET PLAYER SATURN
@@ -11116,8 +11264,8 @@ function startSaturnVictorySequence() {
 
     saturnPlayer.position.set(
         0,
-        -0.4,
-        -6
+        0.2,
+        -4
     );
 
     saturnPlayer.rotation.set(
@@ -11126,20 +11274,24 @@ function startSaturnVictorySequence() {
         0
     );
 
-    saturnPlayer.scale.setScalar(1.15);
+    saturnPlayer.scale.setScalar(1.4);
 
     // VICTORY CAMERA
 
     saturnCamera.position.set(
         0,
-        5,
-        18
+        4.5,
+        12
     );
+
+    saturnCamera.fov = 55;
+
+    saturnCamera.updateProjectionMatrix();
 
     saturnCamera.lookAt(
         0,
-        0.5,
-        -11
+        1.2,
+        -10
     );
 
     // FIREWORKS STORAGE
@@ -11248,7 +11400,7 @@ function startSaturnVictorySequence() {
         victoryPlanets.forEach((planet, index) => {
 
             planet.position.y =
-                1.5 +
+                planetPositions[index].y +
                 Math.sin(
                     timestamp * 0.0015 + index
                 ) * 0.18;
@@ -11259,7 +11411,7 @@ function startSaturnVictorySequence() {
         // SPAWN FIREWORKS
 
         if (
-            elapsed < 5.5 &&
+            elapsed < 10.2 &&
             elapsed - lastFireworkTime > 0.38
         ) {
 
@@ -11329,9 +11481,9 @@ function startSaturnVictorySequence() {
             saturnCamera
         );
 
-        // END VICTORY
+        // END VICTORY AFTER 12 SECONDS
 
-        if (elapsed < 7) {
+        if (elapsed < 12) {
 
             saturnVictoryAnimationId =
                 requestAnimationFrame(victoryFrame);
@@ -11351,6 +11503,7 @@ function startSaturnVictorySequence() {
     saturnVictoryAnimationId =
         requestAnimationFrame(victoryFrame);
 }
+
 
 
 
