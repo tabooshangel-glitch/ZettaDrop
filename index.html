@@ -8631,6 +8631,7 @@ function spawnSaturnCrystalGroup() {
 // ✨ SATURN - UPDATE CRYSTALS
 // =============================================
 
+
 function updateSaturnCrystals(delta) {
 
     for (
@@ -8640,6 +8641,10 @@ function updateSaturnCrystals(delta) {
     ) {
 
         const crystal = saturnCrystals[i];
+
+        if (!crystal || crystal.userData.collected) {
+            continue;
+        }
 
         // SAVE ORIGINAL TRACK OFFSETS
         if (
@@ -8683,14 +8688,10 @@ function updateSaturnCrystals(delta) {
 
         // ROTATE CRYSTAL
         crystal.rotation.y += delta * 1.5;
-
         crystal.rotation.x += delta * 0.5;
 
-        // COLLECT CRYSTAL
-        if (
-            saturnPlayer &&
-            !crystal.userData.collected
-        ) {
+        // BODY-ONLY COLLISION
+        if (saturnPlayer) {
 
             const dx =
                 crystal.position.x -
@@ -8704,15 +8705,19 @@ function updateSaturnCrystals(delta) {
                 crystal.position.z -
                 saturnPlayer.position.z;
 
-            const distance = Math.sqrt(
+            // Saturn body radius: 0.85
+            // Crystal body approximate radius: 0.42
+            const collisionRadius = 0.85 + 0.42;
+
+            const distanceSquared =
                 dx * dx +
                 dy * dy +
-                dz * dz
-            );
+                dz * dz;
 
-            if (distance < 1.45) {
-
-                crystal.userData.collected = true;
+            if (
+                distanceSquared <
+                collisionRadius * collisionRadius
+            ) {
 
                 collectSaturnCrystal(crystal);
 
@@ -8735,9 +8740,11 @@ function updateSaturnCrystals(delta) {
 }
 
 
+
 // =============================================
 // 💎 SATURN - COLLECT CRYSTAL
 // =============================================
+
 
 function collectSaturnCrystal(crystal) {
 
@@ -8746,10 +8753,13 @@ function collectSaturnCrystal(crystal) {
         crystal.userData.collected
     ) return;
 
+    // MARK AS COLLECTED
     crystal.userData.collected = true;
 
+    // UPDATE CRYSTAL COUNT
     saturnCrystalsCollected++;
 
+    // ADD SCORE
     saturnScore += 25;
 
     const counter = document.getElementById(
@@ -8768,8 +8778,10 @@ function collectSaturnCrystal(crystal) {
         score.textContent = saturnScore;
     }
 
+    // PLAY SOUND ONLY AFTER REAL COLLECTION
     saturnPlayCollectSound();
 }
+
 
 // =============================================
 // ☄️ SATURN - OBSTACLE SYSTEM
