@@ -700,7 +700,7 @@
 
     </div>
 
-    <div class="saturn-game-controls-hint">
+    <div id="saturn-controls-hint" class="saturn-game-controls-hint">
         DRAG TO STEER SATURN IN ALL DIRECTIONS
     </div>
 
@@ -6948,6 +6948,14 @@ function createSaturnScene() {
 
     try {
 
+        const controlsHint = document.getElementById(
+            'saturn-controls-hint'
+        );
+
+        if (controlsHint) {
+            controlsHint.style.display = '';
+        }
+
         const container = document.getElementById(
             'saturn-game-container'
         );
@@ -8929,112 +8937,94 @@ function createSaturnMeteor() {
 
     const spawnZ = -95;
 
-    const roadPosition = getSaturnRoadPosition(
-        spawnZ
-    );
+    const roadPosition = getSaturnRoadPosition(spawnZ);
 
-    const laneOffset =
-        (Math.random() - 0.5) * 7;
+    const laneOffset = (Math.random() - 0.5) * 7;
 
     const meteorY =
-        roadPosition.y +
-        1.1 +
-        Math.random() * 0.5;
+        roadPosition.y + 1.1 + Math.random() * 0.5;
 
-    const colors = [
-        0x25d9d0,
-        0x9860ed,
-        0xff8247,
-        0xf05b9d,
-        0xe9bd58,
-        0x438fe8,
-        0x70d68b,
-        0xd47ae8
-    ];
+    // DARK ROCKY BODY
 
-    const rockCount = 12;
+    const geometry = new THREE.IcosahedronGeometry(0.58, 2);
 
-    const radiusX = 1.55;
-    const radiusY = 1.2;
+    const positions = geometry.attributes.position;
 
-    for (let i = 0; i < rockCount; i++) {
+    for (let i = 0; i < positions.count; i++) {
 
-        const angle =
-            (i / rockCount) * Math.PI * 2 +
-            (Math.random() - 0.5) * 0.22;
+        const distortion = 0.82 + Math.random() * 0.32;
 
-        const size =
-            0.32 + Math.random() * 0.19;
-
-        const geometry = new THREE.IcosahedronGeometry(
-            1,
-            1
+        positions.setXYZ(
+            i,
+            positions.getX(i) * distortion,
+            positions.getY(i) * distortion,
+            positions.getZ(i) * distortion
         );
-
-        const positions =
-            geometry.attributes.position;
-
-        for (
-            let vertex = 0;
-            vertex < positions.count;
-            vertex++
-        ) {
-
-            const distortion =
-                0.78 + Math.random() * 0.42;
-
-            positions.setXYZ(
-                vertex,
-                positions.getX(vertex) * distortion,
-                positions.getY(vertex) * distortion,
-                positions.getZ(vertex) * distortion
-            );
-        }
-
-        geometry.computeVertexNormals();
-
-        const color = colors[
-            Math.floor(Math.random() * colors.length)
-        ];
-
-        const material = new THREE.MeshStandardMaterial({
-            color: color,
-            roughness: 0.82,
-            metalness: 0.12,
-            flatShading: true
-        });
-
-        const rock = new THREE.Mesh(
-            geometry,
-            material
-        );
-
-        rock.scale.set(
-            size * 1.15,
-            size * 0.9,
-            size * 0.8
-        );
-
-        rock.position.set(
-            Math.cos(angle) * (
-                radiusX + (Math.random() - 0.5) * 0.2
-            ),
-            Math.sin(angle) * (
-                radiusY + (Math.random() - 0.5) * 0.18
-            ),
-            (Math.random() - 0.5) * 0.3
-        );
-
-        rock.rotation.set(
-            Math.random() * Math.PI,
-            Math.random() * Math.PI,
-            Math.random() * Math.PI
-        );
-
-        rock.userData.hitRadius = size * 0.8;
-
-        meteor.add(rock);
     }
+
+    geometry.computeVertexNormals();
+
+    const rockMaterial = new THREE.MeshStandardMaterial({
+        color: 0x393631,
+        roughness: 0.96,
+        metalness: 0.08,
+        flatShading: true
+    });
+
+    const rock = new THREE.Mesh(
+        geometry,
+        rockMaterial
+    );
+
+    rock.scale.set(1.05, 0.9, 0.85);
+
+    rock.rotation.set(
+        Math.random() * Math.PI,
+        Math.random() * Math.PI,
+        Math.random() * Math.PI
+    );
+
+    meteor.add(rock);
+
+    // SUBTLE WARM GLOW BEHIND THE ROCK
+
+    const outerGlow = new THREE.Mesh(
+        new THREE.SphereGeometry(0.48, 20, 16),
+        new THREE.MeshBasicMaterial({
+            color: 0xc45a25,
+            transparent: true,
+            opacity: 0.17,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending
+        })
+    );
+
+    outerGlow.scale.set(0.75, 0.55, 1.15);
+
+    outerGlow.position.z = -0.38;
+
+    meteor.add(outerGlow);
+
+    // SMALL HOT CENTER OF THE GLOW
+
+    const innerGlow = new THREE.Mesh(
+        new THREE.SphereGeometry(0.25, 16, 12),
+        new THREE.MeshBasicMaterial({
+            color: 0xffa04a,
+            transparent: true,
+            opacity: 0.22,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending
+        })
+    );
+
+    innerGlow.scale.set(0.7, 0.55, 1.1);
+
+    innerGlow.position.z = -0.32;
+
+    meteor.add(innerGlow);
+
+    // POSITION AND GAME DATA
 
     meteor.position.set(
         roadPosition.x + laneOffset,
@@ -9043,13 +9033,12 @@ function createSaturnMeteor() {
     );
 
     meteor.userData.type = 'meteor';
-
-    meteor.userData.isMeteorRing = true;
+    meteor.userData.isMeteorRing = false;
 
     meteor.userData.rotationSpeed =
         0.35 + Math.random() * 0.45;
 
-    meteor.userData.hitRadius = 1.2;
+    meteor.userData.hitRadius = 0.85;
 
     meteor.userData.speedMultiplier =
         1.1 + Math.random() * 0.7;
@@ -9060,7 +9049,6 @@ function createSaturnMeteor() {
 
     saturnMeteors.push(meteor);
 }
-
 
 
 
@@ -9163,13 +9151,27 @@ function updateSaturnObstacles(delta) {
             roadPosition.y +
             obstacle.userData.trackOffsetY;
 
-        // ROTATION
+        // NATURAL ROCK ROTATION
 
-        obstacle.rotation.x +=
-            obstacle.userData.rotationSpeed * delta;
+        if (isMeteor) {
 
-        obstacle.rotation.y +=
-            obstacle.userData.rotationSpeed * 0.7 * delta;
+            obstacle.rotation.x +=
+                obstacle.userData.rotationSpeed * 0.35 * delta;
+
+            obstacle.rotation.y +=
+                obstacle.userData.rotationSpeed * 0.55 * delta;
+
+            obstacle.rotation.z +=
+                obstacle.userData.rotationSpeed * 0.2 * delta;
+
+        } else {
+
+            obstacle.rotation.x +=
+                obstacle.userData.rotationSpeed * delta;
+
+            obstacle.rotation.y +=
+                obstacle.userData.rotationSpeed * 0.7 * delta;
+        }
 
         // COLLISION CHECK
 
@@ -9189,8 +9191,6 @@ function updateSaturnObstacles(delta) {
 
                 const rockWorldPosition =
                     new THREE.Vector3();
-
-                // CHECK EACH ROCK IN THE RING
 
                 for (
                     let rockIndex = 0;
@@ -10314,19 +10314,48 @@ function saturnPlayCollectSound() {
 
     if (!saturnSoundEnabled) return;
 
-    saturnPlayTone(
-        880,
-        0.16,
-        'sine',
-        0.11
-    );
+    const audio = getSaturnAudioContext();
 
-    saturnPlayTone(
-        1320,
-        0.2,
-        'sine',
-        0.065
-    );
+    if (!audio || audio.state !== 'running') return;
+
+    const now = audio.currentTime;
+
+    const playNote = (frequency, start, duration, volume) => {
+
+        const oscillator = audio.createOscillator();
+        const gain = audio.createGain();
+
+        oscillator.type = 'sine';
+
+        oscillator.frequency.setValueAtTime(
+            frequency,
+            now + start
+        );
+
+        gain.gain.setValueAtTime(
+            0.0001,
+            now + start
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            volume,
+            now + start + 0.015
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.0001,
+            now + start + duration
+        );
+
+        oscillator.connect(gain);
+        gain.connect(audio.destination);
+
+        oscillator.start(now + start);
+        oscillator.stop(now + start + duration + 0.03);
+    };
+
+    playNote(1046.5, 0, 0.13, 0.16);
+    playNote(1568, 0.09, 0.18, 0.12);
 }
 
 
@@ -10678,6 +10707,16 @@ async function startSaturnRound() {
         heartsElement.textContent = '❤️❤️❤️';
     }
 
+    // RESTORE CONTROLS HINT
+
+    const controlsHint = document.getElementById(
+        'saturn-controls-hint'
+    );
+
+    if (controlsHint) {
+        controlsHint.style.display = '';
+    }
+
     // RESET BUTTONS
 
     const pauseButton = document.getElementById(
@@ -10828,15 +10867,11 @@ function finishSaturnGame(success) {
     if (!saturnRunning) return;
 
     saturnRunning = false;
-
     saturnPaused = false;
-
     saturnPointerActive = false;
 
     if (saturnAnimationId) {
-
         cancelAnimationFrame(saturnAnimationId);
-
         saturnAnimationId = null;
     }
 
@@ -10861,14 +10896,12 @@ function finishSaturnGame(success) {
     if (success) {
 
         saturnPlayVictorySound();
-
         startSaturnVictorySequence();
 
     } else {
 
         saturnPlayCollisionSound();
-
-        exitSaturnGame();
+        showSaturnResult(false);
     }
 }
 
@@ -11017,63 +11050,361 @@ function createSaturnVictoryPlanets() {
     const planets = [];
 
     const planetData = [
-        { color: 0x35dfff, size: 0.95, x: -5.5 },
-        { color: 0xb16aff, size: 1.1, x: -3.3 },
-        { color: 0xffa45b, size: 0.9, x: -1.1 },
-        { color: 0x62e6b5, size: 1.05, x: 1.1 },
-        { color: 0xff70b8, size: 0.9, x: 3.3 },
-        { color: 0xe5a84b, size: 1.15, x: 5.5, hasRings: true }
+        { type: 'sun',      size: 1.05, x: -5.5, y: -1.4 },
+        { type: 'mercury',  size: 0.42, x: -4.1, y: -1.4 },
+        { type: 'venus',    size: 0.58, x: -2.7, y: -1.4 },
+        { type: 'earth',    size: 0.65, x: -1.3, y: -1.4 },
+        { type: 'mars',     size: 0.52, x:  0.1, y: -1.4 },
+        { type: 'jupiter',  size: 1.0,  x:  1.7, y: -1.4 },
+        { type: 'uranus',   size: 0.72, x:  3.3, y: -1.4 },
+        { type: 'neptune',  size: 0.70, x:  4.8, y: -1.4 },
+        { type: 'pluto',    size: 0.34, x:  6.0, y: -1.4 }
     ];
 
-    planetData.forEach((data, index) => {
+    // CREATE DISTINCT PLANET SURFACE TEXTURES
+
+    function createPlanetTexture(type) {
+
+        const canvas = document.createElement('canvas');
+
+        canvas.width = 512;
+        canvas.height = 256;
+
+        const ctx = canvas.getContext('2d');
+
+        const gradient = ctx.createLinearGradient(
+            0, 0, 0, 256
+        );
+
+        const colors = {
+            mercury: ['#77736c', '#393936'],
+            venus: ['#f5c46a', '#bd6428'],
+            earth: ['#0878d1', '#003b83'],
+            mars: ['#d85a27', '#762817'],
+            jupiter: ['#e8bd8a', '#8d4c2c'],
+            uranus: ['#7ce8e9', '#268d9c'],
+            neptune: ['#1764df', '#071c83'],
+            pluto: ['#d8b995', '#80634e'],
+            sun: ['#fff18a', '#ff9b16']
+        };
+
+        gradient.addColorStop(0, colors[type][0]);
+        gradient.addColorStop(1, colors[type][1]);
+
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, 512, 256);
+
+        // MERCURY: DARK CRATERS
+
+        if (type === 'mercury') {
+
+            for (let i = 0; i < 65; i++) {
+
+                const x = Math.random() * 512;
+                const y = Math.random() * 256;
+                const r = 4 + Math.random() * 13;
+
+                ctx.beginPath();
+                ctx.arc(x, y, r, 0, Math.PI * 2);
+
+                ctx.fillStyle = 'rgba(25,24,22,0.32)';
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.arc(x - 2, y - 2, r * 0.65, 0, Math.PI * 2);
+
+                ctx.strokeStyle = 'rgba(190,181,165,0.35)';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            }
+        }
+
+        // VENUS: GOLDEN CLOUD LAYERS
+
+        if (type === 'venus') {
+
+            for (let i = 0; i < 18; i++) {
+
+                ctx.beginPath();
+                ctx.ellipse(
+                    256,
+                    i * 16,
+                    300,
+                    7 + Math.random() * 8,
+                    0,
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.fillStyle = i % 2 === 0
+                    ? 'rgba(255,225,145,0.48)'
+                    : 'rgba(153,75,25,0.25)';
+
+                ctx.fill();
+            }
+        }
+
+        // EARTH: OCEANS AND CONTINENTS
+
+        if (type === 'earth') {
+
+            ctx.fillStyle = '#39a94e';
+
+            const continents = [
+                [105, 75, 55, 35],
+                [160, 155, 27, 48],
+                [280, 75, 75, 38],
+                [340, 155, 42, 58],
+                [440, 80, 45, 30]
+            ];
+
+            continents.forEach(c => {
+
+                ctx.beginPath();
+                ctx.ellipse(
+                    c[0], c[1], c[2], c[3],
+                    Math.random(), 0, Math.PI * 2
+                );
+                ctx.fill();
+            });
+
+            // WHITE CLOUDS
+
+            for (let i = 0; i < 22; i++) {
+
+                ctx.beginPath();
+                ctx.ellipse(
+                    Math.random() * 512,
+                    Math.random() * 256,
+                    18 + Math.random() * 35,
+                    3 + Math.random() * 6,
+                    0.2,
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.fillStyle = 'rgba(255,255,255,0.65)';
+                ctx.fill();
+            }
+        }
+
+        // MARS: RUSTY SURFACE
+
+        if (type === 'mars') {
+
+            for (let i = 0; i < 35; i++) {
+
+                ctx.beginPath();
+                ctx.arc(
+                    Math.random() * 512,
+                    Math.random() * 256,
+                    5 + Math.random() * 17,
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.fillStyle = 'rgba(83,24,12,0.3)';
+                ctx.fill();
+            }
+
+            ctx.fillStyle = 'rgba(255,180,100,0.25)';
+            ctx.fillRect(0, 110, 512, 12);
+        }
+
+        // JUPITER: DISTINCT ATMOSPHERIC BANDS
+
+        if (type === 'jupiter') {
+
+            const bands = [
+                '#f5d3a1',
+                '#a95e37',
+                '#e6b77d',
+                '#75402d',
+                '#f0c997',
+                '#b76b42',
+                '#f5d9ae'
+            ];
+
+            bands.forEach((color, i) => {
+
+                ctx.fillStyle = color;
+                ctx.fillRect(0, i * 38, 512, 38);
+            });
+
+            // GREAT RED SPOT
+
+            ctx.beginPath();
+            ctx.ellipse(
+                350, 145, 48, 22, -0.15,
+                0, Math.PI * 2
+            );
+
+            ctx.fillStyle = '#b83d27';
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.ellipse(
+                350, 145, 31, 12, -0.15,
+                0, Math.PI * 2
+            );
+
+            ctx.fillStyle = '#e4774a';
+            ctx.fill();
+        }
+
+        // URANUS: PALE CYAN ATMOSPHERE
+
+        if (type === 'uranus') {
+
+            for (let i = 0; i < 12; i++) {
+
+                ctx.fillStyle = i % 2 === 0
+                    ? 'rgba(10,100,130,0.2)'
+                    : 'rgba(210,255,250,0.28)';
+
+                ctx.fillRect(0, i * 23, 512, 12);
+            }
+        }
+
+        // NEPTUNE: DEEP BLUE CLOUDS AND STORM
+
+        if (type === 'neptune') {
+
+            for (let i = 0; i < 15; i++) {
+
+                ctx.beginPath();
+                ctx.ellipse(
+                    256,
+                    i * 18,
+                    290,
+                    5 + Math.random() * 8,
+                    0,
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.fillStyle = 'rgba(100,170,255,0.25)';
+                ctx.fill();
+            }
+
+            ctx.beginPath();
+            ctx.ellipse(
+                350, 115, 38, 17, -0.3,
+                0, Math.PI * 2
+            );
+
+            ctx.fillStyle = '#173b9d';
+            ctx.fill();
+        }
+
+        // PLUTO: ICY BEIGE HEART REGION
+
+        if (type === 'pluto') {
+
+            ctx.beginPath();
+            ctx.moveTo(260, 80);
+            ctx.bezierCurveTo(220, 35, 155, 80, 180, 135);
+            ctx.bezierCurveTo(195, 170, 250, 205, 260, 215);
+            ctx.bezierCurveTo(285, 185, 350, 150, 350, 115);
+            ctx.bezierCurveTo(350, 65, 290, 45, 260, 80);
+            ctx.closePath();
+
+            ctx.fillStyle = '#f1dfc1';
+            ctx.fill();
+        }
+
+        // SUN: BRIGHT SOLAR SURFACE
+
+        if (type === 'sun') {
+
+            for (let i = 0; i < 90; i++) {
+
+                ctx.beginPath();
+                ctx.arc(
+                    Math.random() * 512,
+                    Math.random() * 256,
+                    3 + Math.random() * 12,
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.fillStyle = 'rgba(255,90,0,0.18)';
+                ctx.fill();
+            }
+        }
+
+        const texture = new THREE.CanvasTexture(canvas);
+
+        texture.colorSpace = THREE.SRGBColorSpace;
+
+        return texture;
+    }
+
+    // BUILD ALL CELESTIAL BODIES
+
+    planetData.forEach(data => {
 
         const planet = new THREE.Group();
+
+        const texture = createPlanetTexture(data.type);
+
+        const isSun = data.type === 'sun';
+
+        const material = isSun
+            ? new THREE.MeshBasicMaterial({
+                map: texture,
+                toneMapped: false
+            })
+            : new THREE.MeshStandardMaterial({
+                map: texture,
+                roughness: 0.88,
+                metalness: 0.02,
+                emissive: new THREE.Color(
+                    data.type === 'earth' ? 0x06152b :
+                    data.type === 'mars' ? 0x351006 :
+                    data.type === 'neptune' ? 0x07143d :
+                    0x17100a
+                ),
+                emissiveIntensity: 0.12
+            });
 
         const body = new THREE.Mesh(
             new THREE.SphereGeometry(
                 data.size,
-                40,
-                40
+                48,
+                48
             ),
-            new THREE.MeshStandardMaterial({
-                color: data.color,
-                roughness: 0.55,
-                metalness: 0.2,
-                emissive: data.color,
-                emissiveIntensity: 0.25
-            })
+            material
         );
 
         planet.add(body);
 
-        // SATURN RINGS
+        // SUN GLOW
 
-        if (data.hasRings) {
+        if (isSun) {
 
-            const ring = new THREE.Mesh(
-                new THREE.TorusGeometry(
-                    data.size * 1.65,
-                    0.11,
-                    12,
-                    96
+            const glow = new THREE.Mesh(
+                new THREE.SphereGeometry(
+                    data.size * 1.3,
+                    32,
+                    32
                 ),
-                new THREE.MeshStandardMaterial({
-                    color: 0xe5b96b,
-                    emissive: 0x65451c,
-                    emissiveIntensity: 0.2,
-                    metalness: 0.35,
-                    roughness: 0.55
+                new THREE.MeshBasicMaterial({
+                    color: 0xff8a16,
+                    transparent: true,
+                    opacity: 0.18,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false,
+                    side: THREE.BackSide
                 })
             );
 
-            ring.rotation.x = Math.PI / 2.5;
-
-            planet.add(ring);
+            planet.add(glow);
         }
 
         planet.position.set(
             data.x,
-            -1.4,
+            data.y,
             -12
         );
 
@@ -11157,6 +11488,14 @@ function createSaturnFirework() {
 
 function startSaturnVictorySequence() {
 
+        const controlsHint = document.getElementById(
+        'saturn-controls-hint'
+    );
+
+    if (controlsHint) {
+        controlsHint.style.display = 'none';
+    }
+
     if (
         !saturnScene ||
         !saturnRenderer ||
@@ -11211,16 +11550,8 @@ function startSaturnVictorySequence() {
         objects.length = 0;
     }
 
-    // REMOVE TRACK AND PORTALS
-
     removeAndDispose(saturnTrackSegments);
-
-    // REMOVE REMAINING METEORS
-
     removeAndDispose(saturnMeteors);
-
-    // REMOVE REMAINING CRYSTALS
-
     removeAndDispose(saturnCrystals);
 
     // CREATE VICTORY PLANETS
@@ -11228,20 +11559,25 @@ function startSaturnVictorySequence() {
     const victoryPlanets =
         createSaturnVictoryPlanets();
 
-    // ARRANGE PLANETS IN A WIDE ARC
+    // COMPACT PLANET ARRANGEMENT FOR MOBILE
 
     const planetPositions = [
-        { x: -5.2, y: 1.0 },
-        { x: -3.2, y: 1.8 },
-        { x: -1.1, y: 2.3 },
-        { x: 1.1, y: 2.3 },
-        { x: 3.2, y: 1.8 },
-        { x: 5.2, y: 1.0 }
+        { x: -5.0, y: 1.5 },
+        { x: -3.75, y: 2.0 },
+        { x: -2.5, y: 2.4 },
+        { x: -1.25, y: 2.65 },
+        { x:  0.0, y: 2.75 },
+        { x:  1.25, y: 2.65 },
+        { x:  2.5, y: 2.4 },
+        { x:  3.75, y: 2.0 },
+        { x:  5.0, y: 1.5 }
     ];
 
     victoryPlanets.forEach((planet, index) => {
 
         const position = planetPositions[index];
+
+        if (!position) return;
 
         planet.position.set(
             position.x,
@@ -11249,7 +11585,7 @@ function startSaturnVictorySequence() {
             -12
         );
 
-        planet.scale.setScalar(1.35);
+        planet.scale.setScalar(0.68);
 
         planet.rotation.set(
             0.15,
@@ -11276,21 +11612,21 @@ function startSaturnVictorySequence() {
 
     saturnPlayer.scale.setScalar(1.4);
 
-    // VICTORY CAMERA
+    // MOBILE-FRIENDLY VICTORY CAMERA
 
     saturnCamera.position.set(
         0,
-        4.5,
+        4.2,
         12
     );
 
-    saturnCamera.fov = 55;
+    saturnCamera.fov = 58;
 
     saturnCamera.updateProjectionMatrix();
 
     saturnCamera.lookAt(
         0,
-        1.2,
+        1.5,
         -10
     );
 
@@ -11339,7 +11675,6 @@ function startSaturnVictorySequence() {
             saturnScene.remove(item.group);
 
             if (item.group.children.length > 0) {
-
                 item.group.children[0].geometry.dispose();
             }
 
@@ -11399,11 +11734,15 @@ function startSaturnVictorySequence() {
 
         victoryPlanets.forEach((planet, index) => {
 
+            const position = planetPositions[index];
+
+            if (!position) return;
+
             planet.position.y =
-                planetPositions[index].y +
+                position.y +
                 Math.sin(
                     timestamp * 0.0015 + index
-                ) * 0.18;
+                ) * 0.12;
 
             planet.rotation.y += delta * 0.18;
         });
@@ -11459,7 +11798,6 @@ function startSaturnVictorySequence() {
                 saturnScene.remove(item.group);
 
                 if (item.group.children.length > 0) {
-
                     item.group.children[0].geometry.dispose();
                 }
 
@@ -11503,7 +11841,6 @@ function startSaturnVictorySequence() {
     saturnVictoryAnimationId =
         requestAnimationFrame(victoryFrame);
 }
-
 
 
 
