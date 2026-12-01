@@ -10326,72 +10326,50 @@ function saturnPlayCollectSound() {
 
     if (!saturnSoundEnabled) return;
 
-    const audio = getSaturnAudioContext();
+    try {
 
-    if (!audio) return;
+        const audio = getSaturnAudioContext();
 
-    const playSound = () => {
+        if (!audio) return;
 
-        const now = audio.currentTime;
+        if (audio.state === 'suspended') {
+            audio.resume();
+        }
 
-        const playNote = (frequency, start, duration, volume) => {
+        const oscillator = audio.createOscillator();
+        const gain = audio.createGain();
 
-            const oscillator = audio.createOscillator();
-            const gain = audio.createGain();
+        oscillator.type = 'sine';
 
-            oscillator.type = 'sine';
+        oscillator.frequency.value = 880;
 
-            oscillator.frequency.setValueAtTime(
-                frequency,
-                now + start
-            );
+        gain.gain.setValueAtTime(
+            0.12,
+            audio.currentTime
+        );
 
-            gain.gain.setValueAtTime(
-                0.0001,
-                now + start
-            );
+        gain.gain.exponentialRampToValueAtTime(
+            0.001,
+            audio.currentTime + 0.15
+        );
 
-            gain.gain.exponentialRampToValueAtTime(
-                volume,
-                now + start + 0.015
-            );
+        oscillator.connect(gain);
+        gain.connect(audio.destination);
 
-            gain.gain.exponentialRampToValueAtTime(
-                0.0001,
-                now + start + duration
-            );
+        oscillator.start();
 
-            oscillator.connect(gain);
-            gain.connect(audio.destination);
+        oscillator.stop(
+            audio.currentTime + 0.15
+        );
 
-            oscillator.start(now + start);
-            oscillator.stop(now + start + duration + 0.03);
-        };
+    } catch (error) {
 
-        playNote(1046.5, 0, 0.13, 0.16);
-        playNote(1568, 0.09, 0.18, 0.12);
-    };
-
-    if (audio.state === 'running') {
-
-        playSound();
-
-    } else {
-
-        audio.resume().then(() => {
-
-            if (saturnSoundEnabled && audio.state === 'running') {
-                playSound();
-            }
-
-        }).catch(error => {
-
-            console.warn('Saturn collect sound unavailable:', error);
-
-        });
+        console.warn(
+            'Saturn collect audio unavailable:',
+            error
+        );
     }
 }
-
 
 
 // =============================================
