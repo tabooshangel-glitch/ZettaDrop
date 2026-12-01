@@ -8944,7 +8944,7 @@ function createSaturnMeteor() {
     const meteorY =
         roadPosition.y + 1.1 + Math.random() * 0.5;
 
-    // DARK ROCKY BODY
+    // DARK SOLID ROCK BODY
 
     const geometry = new THREE.IcosahedronGeometry(0.58, 2);
 
@@ -8966,9 +8966,13 @@ function createSaturnMeteor() {
 
     const rockMaterial = new THREE.MeshStandardMaterial({
         color: 0x393631,
-        roughness: 0.96,
-        metalness: 0.08,
-        flatShading: true
+        roughness: 1,
+        metalness: 0,
+        flatShading: true,
+        transparent: false,
+        opacity: 1,
+        depthWrite: true,
+        side: THREE.FrontSide
     });
 
     const rock = new THREE.Mesh(
@@ -8984,43 +8988,51 @@ function createSaturnMeteor() {
         Math.random() * Math.PI
     );
 
+    rock.renderOrder = 2;
+
     meteor.add(rock);
 
-    // SUBTLE WARM GLOW BEHIND THE ROCK
+    // SUBTLE GLOW BEHIND THE ROCK
 
     const outerGlow = new THREE.Mesh(
         new THREE.SphereGeometry(0.48, 20, 16),
         new THREE.MeshBasicMaterial({
             color: 0xc45a25,
             transparent: true,
-            opacity: 0.17,
+            opacity: 0.12,
             depthWrite: false,
-            blending: THREE.AdditiveBlending
+            blending: THREE.AdditiveBlending,
+            side: THREE.BackSide
         })
     );
 
-    outerGlow.scale.set(0.75, 0.55, 1.15);
+    outerGlow.scale.set(0.85, 0.7, 1.15);
 
-    outerGlow.position.z = -0.38;
+    outerGlow.position.z = -0.75;
+
+    outerGlow.renderOrder = 1;
 
     meteor.add(outerGlow);
 
-    // SMALL HOT CENTER OF THE GLOW
+    // SMALL WARM GLOW
 
     const innerGlow = new THREE.Mesh(
         new THREE.SphereGeometry(0.25, 16, 12),
         new THREE.MeshBasicMaterial({
             color: 0xffa04a,
             transparent: true,
-            opacity: 0.22,
+            opacity: 0.14,
             depthWrite: false,
-            blending: THREE.AdditiveBlending
+            blending: THREE.AdditiveBlending,
+            side: THREE.BackSide
         })
     );
 
     innerGlow.scale.set(0.7, 0.55, 1.1);
 
-    innerGlow.position.z = -0.32;
+    innerGlow.position.z = -0.7;
+
+    innerGlow.renderOrder = 1;
 
     meteor.add(innerGlow);
 
@@ -9033,6 +9045,7 @@ function createSaturnMeteor() {
     );
 
     meteor.userData.type = 'meteor';
+
     meteor.userData.isMeteorRing = false;
 
     meteor.userData.rotationSpeed =
@@ -9049,7 +9062,6 @@ function createSaturnMeteor() {
 
     saturnMeteors.push(meteor);
 }
-
 
 
 // =============================================
@@ -10316,46 +10328,68 @@ function saturnPlayCollectSound() {
 
     const audio = getSaturnAudioContext();
 
-    if (!audio || audio.state !== 'running') return;
+    if (!audio) return;
 
-    const now = audio.currentTime;
+    const playSound = () => {
 
-    const playNote = (frequency, start, duration, volume) => {
+        const now = audio.currentTime;
 
-        const oscillator = audio.createOscillator();
-        const gain = audio.createGain();
+        const playNote = (frequency, start, duration, volume) => {
 
-        oscillator.type = 'sine';
+            const oscillator = audio.createOscillator();
+            const gain = audio.createGain();
 
-        oscillator.frequency.setValueAtTime(
-            frequency,
-            now + start
-        );
+            oscillator.type = 'sine';
 
-        gain.gain.setValueAtTime(
-            0.0001,
-            now + start
-        );
+            oscillator.frequency.setValueAtTime(
+                frequency,
+                now + start
+            );
 
-        gain.gain.exponentialRampToValueAtTime(
-            volume,
-            now + start + 0.015
-        );
+            gain.gain.setValueAtTime(
+                0.0001,
+                now + start
+            );
 
-        gain.gain.exponentialRampToValueAtTime(
-            0.0001,
-            now + start + duration
-        );
+            gain.gain.exponentialRampToValueAtTime(
+                volume,
+                now + start + 0.015
+            );
 
-        oscillator.connect(gain);
-        gain.connect(audio.destination);
+            gain.gain.exponentialRampToValueAtTime(
+                0.0001,
+                now + start + duration
+            );
 
-        oscillator.start(now + start);
-        oscillator.stop(now + start + duration + 0.03);
+            oscillator.connect(gain);
+            gain.connect(audio.destination);
+
+            oscillator.start(now + start);
+            oscillator.stop(now + start + duration + 0.03);
+        };
+
+        playNote(1046.5, 0, 0.13, 0.16);
+        playNote(1568, 0.09, 0.18, 0.12);
     };
 
-    playNote(1046.5, 0, 0.13, 0.16);
-    playNote(1568, 0.09, 0.18, 0.12);
+    if (audio.state === 'running') {
+
+        playSound();
+
+    } else {
+
+        audio.resume().then(() => {
+
+            if (saturnSoundEnabled && audio.state === 'running') {
+                playSound();
+            }
+
+        }).catch(error => {
+
+            console.warn('Saturn collect sound unavailable:', error);
+
+        });
+    }
 }
 
 
