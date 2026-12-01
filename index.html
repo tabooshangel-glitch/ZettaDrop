@@ -10326,49 +10326,35 @@ function saturnPlayCollectSound() {
 
     if (!saturnSoundEnabled) return;
 
-    try {
+    const audio = getSaturnAudioContext();
 
-        const audio = getSaturnAudioContext();
+    if (!audio || audio.state !== 'running') return;
 
-        if (!audio) return;
+    const now = audio.currentTime;
 
-        if (audio.state === 'suspended') {
-            audio.resume();
-        }
+    const playNote = (frequency, start, duration, volume) => {
 
         const oscillator = audio.createOscillator();
         const gain = audio.createGain();
 
         oscillator.type = 'sine';
+        oscillator.frequency.value = frequency;
 
-        oscillator.frequency.value = 880;
-
-        gain.gain.setValueAtTime(
-            0.12,
-            audio.currentTime
-        );
-
+        gain.gain.setValueAtTime(volume, now + start);
         gain.gain.exponentialRampToValueAtTime(
             0.001,
-            audio.currentTime + 0.15
+            now + start + duration
         );
 
         oscillator.connect(gain);
         gain.connect(audio.destination);
 
-        oscillator.start();
+        oscillator.start(now + start);
+        oscillator.stop(now + start + duration);
+    };
 
-        oscillator.stop(
-            audio.currentTime + 0.15
-        );
-
-    } catch (error) {
-
-        console.warn(
-            'Saturn collect audio unavailable:',
-            error
-        );
-    }
+    playNote(1046.5, 0, 0.13, 0.16);
+    playNote(1568, 0.09, 0.18, 0.12);
 }
 
 
