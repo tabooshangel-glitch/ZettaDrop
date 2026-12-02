@@ -436,6 +436,7 @@ def get_user_data():
         "ref_link": ref_link
     })
 
+
 @app.route('/api/arcade/attempts', methods=['GET'])
 def get_arcade_attempts():
     init_data = request.headers.get("X-Telegram-Init-Data")
@@ -449,12 +450,15 @@ def get_arcade_attempts():
 
     games = [
         "cosmic-tunnel",
-        "asteroid-rush",
-        "planet-defender",
-        "crystal-quest",
-        "galaxy-pilot",
-        "star-hunter"
+        "potion-lab",
+        "saturn-cosmic-journey",
+        "velocity-x"
     ]
+
+    legacy_ids = {
+        "potion-lab": "asteroid-rush",
+        "saturn-cosmic-journey": "planet-defender"
+    }
 
     conn = sqlite3.connect("zettadrop.db")
     cursor = conn.cursor()
@@ -462,6 +466,33 @@ def get_arcade_attempts():
     attempts_data = {}
 
     for game_id in games:
+        old_id = legacy_ids.get(game_id)
+
+        if old_id:
+            cursor.execute("""
+                SELECT attempts_left, reset_at
+                FROM arcade_attempts
+                WHERE user_id = ? AND game_id = ?
+            """, (uid, game_id))
+
+            current_record = cursor.fetchone()
+
+            if current_record is None:
+                cursor.execute("""
+                    SELECT attempts_left, reset_at
+                    FROM arcade_attempts
+                    WHERE user_id = ? AND game_id = ?
+                """, (uid, old_id))
+
+                old_record = cursor.fetchone()
+
+                if old_record:
+                    cursor.execute("""
+                        INSERT OR IGNORE INTO arcade_attempts
+                        (user_id, game_id, attempts_left, reset_at)
+                        VALUES (?, ?, ?, ?)
+                    """, (uid, game_id, old_record[0], old_record[1]))
+
         cursor.execute("""
             INSERT OR IGNORE INTO arcade_attempts
             (user_id, game_id, attempts_left, reset_at)
@@ -500,6 +531,7 @@ def get_arcade_attempts():
         "games": attempts_data
     })
 
+
 @app.route('/api/arcade/consume', methods=['POST'])
 def consume_arcade_attempt():
     init_data = request.headers.get("X-Telegram-Init-Data")
@@ -513,6 +545,11 @@ def consume_arcade_attempt():
 
     allowed_games = [
         "cosmic-tunnel",
+        "potion-lab",
+        "saturn-cosmic-journey",
+        "velocity-x",
+
+        # Legacy IDs - temporary compatibility
         "asteroid-rush",
         "planet-defender",
         "crystal-quest",

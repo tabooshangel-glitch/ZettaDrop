@@ -2134,3 +2134,396 @@ h2 {
     }
 
 }
+
+
+/* =====================================
+   VELOCITY X ARCADE CARD
+===================================== */
+
+.velocity-x-card {
+    border-color: rgba(139, 91, 255, 0.7);
+    box-shadow:
+        0 0 18px rgba(112, 73, 255, 0.2),
+        inset 0 0 18px rgba(67, 216, 255, 0.04);
+}
+
+.velocity-x-icon {
+    width: 100%;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    filter:
+        drop-shadow(0 0 7px rgba(77, 230, 255, 0.85))
+        drop-shadow(0 0 13px rgba(153, 82, 255, 0.65));
+    animation: velocityUfoFloat 2.5s ease-in-out infinite;
+}
+
+.velocity-x-icon svg {
+    width: 105px;
+    height: 70px;
+    overflow: visible;
+}
+
+@keyframes velocityUfoFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+
+/* =========================================
+   VELOCITY X - FULLSCREEN GAME DESIGN
+========================================= */
+
+#velocity-x-page {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    box-sizing: border-box;
+    overflow: hidden;
+
+    padding:
+        max(12px, env(safe-area-inset-top))
+        12px
+        max(12px, env(safe-area-inset-bottom));
+
+    background:
+        radial-gradient(
+            ellipse at 50% 20%,
+            rgba(91, 36, 180, 0.32),
+            transparent 55%
+        ),
+        linear-gradient(
+            180deg,
+            #08051b 0%,
+            #10072d 48%,
+            #050819 100%
+        );
+
+    color: #ffffff;
+}
+
+/* TOP BAR */
+
+.velocity-game-topbar {
+    position: relative;
+    z-index: 5;
+
+    width: 100%;
+    min-height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.velocity-game-title {
+    flex: 1;
+
+    text-align: center;
+
+    color: #70f5ff;
+
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 2px;
+
+    text-shadow:
+        0 0 7px rgba(65, 230, 255, 0.9),
+        0 0 18px rgba(119, 65, 255, 0.8);
+}
+
+.velocity-control-btn {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    color: #ffffff;
+    background: rgba(91, 63, 170, 0.25);
+
+    border: 1px solid rgba(105, 224, 255, 0.55);
+
+    font-size: 19px;
+
+    box-shadow:
+        0 0 12px rgba(71, 210, 255, 0.16),
+        inset 0 0 10px rgba(117, 75, 255, 0.12);
+}
+
+/* RACE HUD */
+
+.velocity-game-hud {
+    position: relative;
+    z-index: 5;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 7px;
+    width: 100%;
+
+    margin-bottom: 10px;
+}
+
+.velocity-hud-box {
+    min-width: 0;
+
+    padding: 9px 4px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    background: rgba(24, 19, 61, 0.78);
+
+    border: 1px solid rgba(100, 208, 255, 0.35);
+    border-radius: 12px;
+
+    box-shadow:
+        0 0 12px rgba(89, 70, 255, 0.12),
+        inset 0 0 12px rgba(71, 190, 255, 0.05);
+}
+
+.velocity-hud-box small {
+    color: #9cafff;
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.velocity-hud-box strong {
+    color: #ffffff;
+
+    font-size: 16px;
+    font-weight: 900;
+
+    text-shadow:
+        0 0 8px rgba(75, 225, 255, 0.65);
+}
+
+/* 3D GAME VIEWPORT */
+
+#velocity-game-container {
+    position: relative;
+
+    flex: 1;
+    min-height: 0;
+
+    width: 100%;
+
+    overflow: hidden;
+
+    border-radius: 13px;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #17104a 0%,
+            #08071d 65%,
+            #03040d 100%
+        );
+
+    border: 1px solid rgba(102, 95, 255, 0.3);
+
+    box-shadow:
+        0 0 22px rgba(85, 65, 255, 0.14),
+        inset 0 0 25px rgba(40, 110, 255, 0.08);
+}
+
+#velocity-game-canvas {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    touch-action: none;
+    outline: none;
+}
+
+/* LOADING SCREEN */
+
+#velocity-loading {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+
+    background: rgba(5, 5, 24, 0.94);
+
+    color: #ffffff;
+    text-align: center;
+}
+
+#velocity-loading div {
+    font-size: 55px;
+
+    filter:
+        drop-shadow(0 0 12px #55eaff)
+        drop-shadow(0 0 22px #9955ff);
+}
+
+#velocity-loading p {
+    color: #70eaff;
+
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+/* CONTROL HINT */
+
+.velocity-game-controls-hint {
+    position: relative;
+    z-index: 5;
+
+    width: 100%;
+
+    padding: 11px 4px 5px;
+
+    color: #9daaff;
+
+    text-align: center;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    text-shadow: 0 0 9px rgba(88, 125, 255, 0.6);
+}
+
+/* PAUSE AND RESULT OVERLAYS */
+
+.velocity-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(3, 3, 18, 0.88);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.velocity-popup {
+    width: 100%;
+    max-width: 340px;
+
+    padding: 25px 18px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 14px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            145deg,
+            #21134d,
+            #10132f
+        );
+
+    border: 1px solid rgba(104, 224, 255, 0.55);
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 25px rgba(89, 71, 255, 0.28),
+        0 0 45px rgba(46, 208, 255, 0.1);
+}
+
+.velocity-popup-icon {
+    font-size: 48px;
+
+    filter:
+        drop-shadow(0 0 10px #5ceaff)
+        drop-shadow(0 0 18px #a05cff);
+}
+
+.velocity-popup h2 {
+    margin: 0;
+
+    color: #72edff;
+
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 1px;
+
+    text-shadow: 0 0 12px rgba(67, 220, 255, 0.5);
+}
+
+.velocity-popup p {
+    margin: 3px 0;
+
+    color: #d8dcff;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* MOBILE HEIGHT ADJUSTMENT */
+
+@media (max-height: 650px) {
+
+    .velocity-game-topbar {
+        min-height: 38px;
+        margin-bottom: 7px;
+    }
+
+    .velocity-control-btn {
+        width: 36px;
+        height: 36px;
+    }
+
+    .velocity-game-hud {
+        margin-bottom: 7px;
+    }
+
+    .velocity-hud-box {
+        padding: 6px 3px;
+    }
+
+    .velocity-game-controls-hint {
+        padding-top: 7px;
+    }
+}
+
