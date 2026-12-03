@@ -2194,9 +2194,9 @@ h2 {
     overflow: hidden;
 
     padding:
-        max(12px, env(safe-area-inset-top))
-        12px
-        max(12px, env(safe-area-inset-bottom));
+    max(12px, env(safe-area-inset-top))
+    0
+    max(12px, env(safe-area-inset-bottom));
 
     background:
         radial-gradient(
@@ -2341,8 +2341,6 @@ h2 {
 
     overflow: hidden;
 
-    border-radius: 13px;
-
     background:
         radial-gradient(
             ellipse at center,
@@ -2351,11 +2349,9 @@ h2 {
             #03040d 100%
         );
 
-    border: 1px solid rgba(102, 95, 255, 0.3);
-
-    box-shadow:
-        0 0 22px rgba(85, 65, 255, 0.14),
-        inset 0 0 25px rgba(40, 110, 255, 0.08);
+    border-radius: 0;
+    border: 0;
+    box-shadow: none;
 }
 
 #velocity-game-canvas {

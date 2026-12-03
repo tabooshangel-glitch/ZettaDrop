@@ -6070,10 +6070,25 @@ async function startVelocityRound() {
 
         // UNLOCK AUDIO
 
-        initializeVelocityAudio();
+        try {
 
-        if (velocityAudioContext) {
-            await velocityAudioContext.resume();
+            initializeVelocityAudio();
+
+            if (
+                velocityAudioContext &&
+                velocityAudioContext.state === 'suspended'
+            ) {
+                await velocityAudioContext.resume();
+            }
+
+        } catch (audioError) {
+
+            console.warn(
+                'VELOCITY X audio resume failed:',
+                audioError
+            );
+
+            velocitySoundEnabled = false;
         }
 
         if (countdownToken !== velocityCountdownToken) {
@@ -6370,11 +6385,18 @@ async function startVelocityRound() {
 
         velocityStarting = false;
 
+        const loading = document.getElementById(
+            'velocity-loading'
+        );
+
+        if (loading && !velocityRunning) {
+            loading.style.display = 'none';
+        }
+
         if (pauseButton) {
             pauseButton.disabled = false;
         }
     }
-}
 
 
 
@@ -6384,18 +6406,32 @@ function initializeVelocityAudio() {
         return;
     }
 
-    const AudioContextClass =
-        window.AudioContext ||
-        window.webkitAudioContext;
+    try {
 
-    if (!AudioContextClass) {
+        const AudioContextClass =
+            window.AudioContext ||
+            window.webkitAudioContext;
+
+        if (!AudioContextClass) {
+            velocitySoundEnabled = false;
+            return;
+        }
+
+        velocityAudioContext = new AudioContextClass();
+
+        velocityAudioUnlocked = true;
+
+    } catch (error) {
+
+        console.warn(
+            'VELOCITY X audio unavailable:',
+            error
+        );
+
+        velocityAudioContext = null;
+        velocityAudioUnlocked = false;
         velocitySoundEnabled = false;
-        return;
     }
-
-    velocityAudioContext = new AudioContextClass();
-
-    velocityAudioUnlocked = true;
 }
 
 
@@ -6818,6 +6854,7 @@ function updateVelocityCompetitorLaserAI(
     }
 }
 
+}
 
 
 function checkVelocityLaserCollision() {
