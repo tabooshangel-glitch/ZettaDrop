@@ -2070,7 +2070,8 @@ h2 {
 
 .cosmic-tunnel-card .arcade-game-status,
 .potion-lab-card .arcade-game-status,
-#planet-defender .arcade-game-status {
+#planet-defender .arcade-game-status,
+.velocity-x-card .arcade-game-status {
     color: #ffffff;
     background: linear-gradient(90deg, #792cff, #00bde9);
     border: none;
@@ -2528,3 +2529,631 @@ h2 {
     }
 }
 
+/* =================================
+   SATURN 3D NEON ARCADE ICON
+================================= */
+
+.saturn-card-icon {
+    position: relative;
+    width: 110px;
+    height: 100px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: visible;
+
+    font-size: 0 !important;
+
+    animation: saturnFloating 3.5s ease-in-out infinite;
+
+    filter:
+        drop-shadow(0 0 12px rgba(125, 90, 255, 0.45));
+}
+
+/* SATURN PLANET */
+
+.saturn-3d-planet {
+    position: absolute;
+
+    width: 55px;
+    height: 55px;
+
+    border-radius: 50%;
+
+    z-index: 2;
+
+    background:
+        radial-gradient(
+            circle at 32% 25%,
+            #fff2c9 0%,
+            #ffda91 13%,
+            #e9a65d 30%,
+            #b86ad9 53%,
+            #6652cf 75%,
+            #25205f 100%
+        );
+
+    box-shadow:
+        inset -9px -7px 16px rgba(15, 8, 65, 0.65),
+        inset 4px 4px 12px rgba(255, 255, 255, 0.55),
+        0 0 12px rgba(179, 115, 255, 0.8),
+        0 0 28px rgba(91, 120, 255, 0.45);
+}
+
+/* PLANET COLOR DETAILS */
+
+.saturn-3d-planet::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    border-radius: 50%;
+
+    background:
+        repeating-linear-gradient(
+            175deg,
+            transparent 0px,
+            rgba(255, 224, 169, 0.45) 4px,
+            transparent 8px,
+            rgba(119, 80, 204, 0.35) 12px
+        );
+
+    opacity: 0.55;
+}
+
+/* SATURN RINGS */
+
+.saturn-3d-ring {
+    position: absolute;
+
+    width: 105px;
+    height: 37px;
+
+    border: 6px solid transparent;
+    border-radius: 50%;
+
+    transform: rotate(-24deg) rotateX(62deg);
+
+    z-index: 3;
+
+    background:
+        linear-gradient(
+            90deg,
+            #6e5cff,
+            #45eaff,
+            #ffb4ec,
+            #ffcf75,
+            #8b6bff
+        ) border-box;
+
+    box-shadow:
+        0 0 7px #8d70ff,
+        0 0 15px rgba(66, 224, 255, 0.75),
+        0 0 24px rgba(190, 95, 255, 0.45);
+}
+
+/* FLOATING MOTION */
+
+@keyframes saturnFloating {
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateY(-9px) rotate(3deg);
+    }
+}
+
+/* =================================
+   POTION LAB - 3D NEON BOTTLE ICON
+================================= */
+
+.potion-card-icon {
+    position: relative;
+    width: 110px;
+    height: 100px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: visible;
+    font-size: 0 !important;
+
+    animation: potionFloating 3s ease-in-out infinite;
+
+    filter:
+        drop-shadow(0 0 12px rgba(0, 255, 220, 0.45))
+        drop-shadow(0 0 22px rgba(160, 75, 255, 0.4));
+}
+
+/* BOTTLE BODY */
+
+.potion-bottle {
+    position: relative;
+
+    width: 48px;
+    height: 61px;
+
+    margin-top: 17px;
+
+    border: 2px solid rgba(130, 255, 245, 0.95);
+    border-radius: 9px 9px 17px 17px;
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(255, 255, 255, 0.55),
+            rgba(120, 255, 240, 0.12) 25%,
+            rgba(30, 180, 255, 0.18) 65%,
+            rgba(255, 255, 255, 0.35)
+        );
+
+    box-shadow:
+        inset 0 0 12px rgba(100, 255, 240, 0.4),
+        0 0 10px rgba(0, 255, 220, 0.8),
+        0 0 25px rgba(130, 70, 255, 0.55);
+
+    overflow: hidden;
+
+    z-index: 2;
+}
+
+/* BOTTLE NECK */
+
+.potion-neck {
+    position: absolute;
+
+    width: 23px;
+    height: 15px;
+
+    top: -13px;
+    left: 10px;
+
+    border: 2px solid rgba(140, 255, 245, 0.95);
+    border-bottom: none;
+
+    background: rgba(80, 230, 230, 0.16);
+
+    box-shadow: 0 0 8px rgba(0, 255, 220, 0.6);
+}
+
+/* CORK */
+
+.potion-cork {
+    position: absolute;
+
+    width: 25px;
+    height: 9px;
+
+    top: -20px;
+    left: 9px;
+
+    border-radius: 4px 4px 2px 2px;
+
+    background: linear-gradient(
+        90deg,
+        #a65bff,
+        #ffb36b,
+        #ffe0a0
+    );
+
+    box-shadow:
+        0 0 8px rgba(255, 180, 100, 0.8);
+}
+
+/* MAGICAL LIQUID */
+
+.potion-liquid {
+    position: absolute;
+
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+
+    height: 34px;
+
+    border-radius: 3px 3px 13px 13px;
+
+    background: linear-gradient(
+        180deg,
+        #ff70e8,
+        #a52cff 55%,
+        #5424cf
+    );
+
+    box-shadow:
+        inset 0 5px 10px rgba(255, 255, 255, 0.35),
+        0 0 13px rgba(215, 50, 255, 0.75);
+}
+
+/* LIQUID BUBBLES */
+
+.potion-bubble {
+    position: absolute;
+
+    z-index: 3;
+
+    border-radius: 50%;
+
+    background: #b9ffff;
+
+    box-shadow: 0 0 7px #55ffff;
+}
+
+.potion-bubble-one {
+    width: 6px;
+    height: 6px;
+
+    left: 12px;
+    bottom: 17px;
+}
+
+.potion-bubble-two {
+    width: 4px;
+    height: 4px;
+
+    right: 11px;
+    bottom: 27px;
+}
+
+/* GLASS REFLECTION */
+
+.potion-glass-shine {
+    position: absolute;
+
+    z-index: 4;
+
+    top: 7px;
+    left: 7px;
+
+    width: 5px;
+    height: 35px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.75);
+
+    filter: blur(1px);
+}
+
+/* MAGICAL SPARKLES */
+
+.potion-sparkle {
+    position: absolute;
+
+    color: #8fffff;
+
+    text-shadow:
+        0 0 7px #00f5ff,
+        0 0 15px #b34dff;
+
+    z-index: 5;
+}
+
+.potion-sparkle-one {
+    top: 8px;
+    right: 10px;
+
+    font-size: 17px;
+
+    animation: potionSparkle 2s ease-in-out infinite;
+}
+
+.potion-sparkle-two {
+    bottom: 8px;
+    left: 8px;
+
+    font-size: 13px;
+
+    animation: potionSparkle 2.5s ease-in-out infinite reverse;
+}
+
+/* FLOATING ANIMATION */
+
+@keyframes potionFloating {
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateY(-8px) rotate(3deg);
+    }
+}
+
+@keyframes potionSparkle {
+    0%, 100% {
+        opacity: 0.4;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.25);
+    }
+}
+
+/* =================================
+   COSMIC TUNNEL - 3D NEON ROCKET
+================================= */
+
+.cosmic-rocket-icon {
+    position: relative;
+    width: 110px;
+    height: 100px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: visible;
+    font-size: 0 !important;
+
+    animation: cosmicRocketFloat 3s ease-in-out infinite;
+
+    filter:
+        drop-shadow(0 0 12px rgba(0, 225, 255, 0.55))
+        drop-shadow(0 0 23px rgba(120, 70, 255, 0.5));
+}
+
+/* ROCKET ASSEMBLY */
+
+.cosmic-rocket {
+    position: relative;
+    width: 54px;
+    height: 75px;
+
+    transform: rotate(42deg);
+
+    z-index: 2;
+}
+
+/* ROCKET BODY */
+
+.rocket-body {
+    position: absolute;
+
+    left: 13px;
+    top: 17px;
+
+    width: 29px;
+    height: 48px;
+
+    border-radius: 50% 50% 35% 35%;
+
+    background: linear-gradient(
+        90deg,
+        #6355d9,
+        #b9faff 28%,
+        #ffffff 48%,
+        #55cfff 75%,
+        #5540c5
+    );
+
+    border: 1px solid rgba(190, 255, 255, 0.9);
+
+    box-shadow:
+        inset -5px 0 9px rgba(30, 30, 130, 0.55),
+        inset 4px 0 8px rgba(255, 255, 255, 0.8),
+        0 0 12px rgba(0, 225, 255, 0.75);
+}
+
+/* ROCKET NOSE */
+
+.rocket-nose {
+    position: absolute;
+
+    left: 13px;
+    top: 1px;
+
+    width: 29px;
+    height: 29px;
+
+    border-radius: 50% 50% 15% 15%;
+
+    background: linear-gradient(
+        135deg,
+        #ff9af2,
+        #a04cff 55%,
+        #5141d5
+    );
+
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+
+    filter:
+        drop-shadow(0 0 7px rgba(210, 100, 255, 0.9));
+}
+
+/* ROCKET WINDOW */
+
+.rocket-window {
+    position: absolute;
+
+    top: 12px;
+    left: 7px;
+
+    width: 13px;
+    height: 13px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 30% 25%,
+        #ffffff,
+        #74f7ff 35%,
+        #2373ff 75%
+    );
+
+    border: 2px solid #b9ffff;
+
+    box-shadow:
+        0 0 7px #00eaff,
+        inset 0 0 5px #ffffff;
+}
+
+/* BODY REFLECTION */
+
+.rocket-shine {
+    position: absolute;
+
+    top: 8px;
+    left: 4px;
+
+    width: 4px;
+    height: 26px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.85);
+
+    filter: blur(1px);
+}
+
+/* ROCKET FINS */
+
+.rocket-fin {
+    position: absolute;
+
+    top: 43px;
+
+    width: 18px;
+    height: 24px;
+
+    background: linear-gradient(
+        135deg,
+        #ff63d8,
+        #a044ff 65%,
+        #4932ba
+    );
+
+    border: 1px solid rgba(255, 190, 255, 0.85);
+
+    box-shadow: 0 0 9px rgba(185, 75, 255, 0.65);
+}
+
+.rocket-fin-left {
+    left: 0;
+
+    border-radius: 4px 2px 3px 12px;
+
+    transform: skewY(-18deg);
+}
+
+.rocket-fin-right {
+    right: -1px;
+
+    border-radius: 2px 4px 12px 3px;
+
+    transform: skewY(18deg);
+}
+
+/* ROCKET FLAME */
+
+.rocket-flame {
+    position: absolute;
+
+    left: 19px;
+    top: 59px;
+
+    width: 17px;
+    height: 22px;
+
+    border-radius: 50% 50% 55% 55%;
+
+    background: linear-gradient(
+        180deg,
+        #fff8a5,
+        #ff9b35 45%,
+        #ff3cba 80%,
+        transparent
+    );
+
+    filter: drop-shadow(0 0 9px #ff65d9);
+
+    z-index: -1;
+}
+
+/* FLAME CORE */
+
+.rocket-flame-core {
+    position: absolute;
+
+    left: 24px;
+    top: 62px;
+
+    width: 7px;
+    height: 15px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        180deg,
+        #ffffff,
+        #a5ffff,
+        #35baff,
+        transparent
+    );
+
+    filter: blur(1px);
+
+    z-index: -1;
+}
+
+/* SPARKLES */
+
+.rocket-spark {
+    position: absolute;
+
+    color: #9fffff;
+
+    text-shadow:
+        0 0 7px #00eaff,
+        0 0 15px #a94dff;
+
+    z-index: 4;
+}
+
+.rocket-spark-one {
+    top: 8px;
+    right: 8px;
+
+    font-size: 17px;
+
+    animation: rocketSparkle 2s ease-in-out infinite;
+}
+
+.rocket-spark-two {
+    bottom: 8px;
+    left: 8px;
+
+    font-size: 13px;
+
+    animation: rocketSparkle 2.5s ease-in-out infinite reverse;
+}
+
+/* FLOATING MOTION */
+
+@keyframes cosmicRocketFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateY(-8px) rotate(3deg);
+    }
+}
+
+@keyframes rocketSparkle {
+    0%, 100% {
+        opacity: 0.4;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.25);
+    }
+}
