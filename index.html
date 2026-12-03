@@ -6668,6 +6668,10 @@ function toggleVelocitySound() {
     }
 }
 
+window.pauseVelocityGame = pauseVelocityGame;
+window.resumeVelocityGame = resumeVelocityGame;
+window.exitVelocityGame = exitVelocityGame;
+window.toggleVelocitySound = toggleVelocitySound;
 
 
 function getVelocityPointToSegmentDistance(
@@ -6855,6 +6859,8 @@ function updateVelocityCompetitorLaserAI(
 }
 
 }
+
+window.startVelocityRound = startVelocityRound;
 
 
 function checkVelocityLaserCollision() {
