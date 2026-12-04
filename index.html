@@ -3983,6 +3983,27 @@ let velocityLaserBlackoutActive = false;
 let velocityHearts = 3;
 let velocityInvulnerableUntil = 0;
 
+function updateVelocityHearts() {
+
+    const heartsElement = document.getElementById(
+        'velocity-hearts'
+    );
+
+    if (!heartsElement) {
+        return;
+    }
+
+    const safeHearts = Math.max(
+        0,
+        Math.min(3, velocityHearts)
+    );
+
+    heartsElement.textContent =
+        '❤️'.repeat(safeHearts) +
+        '🖤'.repeat(3 - safeHearts);
+}
+
+
 // VELOCITY X AUDIO SYSTEM
 
 let velocityAudioContext = null;
@@ -5332,7 +5353,6 @@ function updateVelocityPlayerMovement(delta) {
 
 
 
-
 function velocityGameLoop(timestamp) {
 
     if (!velocityRunning) {
@@ -6078,6 +6098,7 @@ async function runVelocityCountdown(token) {
 
 
 
+
 async function startVelocityRound() {
 
     if (velocityRunning || velocityStarting) {
@@ -6423,6 +6444,7 @@ async function startVelocityRound() {
             pauseButton.disabled = false;
         }
     }
+}
 
 
 
@@ -6884,7 +6906,6 @@ function updateVelocityCompetitorLaserAI(
     }
 }
 
-}
 
 window.startVelocityRound = startVelocityRound;
 
