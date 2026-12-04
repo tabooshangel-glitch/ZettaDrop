@@ -4046,6 +4046,7 @@ let velocityLastPointerX = 0;
 let velocityLastPointerY = 0;
 
 
+
 function createVelocityScene() {
 
     try {
@@ -4689,45 +4690,46 @@ function createVelocityScene() {
         );
 
         // FOUR AI COMPETITORS
+        // ALL FIVE CRAFTS START SIDE BY SIDE
 
         velocityCompetitors = [];
 
-        const competitorData = [
+        const startingGrid = [
             {
-                x: -6,
-                y: 2,
-                z: -16,
+                x: -5.2,
+                y: -1.5,
+                z: 3,
                 body: 0xb8a0ff,
                 glow: 0xbf36ff,
                 alien: 0x66ff72
             },
             {
-                x: 5,
-                y: -2,
-                z: -24,
+                x: -2.6,
+                y: -1.5,
+                z: 3,
                 body: 0xffb56b,
                 glow: 0xff642d,
                 alien: 0x75ff55
             },
             {
-                x: -3,
-                y: -4,
-                z: -33,
+                x: 2.6,
+                y: -1.5,
+                z: 3,
                 body: 0x8fcfff,
                 glow: 0x248dff,
                 alien: 0x72ff4d
             },
             {
-                x: 6,
-                y: 4,
-                z: -42,
+                x: 5.2,
+                y: -1.5,
+                z: 3,
                 body: 0xffa6dc,
                 glow: 0xff38a8,
                 alien: 0x67ff64
             }
         ];
 
-        competitorData.forEach(data => {
+        startingGrid.forEach(data => {
 
             const competitor = createVelocityCraft(
                 data.body,
@@ -4809,6 +4811,7 @@ function createVelocityScene() {
         return false;
     }
 }
+
 
 
 
@@ -5353,6 +5356,9 @@ function updateVelocityPlayerMovement(delta) {
 
 
 
+
+
+
 function velocityGameLoop(timestamp) {
 
     if (!velocityRunning) {
@@ -5429,7 +5435,7 @@ function velocityGameLoop(timestamp) {
     velocityPlayerRaceProgress +=
         velocityGameSpeed * delta;
 
-    // MOVE FINISH GATE VISIBLY INSIDE TUNNEL
+    // MOVE FINISH GATE
 
     if (velocityFinishGate) {
 
@@ -5447,10 +5453,17 @@ function velocityGameLoop(timestamp) {
     // COMPETITOR MOVEMENT & RACE PROGRESS
 
     const competitorSpeedFactors = [
-        0.96,
-        0.98,
-        0.99,
-        0.95
+        1.08,
+        0.94,
+        1.12,
+        0.97
+    ];
+
+    const competitorBaseLanes = [
+        -5.2,
+        -2.6,
+        2.6,
+        5.2
     ];
 
     velocityCompetitors.forEach(
@@ -5464,23 +5477,46 @@ function velocityGameLoop(timestamp) {
                 velocityElapsed * (0.9 + index * 0.12);
 
             const baseX =
-                [-6, 5, -3, 6][index];
+                competitorBaseLanes[index];
 
-            const baseY =
-                [2, -2, -4, 4][index];
+            const baseY = -1.5;
+
+            // DYNAMIC SPEED VARIATION
 
             const speedVariation =
-                Math.sin(phase * 0.65) * 0.12;
+                Math.sin(phase * 0.65) * 0.18;
+
+            const boostWave =
+                Math.sin(
+                    velocityElapsed * 0.32 + index * 2.1
+                );
+
+            const temporaryBoost =
+                Math.max(0, boostWave) * 0.16;
+
+            const temporarySlowdown =
+                Math.max(0, -boostWave) * 0.10;
 
             const damagePenalty =
                 velocityCompetitorHearts[index] <= 0
                     ? 0.78
                     : 1;
 
+            const competitorSpeedFactor =
+                Math.max(
+                    0.65,
+                    competitorSpeedFactors[index] +
+                    speedVariation +
+                    temporaryBoost -
+                    temporarySlowdown
+                );
+
             const competitorSpeed =
                 velocityGameSpeed *
-                (competitorSpeedFactors[index] + speedVariation) *
+                competitorSpeedFactor *
                 damagePenalty;
+
+            // INDEPENDENT RACE PROGRESS
 
             velocityCompetitorRaceProgress[index] +=
                 competitorSpeed * delta;
@@ -5489,30 +5525,43 @@ function velocityGameLoop(timestamp) {
                 velocityCompetitorRaceProgress[index] -
                 velocityPlayerRaceProgress;
 
-            // FRAME-RATE INDEPENDENT MOVEMENT
+            // SMOOTH MOVEMENT
 
             const movementSmoothness =
                 1 - Math.pow(0.94, delta * 60);
 
+            // LANE MOVEMENT
+
+            const targetX =
+                baseX + Math.sin(phase) * 0.35;
+
+            const targetY =
+                baseY + Math.cos(phase * 0.8) * 0.18;
+
             competitor.position.x =
                 THREE.MathUtils.lerp(
                     competitor.position.x,
-                    baseX + Math.sin(phase) * 1.2,
+                    targetX,
                     movementSmoothness
                 );
 
             competitor.position.y =
                 THREE.MathUtils.lerp(
                     competitor.position.y,
-                    baseY + Math.cos(phase * 0.8) * 0.7,
+                    targetY,
                     movementSmoothness
                 );
 
+            // REAL RELATIVE RACE POSITION
+
+            const targetZ =
+                3 - progressDifference * 0.035;
+
             competitor.position.z =
                 THREE.MathUtils.clamp(
-                    -18 - progressDifference * 0.035,
+                    targetZ,
                     -55,
-                    -6
+                    9
                 );
 
             // LASER AVOIDANCE AND DAMAGE
@@ -5523,6 +5572,8 @@ function velocityGameLoop(timestamp) {
                 delta
             );
 
+            // CRAFT TILT
+
             competitor.rotation.z =
                 Math.sin(phase) * 0.12;
 
@@ -5531,24 +5582,9 @@ function velocityGameLoop(timestamp) {
         }
     );
 
-    // UPDATE LIVE RACE POSITION
+    // UPDATE LIVE RACE RANKING
 
-    const playerPosition =
-        1 + velocityCompetitorRaceProgress.filter(
-            progress =>
-                progress > velocityPlayerRaceProgress
-        ).length;
-
-    const positionElement =
-        document.getElementById(
-            'velocity-position'
-        );
-
-    if (positionElement) {
-
-        positionElement.textContent =
-            playerPosition + ' / 5';
-    }
+    updateVelocityRaceRanking();
 
     // CHECK PLAYER FINISH
 
@@ -5556,7 +5592,14 @@ function velocityGameLoop(timestamp) {
         velocityPlayerRaceProgress >= velocityRaceDistance
     ) {
 
-        finishVelocityRound('VICTORY');
+        const ranking =
+            updateVelocityRaceRanking();
+
+        finishVelocityRound(
+            ranking.playerRank === 1
+                ? 'VICTORY'
+                : 'RACE LOST'
+        );
 
         return;
     }
@@ -5571,7 +5614,14 @@ function velocityGameLoop(timestamp) {
 
     if (competitorFinished) {
 
-        finishVelocityRound('RACE LOST');
+        const ranking =
+            updateVelocityRaceRanking();
+
+        finishVelocityRound(
+            ranking.playerRank === 1
+                ? 'VICTORY'
+                : 'RACE LOST'
+        );
 
         return;
     }
@@ -5586,6 +5636,71 @@ function velocityGameLoop(timestamp) {
             Math.sin(velocityElapsed * 5) * 0.04;
     }
 
+    // DYNAMIC CAMERA MOVEMENT
+
+    if (velocityCamera && velocityPlayerCraft) {
+
+        const cameraSmoothness =
+            1 - Math.pow(0.90, delta * 60);
+
+        const cameraTargetX =
+            velocityPlayerCraft.position.x * 0.18;
+
+        const cameraTargetY =
+            3.5 +
+            (velocityPlayerCraft.position.y + 1.5) * 0.10;
+
+        velocityCamera.position.x =
+            THREE.MathUtils.lerp(
+                velocityCamera.position.x,
+                cameraTargetX,
+                cameraSmoothness
+            );
+
+        velocityCamera.position.y =
+            THREE.MathUtils.lerp(
+                velocityCamera.position.y,
+                cameraTargetY,
+                cameraSmoothness
+            );
+
+        const lookTargetX =
+            velocityPlayerCraft.position.x * 0.22;
+
+        const lookTargetY =
+            -0.5 +
+            (velocityPlayerCraft.position.y + 1.5) * 0.12;
+
+        velocityCamera.lookAt(
+            lookTargetX,
+            lookTargetY,
+            -12
+        );
+
+        // SPEED-BASED CAMERA FIELD OF VIEW
+
+        const targetFOV =
+            72 + speedStage * 1.5;
+
+        const nextFOV =
+            THREE.MathUtils.lerp(
+                velocityCamera.fov,
+                targetFOV,
+                cameraSmoothness
+            );
+
+        if (
+            Math.abs(
+                nextFOV - velocityCamera.fov
+            ) > 0.01
+        ) {
+
+            velocityCamera.fov = nextFOV;
+
+            velocityCamera.updateProjectionMatrix();
+        }
+    }
+
     // COLOR STAGES
 
     const colorStage = Math.min(
@@ -5593,30 +5708,30 @@ function velocityGameLoop(timestamp) {
         3
     );
 
+    const colorStages = [
+        {
+            background: 0x020b2c,
+            fog: 0x06265c
+        },
+        {
+            background: 0x17002e,
+            fog: 0x480078
+        },
+        {
+            background: 0x250508,
+            fog: 0x8b160c
+        },
+        {
+            background: 0x241500,
+            fog: 0x8a4a00
+        }
+    ];
+
     if (
         colorStage !== velocityCurrentColorStage
     ) {
 
         velocityCurrentColorStage = colorStage;
-
-        const colorStages = [
-            {
-                background: 0x020b2c,
-                fog: 0x06265c
-            },
-            {
-                background: 0x17002e,
-                fog: 0x480078
-            },
-            {
-                background: 0x250508,
-                fog: 0x8b160c
-            },
-            {
-                background: 0x241500,
-                fog: 0x8a4a00
-            }
-        ];
 
         const stage = colorStages[colorStage];
 
@@ -5682,25 +5797,6 @@ function velocityGameLoop(timestamp) {
 
         } else {
 
-            const colorStages = [
-                {
-                    background: 0x020b2c,
-                    fog: 0x06265c
-                },
-                {
-                    background: 0x17002e,
-                    fog: 0x480078
-                },
-                {
-                    background: 0x250508,
-                    fog: 0x8b160c
-                },
-                {
-                    background: 0x241500,
-                    fog: 0x8a4a00
-                }
-            ];
-
             const stage = colorStages[colorStage];
 
             velocityScene.background.setHex(
@@ -5751,20 +5847,14 @@ function velocityGameLoop(timestamp) {
         velocityElapsed >= velocityRaceDuration
     ) {
 
-        const finalPosition =
-            1 + velocityCompetitorRaceProgress.filter(
-                progress =>
-                    progress > velocityPlayerRaceProgress
-            ).length;
+        const ranking =
+            updateVelocityRaceRanking();
 
-        if (finalPosition === 1) {
-
-            finishVelocityRound('VICTORY');
-
-        } else {
-
-            finishVelocityRound('RACE LOST');
-        }
+        finishVelocityRound(
+            ranking.playerRank === 1
+                ? 'VICTORY'
+                : 'RACE LOST'
+        );
 
         return;
     }
@@ -5775,6 +5865,53 @@ function velocityGameLoop(timestamp) {
         velocityScene,
         velocityCamera
     );
+}
+
+
+
+function updateVelocityRaceRanking() {
+
+    const racers = [
+        {
+            id: 'player',
+            progress: velocityPlayerRaceProgress
+        }
+    ];
+
+    velocityCompetitorRaceProgress.forEach(
+        (progress, index) => {
+
+            racers.push({
+                id: 'competitor-' + index,
+                progress: progress
+            });
+        }
+    );
+
+    racers.sort(
+        (a, b) => b.progress - a.progress
+    );
+
+    const playerRank =
+        racers.findIndex(
+            racer => racer.id === 'player'
+        ) + 1;
+
+    const positionElement =
+        document.getElementById(
+            'velocity-position'
+        );
+
+    if (positionElement) {
+
+        positionElement.textContent =
+            playerRank + ' / ' + racers.length;
+    }
+
+    return {
+        racers,
+        playerRank
+    };
 }
 
 
@@ -7008,6 +7145,7 @@ function checkVelocityLaserCollision() {
 
 
 
+
 function finishVelocityRound(message) {
 
     if (!velocityRunning) {
@@ -7049,16 +7187,50 @@ function finishVelocityRound(message) {
         'velocity-result-overlay'
     );
 
+    // GET FINAL RANK
+
+    let finalRank = 5;
+
+    if (
+        message !== 'OUT OF HEARTS' &&
+        typeof updateVelocityRaceRanking === 'function'
+    ) {
+
+        const ranking =
+            updateVelocityRaceRanking();
+
+        finalRank = ranking.playerRank;
+    }
+
     // SHOW RESULT
 
-    if (message === 'VICTORY') {
+    if (message === 'OUT OF HEARTS') {
+
+        if (title) {
+            title.textContent = 'RACE OVER';
+        }
+
+        if (position) {
+            position.textContent =
+                'YOU RAN OUT OF HEARTS';
+        }
+
+        if (resultMessage) {
+            resultMessage.textContent =
+                'GREAT TRY, PILOT! GET READY FOR YOUR NEXT RACE.';
+        }
+
+        playVelocityLoseSound();
+
+    } else if (finalRank === 1) {
 
         if (title) {
             title.textContent = '🏆 YOU WON!';
         }
 
         if (position) {
-            position.textContent = 'POSITION: 1 / 5';
+            position.textContent =
+                'POSITION: 1 / 5';
         }
 
         if (resultMessage) {
@@ -7075,14 +7247,14 @@ function finishVelocityRound(message) {
         }
 
         if (position) {
-            position.textContent = message === 'OUT OF HEARTS'
-                ? 'YOU RAN OUT OF HEARTS'
-                : 'RACE FINISHED';
+            position.textContent =
+                'POSITION: ' + finalRank + ' / 5';
         }
 
         if (resultMessage) {
             resultMessage.textContent =
-                'GREAT TRY, PILOT! GET READY FOR YOUR NEXT RACE.';
+                'GREAT RACE, PILOT! YOU FINISHED IN POSITION ' +
+                finalRank + '.';
         }
 
         playVelocityLoseSound();
@@ -7094,7 +7266,6 @@ function finishVelocityRound(message) {
         overlay.style.display = 'flex';
     }
 }
-
 
 
 
