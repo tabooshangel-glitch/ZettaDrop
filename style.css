@@ -3157,3 +3157,101 @@ h2 {
         transform: scale(1.25);
     }
 }
+
+
+/* =========================================
+   ARCADE CARDS - FINAL ALIGNMENT & NEON FIX
+========================================= */
+
+/* CENTER COSMIC TUNNEL ROCKET */
+.cosmic-tunnel-card .cosmic-rocket-icon {
+    display: flex;
+    width: 110px;
+    height: 100px;
+    margin: 0 auto 12px;
+    align-items: center;
+    justify-content: center;
+}
+
+/* CENTER POTION LAB BOTTLE */
+.potion-lab-card .potion-card-icon {
+    display: flex;
+    width: 110px;
+    height: 100px;
+    margin: 0 auto 12px;
+    align-items: center;
+    justify-content: center;
+}
+
+/* CENTER SATURN AND WRAP THE RING AROUND IT */
+#saturn-cosmic-journey .saturn-card-icon {
+    position: relative;
+    display: flex;
+    width: 120px;
+    height: 100px;
+    margin: 0 auto 12px;
+    align-items: center;
+    justify-content: center;
+    transform-origin: center;
+    animation: saturnCardFloat 3s ease-in-out infinite;
+}
+
+#saturn-cosmic-journey .saturn-3d-planet {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#saturn-cosmic-journey .saturn-3d-ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(-24deg) rotateX(62deg);
+}
+
+/* UNIFY ALL PLAY BUTTONS */
+.arcade-game-card .arcade-game-status {
+    color: #ffffff;
+    background: linear-gradient(90deg, #792cff, #00bde9);
+    border: none;
+    box-shadow: 0 0 12px rgba(0, 200, 255, 0.35);
+}
+
+/* FIX VELOCITY X ATTEMPTS PANEL HEIGHT */
+.velocity-x-card .velocity-x-icon {
+    height: 100px;
+    margin-bottom: 12px;
+}
+
+/* NEON GAME TITLES - SIX DISTINCT COLORS */
+
+.arcade-games-grid > .arcade-game-card:nth-child(1) .arcade-game-name {
+    color: #65efff;
+    text-shadow: 0 0 7px #00dfff, 0 0 15px rgba(0, 223, 255, 0.7);
+}
+
+.arcade-games-grid > .arcade-game-card:nth-child(2) .arcade-game-name {
+    color: #ed9cff;
+    text-shadow: 0 0 7px #d65cff, 0 0 15px rgba(214, 92, 255, 0.7);
+}
+
+.arcade-games-grid > .arcade-game-card:nth-child(3) .arcade-game-name {
+    color: #ffd58a;
+    text-shadow: 0 0 7px #ffad42, 0 0 15px rgba(255, 173, 66, 0.7);
+}
+
+.arcade-games-grid > .arcade-game-card:nth-child(4) .arcade-game-name {
+    color: #8dffec;
+    text-shadow: 0 0 7px #36e8ff, 0 0 15px rgba(54, 232, 255, 0.7);
+}
+
+.arcade-games-grid > .arcade-game-card:nth-child(5) .arcade-game-name {
+    color: #b9a0ff;
+    text-shadow: 0 0 7px #8b5cff, 0 0 15px rgba(139, 92, 255, 0.7);
+}
+
+.arcade-games-grid > .arcade-game-card:nth-child(6) .arcade-game-name {
+    color: #ff9fcb;
+    text-shadow: 0 0 7px #ff55a8, 0 0 15px rgba(255, 85, 168, 0.7);
+}

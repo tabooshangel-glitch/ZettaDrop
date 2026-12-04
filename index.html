@@ -6530,8 +6530,20 @@ async function startVelocityRound() {
             velocityStars.visible = true;
         }
 
-        velocityTunnelRings.forEach(beam => {
-            beam.visible = true;
+        // RESET TUNNEL SECTIONS TO STARTING POSITIONS
+        velocityTunnelRings.forEach((section, index) => {
+
+            if (!section) {
+                return;
+            }
+
+            section.position.set(
+                0,
+                0,
+                -index * 12
+            );
+
+            section.visible = true;
         });
 
         // RESET PLAYER CRAFT
