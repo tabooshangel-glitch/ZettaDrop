@@ -3255,3 +3255,62 @@ h2 {
     color: #ff9fcb;
     text-shadow: 0 0 7px #ff55a8, 0 0 15px rgba(255, 85, 168, 0.7);
 }
+
+
+/* SATURN RING - CENTERED AROUND THE PLANET */
+
+#saturn-cosmic-journey .saturn-3d-ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 105px;
+    height: 37px;
+    z-index: 1;
+    transform: translate(-50%, -50%) rotate(-24deg) rotateX(62deg);
+}
+
+#saturn-cosmic-journey .saturn-3d-planet {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 2;
+    transform: translate(-50%, -50%);
+}
+
+/* VELOCITY X - ALIGN ATTEMPTS PANEL */
+
+.velocity-x-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.velocity-x-card .velocity-x-icon {
+    flex: 0 0 100px;
+    width: 100%;
+    height: 100px;
+    margin: 0 auto 12px;
+}
+
+.velocity-x-card .arcade-game-name {
+    width: 100%;
+    min-height: 14px;
+    margin-bottom: 8px;
+}
+
+.velocity-x-card .arcade-game-desc {
+    width: 100%;
+    min-height: 30px;
+    margin-bottom: 13px;
+}
+
+.velocity-x-card .arcade-game-status {
+    align-self: center;
+}
+
+.velocity-x-card .arcade-attempts-panel {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 16px;
+    flex-shrink: 0;
+}
