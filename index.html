@@ -4238,131 +4238,137 @@ function createVelocityScene() {
 
         initializeVelocityLaserSections();
 
-        // HEXAGONAL TUNNEL
+// HEXAGONAL TUNNEL
 
-        velocityTunnelRings = [];
+velocityTunnelRings = [];
 
-        const tunnelRadius = 12;
-        const tunnelLength = 12;
-        const tunnelSections = 18;
+const tunnelRadius = 12;
+const tunnelLength = 12;
+const tunnelSections = 18;
 
-        const railMaterial = new THREE.MeshBasicMaterial({
-            color: 0x087dff
-        });
+const railMaterial = new THREE.MeshBasicMaterial({
+    color: 0x087dff
+});
 
-        const neonMaterial = new THREE.MeshBasicMaterial({
-            color: 0x00eaff
-        });
+const neonMaterial = new THREE.MeshBasicMaterial({
+    color: 0x00eaff
+});
 
-        const violetMaterial = new THREE.MeshBasicMaterial({
-            color: 0x9c35ff
-        });
+const violetMaterial = new THREE.MeshBasicMaterial({
+    color: 0x9c35ff
+});
 
-        function addVelocityBeam(
-            start,
-            end,
-            radius,
+function addVelocityBeam(
+    parent,
+    start,
+    end,
+    radius,
+    material
+) {
+
+    const direction = new THREE.Vector3()
+        .subVectors(end, start);
+
+    const length = direction.length();
+
+    const geometry = new THREE.CylinderGeometry(
+        radius,
+        radius,
+        length,
+        8
+    );
+
+    const beam = new THREE.Mesh(
+        geometry,
+        material
+    );
+
+    beam.position.copy(
+        start.clone().add(end).multiplyScalar(0.5)
+    );
+
+    beam.quaternion.setFromUnitVectors(
+        new THREE.Vector3(0, 1, 0),
+        direction.normalize()
+    );
+
+    parent.add(beam);
+
+    return beam;
+}
+
+for (
+    let section = 0;
+    section <= tunnelSections;
+    section++
+) {
+
+    const tunnelGroup = new THREE.Group();
+
+    tunnelGroup.position.z =
+        -section * tunnelLength;
+
+    const vertices = [];
+
+    for (let side = 0; side < 6; side++) {
+
+        const angle =
+            (Math.PI / 3) * side +
+            Math.PI / 6;
+
+        vertices.push(
+            new THREE.Vector3(
+                Math.cos(angle) * tunnelRadius,
+                Math.sin(angle) * tunnelRadius,
+                0
+            )
+        );
+    }
+
+    // HEXAGON RING
+
+    for (let side = 0; side < 6; side++) {
+
+        const next = (side + 1) % 6;
+
+        const material =
+            section % 2 === 0
+                ? neonMaterial
+                : violetMaterial;
+
+        addVelocityBeam(
+            tunnelGroup,
+            vertices[side],
+            vertices[next],
+            0.075,
             material
-        ) {
+        );
+    }
 
-            const direction = new THREE.Vector3()
-                .subVectors(end, start);
+    // LONGITUDINAL TUNNEL RAILS
 
-            const length = direction.length();
+    if (section < tunnelSections) {
 
-            const geometry = new THREE.CylinderGeometry(
-                radius,
-                radius,
-                length,
-                8
+        for (let side = 0; side < 6; side++) {
+
+            const end = vertices[side].clone();
+
+            end.z -= tunnelLength;
+
+            addVelocityBeam(
+                tunnelGroup,
+                vertices[side],
+                end,
+                0.055,
+                railMaterial
             );
-
-            const beam = new THREE.Mesh(
-                geometry,
-                material
-            );
-
-            beam.position.copy(
-                start.clone().add(end).multiplyScalar(0.5)
-            );
-
-            beam.quaternion.setFromUnitVectors(
-                new THREE.Vector3(0, 1, 0),
-                direction.normalize()
-            );
-
-            velocityScene.add(beam);
-
-            return beam;
         }
+    }
 
-        for (
-            let section = 0;
-            section <= tunnelSections;
-            section++
-        ) {
+    velocityScene.add(tunnelGroup);
 
-            const z = -section * tunnelLength;
-
-            const vertices = [];
-
-            for (let side = 0; side < 6; side++) {
-
-                const angle =
-                    (Math.PI / 3) * side +
-                    Math.PI / 6;
-
-                vertices.push(
-                    new THREE.Vector3(
-                        Math.cos(angle) * tunnelRadius,
-                        Math.sin(angle) * tunnelRadius,
-                        z
-                    )
-                );
-            }
-
-            // HEXAGON RING
-
-            for (let side = 0; side < 6; side++) {
-
-                const next = (side + 1) % 6;
-
-                const material =
-                    section % 2 === 0
-                        ? neonMaterial
-                        : violetMaterial;
-
-                const beam = addVelocityBeam(
-                    vertices[side],
-                    vertices[next],
-                    0.075,
-                    material
-                );
-
-                velocityTunnelRings.push(beam);
-            }
-
-            // LONGITUDINAL TUNNEL RAILS
-
-            if (section < tunnelSections) {
-
-                for (let side = 0; side < 6; side++) {
-
-                    const end = vertices[side].clone();
-
-                    end.z -= tunnelLength;
-
-                    const rail = addVelocityBeam(
-                        vertices[side],
-                        end,
-                        0.055,
-                        railMaterial
-                    );
-
-                    velocityTunnelRings.push(rail);
-                }
-            }
-        }
+    velocityTunnelRings.push(tunnelGroup);
+}
 
         // VELOCITY FINISH GATE
 
@@ -4812,7 +4818,34 @@ function createVelocityScene() {
     }
 }
 
+function updateVelocityTunnel(delta) {
 
+    if (
+        !velocityPlayerCraft ||
+        !velocityTunnelRings ||
+        !velocityTunnelRings.length
+    ) {
+        return;
+    }
+
+    const playerZ =
+        velocityPlayerCraft.position.z;
+
+    const tunnelRecycleDistance = 228;
+
+    velocityTunnelRings.forEach(section => {
+
+        if (!section) {
+            return;
+        }
+
+        if (section.position.z > playerZ + 18) {
+
+            section.position.z -=
+                tunnelRecycleDistance;
+        }
+    });
+}
 
 
 function createVelocityLaserSection(z) {
@@ -5039,6 +5072,7 @@ function createVelocityLaserSection(z) {
 // CREATE AND RECYCLE LASER SECTIONS
 
 
+
 function initializeVelocityLaserSections() {
 
     // REMOVE OLD LASER SECTIONS
@@ -5090,6 +5124,7 @@ function initializeVelocityLaserSections() {
 }
 
 
+
 // MOVE LASER SECTIONS
 
 function updateVelocityLaserSections(delta) {
@@ -5097,11 +5132,14 @@ function updateVelocityLaserSections(delta) {
     if (
         !velocityScene ||
         !velocityLaserSections.length ||
+        !velocityPlayerCraft ||
         !Number.isFinite(delta) ||
         delta <= 0
     ) {
         return;
     }
+
+    const playerZ = velocityPlayerCraft.position.z;
 
     velocityLaserSections.forEach(section => {
 
@@ -5109,27 +5147,19 @@ function updateVelocityLaserSections(delta) {
             return;
         }
 
-        // MOVE LASER SECTION
+        // RECYCLE ONLY AFTER PLAYER PASSES THE LASER
 
-        section.position.z +=
-            velocityGameSpeed * delta;
-
-        // WAIT UNTIL SECTION PASSES PLAYER
-
-        if (section.position.z <= 8) {
+        if (section.position.z <= playerZ + 8) {
             return;
         }
 
-        // FIND FARTHEST LASER SECTION
+        // FIND FARTHEST SECTION AHEAD
 
-        let farthestZ = -220;
+        let farthestZ = Infinity;
 
         velocityLaserSections.forEach(otherSection => {
 
-            if (
-                otherSection &&
-                otherSection !== section
-            ) {
+            if (otherSection && otherSection !== section) {
 
                 farthestZ = Math.min(
                     farthestZ,
@@ -5138,12 +5168,12 @@ function updateVelocityLaserSections(delta) {
             }
         });
 
-        // RECYCLE SECTION BEHIND THE LAST ONE
+        // PLACE SECTION FAR AHEAD
 
         section.position.z =
             farthestZ - 24 - Math.random() * 5;
 
-        // REMOVE OLD BEAMS
+        // REMOVE OLD LASER OBJECTS
 
         while (section.children.length > 0) {
 
@@ -5174,7 +5204,7 @@ function updateVelocityLaserSections(delta) {
 
         section.userData.beams = [];
 
-        // CREATE NEW RANDOM LASER PATTERN
+        // CREATE NEW LASER PATTERN
 
         const replacement =
             createVelocityLaserSection(
@@ -5185,12 +5215,8 @@ function updateVelocityLaserSections(delta) {
             return;
         }
 
-        // COPY COLLISION DATA
-
         section.userData.beams =
             replacement.userData.beams || [];
-
-        // MOVE NEW BEAMS INTO EXISTING SECTION
 
         while (replacement.children.length > 0) {
 
@@ -5200,8 +5226,6 @@ function updateVelocityLaserSections(delta) {
 
             section.add(object);
         }
-
-        // REMOVE TEMPORARY GROUP
 
         velocityScene.remove(replacement);
     });
@@ -5314,46 +5338,143 @@ function initializeVelocityControls() {
 
 // SMOOTH PLAYER MOVEMENT
 
+
 function updateVelocityPlayerMovement(delta) {
 
-    if (!velocityPlayerCraft) {
+    if (
+        !velocityPlayerCraft ||
+        !Number.isFinite(delta) ||
+        delta <= 0
+    ) {
         return;
     }
 
-    const smoothFactor = 1 - Math.exp(
-        -7 * delta
+    const dt = Math.min(delta, 0.05);
+
+    const craft = velocityPlayerCraft;
+
+    // INITIALIZE MOVEMENT PHYSICS
+
+    if (!craft.userData.velocityMotion) {
+
+        craft.userData.velocityMotion = {
+            x: 0,
+            y: 0
+        };
+    }
+
+    const motion = craft.userData.velocityMotion;
+
+    // MOVEMENT LIMITS
+
+    const minX = -8;
+    const maxX = 8;
+
+    const minY = -6;
+    const maxY = 5;
+
+    const targetX = THREE.MathUtils.clamp(
+        velocityTargetX,
+        minX,
+        maxX
     );
 
-    velocityPlayerCraft.position.x += (
-        velocityTargetX -
-        velocityPlayerCraft.position.x
-    ) * smoothFactor;
-
-    velocityPlayerCraft.position.y += (
-        velocityTargetY -
-        velocityPlayerCraft.position.y
-    ) * smoothFactor;
-
-    // NATURAL UFO TILT
-
-    const horizontalDifference =
-        velocityTargetX -
-        velocityPlayerCraft.position.x;
-
-    velocityPlayerCraft.rotation.z = THREE.MathUtils.clamp(
-        -horizontalDifference * 0.08,
-        -0.35,
-        0.35
+    const targetY = THREE.MathUtils.clamp(
+        velocityTargetY,
+        minY,
+        maxY
     );
 
-    velocityPlayerCraft.rotation.x = THREE.MathUtils.clamp(
-        (velocityTargetY -
-        velocityPlayerCraft.position.y) * 0.04,
-        -0.2,
-        0.2
+    // STEERING RESPONSE
+
+    const horizontalError =
+        targetX - craft.position.x;
+
+    const verticalError =
+        targetY - craft.position.y;
+
+    const desiredVelocityX =
+        THREE.MathUtils.clamp(
+            horizontalError * 4.5,
+            -13,
+            13
+        );
+
+    const desiredVelocityY =
+        THREE.MathUtils.clamp(
+            verticalError * 4.0,
+            -10,
+            10
+        );
+
+    // ACCELERATION AND INERTIA
+
+    const acceleration = 34;
+
+    motion.x += THREE.MathUtils.clamp(
+        desiredVelocityX - motion.x,
+        -acceleration * dt,
+        acceleration * dt
     );
+
+    motion.y += THREE.MathUtils.clamp(
+        desiredVelocityY - motion.y,
+        -acceleration * dt,
+        acceleration * dt
+    );
+
+    // APPLY REAL LATERAL MOVEMENT
+
+    craft.position.x += motion.x * dt;
+    craft.position.y += motion.y * dt;
+
+    // KEEP CRAFT INSIDE THE TUNNEL
+
+    if (craft.position.x < minX) {
+        craft.position.x = minX;
+        motion.x = Math.max(0, motion.x);
+    }
+
+    if (craft.position.x > maxX) {
+        craft.position.x = maxX;
+        motion.x = Math.min(0, motion.x);
+    }
+
+    if (craft.position.y < minY) {
+        craft.position.y = minY;
+        motion.y = Math.max(0, motion.y);
+    }
+
+    if (craft.position.y > maxY) {
+        craft.position.y = maxY;
+        motion.y = Math.min(0, motion.y);
+    }
+
+    // NATURAL BANKING DURING TURNS
+
+    const targetRoll = THREE.MathUtils.clamp(
+        -motion.x * 0.035,
+        -0.42,
+        0.42
+    );
+
+    const targetPitch = THREE.MathUtils.clamp(
+        motion.y * 0.025,
+        -0.22,
+        0.22
+    );
+
+    const rotationSmoothness =
+        1 - Math.exp(-8 * dt);
+
+    craft.rotation.z += (
+        targetRoll - craft.rotation.z
+    ) * rotationSmoothness;
+
+    craft.rotation.x += (
+        targetPitch - craft.rotation.x
+    ) * rotationSmoothness;
 }
-
 
 
 
@@ -5381,7 +5502,7 @@ function velocityGameLoop(timestamp) {
     velocityLastFrame = timestamp;
     velocityElapsed += delta;
 
-    // SPEED INCREASE EVERY 20 SECONDS
+    // SPEED STAGES
 
     const speedStage = Math.floor(
         velocityElapsed / 20
@@ -5389,27 +5510,56 @@ function velocityGameLoop(timestamp) {
 
     velocityGameSpeed = 18 + speedStage * 5;
 
+    const speedIntensity = THREE.MathUtils.clamp(
+        (velocityGameSpeed - 18) / 20,
+        0,
+        1
+    );
+
     updateVelocityEngineSound();
 
-    // PLAYER MOVEMENT
+    // PLAYER STEERING
 
     updateVelocityPlayerMovement(delta);
 
-    // STAR MOVEMENT
+    if (!velocityPlayerCraft) {
+        return;
+    }
+
+    // REAL FORWARD MOVEMENT
+    // NEGATIVE Z IS THE FORWARD DIRECTION
+
+    const forwardDistance =
+        velocityGameSpeed * delta;
+
+    velocityPlayerCraft.position.z -=
+        forwardDistance;
+
+    velocityPlayerRaceProgress +=
+        forwardDistance;
+
+    const playerZ =
+    velocityPlayerCraft.position.z;
+
+    // CONTINUOUS TUNNEL MOVEMENT
+
+    updateVelocityTunnel(delta);
+
+    // STAR FIELD MOVEMENT RELATIVE TO PLAYER
 
     if (velocityStars) {
 
-        const positions = velocityStars.geometry
-            .attributes.position;
+        const positions =
+            velocityStars.geometry.attributes.position;
 
         for (let i = 0; i < positions.count; i++) {
 
             let z = positions.getZ(i);
 
-            z += velocityGameSpeed * delta;
+            if (z > playerZ + 15) {
 
-            if (z > 15) {
-                z = -240 - Math.random() * 30;
+                z =
+                    playerZ - 240 - Math.random() * 30;
             }
 
             positions.setZ(i, z);
@@ -5418,11 +5568,12 @@ function velocityGameLoop(timestamp) {
         positions.needsUpdate = true;
     }
 
-    // LASER OBSTACLE MOVEMENT
+    // LASERS STAY IN THE WORLD
+    // RECYCLE ONLY AFTER PLAYER PASSES THEM
 
     updateVelocityLaserSections(delta);
 
-    // LASER COLLISION
+    // PLAYER LASER COLLISION
 
     checkVelocityLaserCollision();
 
@@ -5430,27 +5581,26 @@ function velocityGameLoop(timestamp) {
         return;
     }
 
-    // PLAYER RACE PROGRESS
-
-    velocityPlayerRaceProgress +=
-        velocityGameSpeed * delta;
-
-    // MOVE FINISH GATE
+    // FINISH GATE APPROACH
 
     if (velocityFinishGate) {
 
         const progressRatio =
             THREE.MathUtils.clamp(
-                velocityPlayerRaceProgress / velocityRaceDistance,
+                velocityPlayerRaceProgress /
+                    velocityRaceDistance,
                 0,
                 1
             );
 
+        const remainingGateDistance =
+            180 - progressRatio * 170;
+
         velocityFinishGate.position.z =
-            -180 + progressRatio * 170;
+            playerZ - remainingGateDistance;
     }
 
-    // COMPETITOR MOVEMENT & RACE PROGRESS
+    // COMPETITOR RACING
 
     const competitorSpeedFactors = [
         1.08,
@@ -5476,12 +5626,7 @@ function velocityGameLoop(timestamp) {
             const phase =
                 velocityElapsed * (0.9 + index * 0.12);
 
-            const baseX =
-                competitorBaseLanes[index];
-
-            const baseY = -1.5;
-
-            // DYNAMIC SPEED VARIATION
+            // COMPETITOR BOOSTS
 
             const speedVariation =
                 Math.sin(phase * 0.65) * 0.18;
@@ -5516,7 +5661,7 @@ function velocityGameLoop(timestamp) {
                 competitorSpeedFactor *
                 damagePenalty;
 
-            // INDEPENDENT RACE PROGRESS
+            // INDEPENDENT COMPETITOR PROGRESS
 
             velocityCompetitorRaceProgress[index] +=
                 competitorSpeed * delta;
@@ -5525,18 +5670,29 @@ function velocityGameLoop(timestamp) {
                 velocityCompetitorRaceProgress[index] -
                 velocityPlayerRaceProgress;
 
-            // SMOOTH MOVEMENT
+            // VISIBLE RELATIVE POSITION
+
+            const targetZ =
+                playerZ - progressDifference * 0.45;
 
             const movementSmoothness =
                 1 - Math.pow(0.94, delta * 60);
 
+            competitor.position.z =
+                THREE.MathUtils.lerp(
+                    competitor.position.z,
+                    targetZ,
+                    movementSmoothness
+                );
+
             // LANE MOVEMENT
 
             const targetX =
-                baseX + Math.sin(phase) * 0.35;
+                competitorBaseLanes[index] +
+                Math.sin(phase) * 0.55;
 
             const targetY =
-                baseY + Math.cos(phase * 0.8) * 0.18;
+                -1.5 + Math.cos(phase * 0.8) * 0.22;
 
             competitor.position.x =
                 THREE.MathUtils.lerp(
@@ -5552,19 +5708,7 @@ function velocityGameLoop(timestamp) {
                     movementSmoothness
                 );
 
-            // REAL RELATIVE RACE POSITION
-
-            const targetZ =
-                3 - progressDifference * 0.035;
-
-            competitor.position.z =
-                THREE.MathUtils.clamp(
-                    targetZ,
-                    -55,
-                    9
-                );
-
-            // LASER AVOIDANCE AND DAMAGE
+            // COMPETITOR LASER AI
 
             updateVelocityCompetitorLaserAI(
                 competitor,
@@ -5572,21 +5716,21 @@ function velocityGameLoop(timestamp) {
                 delta
             );
 
-            // CRAFT TILT
+            // CRAFT BANKING
 
             competitor.rotation.z =
-                Math.sin(phase) * 0.12;
+                Math.sin(phase) * 0.15;
 
             competitor.rotation.x =
-                Math.cos(phase) * 0.06;
+                Math.cos(phase) * 0.07;
         }
     );
 
-    // UPDATE LIVE RACE RANKING
+    // LIVE RANKING
 
     updateVelocityRaceRanking();
 
-    // CHECK PLAYER FINISH
+    // PLAYER FINISH
 
     if (
         velocityPlayerRaceProgress >= velocityRaceDistance
@@ -5604,7 +5748,7 @@ function velocityGameLoop(timestamp) {
         return;
     }
 
-    // CHECK COMPETITOR FINISH
+    // COMPETITOR FINISH
 
     const competitorFinished =
         velocityCompetitorRaceProgress.some(
@@ -5626,19 +5770,14 @@ function velocityGameLoop(timestamp) {
         return;
     }
 
-    // PLAYER ENGINE ANIMATION
+    // PLAYER CRAFT ANIMATION
 
-    if (velocityPlayerCraft) {
+    velocityPlayerCraft.rotation.y =
+        Math.sin(velocityElapsed * 5) * 0.055;
 
-        velocityPlayerCraft.position.z = 3;
+    // CHASE CAMERA
 
-        velocityPlayerCraft.rotation.y =
-            Math.sin(velocityElapsed * 5) * 0.04;
-    }
-
-    // DYNAMIC CAMERA MOVEMENT
-
-    if (velocityCamera && velocityPlayerCraft) {
+    if (velocityCamera) {
 
         const cameraSmoothness =
             1 - Math.pow(0.90, delta * 60);
@@ -5649,6 +5788,9 @@ function velocityGameLoop(timestamp) {
         const cameraTargetY =
             3.5 +
             (velocityPlayerCraft.position.y + 1.5) * 0.10;
+
+        const cameraTargetZ =
+            playerZ + 11 + speedIntensity * 2;
 
         velocityCamera.position.x =
             THREE.MathUtils.lerp(
@@ -5664,41 +5806,35 @@ function velocityGameLoop(timestamp) {
                 cameraSmoothness
             );
 
-        const lookTargetX =
-            velocityPlayerCraft.position.x * 0.22;
-
-        const lookTargetY =
-            -0.5 +
-            (velocityPlayerCraft.position.y + 1.5) * 0.12;
+        velocityCamera.position.z =
+            THREE.MathUtils.lerp(
+                velocityCamera.position.z,
+                cameraTargetZ,
+                cameraSmoothness
+            );
 
         velocityCamera.lookAt(
-            lookTargetX,
-            lookTargetY,
-            -12
+            velocityPlayerCraft.position.x * 0.22,
+            -0.5 +
+                (velocityPlayerCraft.position.y + 1.5) * 0.12,
+            playerZ - 12 - speedIntensity * 8
         );
 
-        // SPEED-BASED CAMERA FIELD OF VIEW
+        // SPEED FOV
 
-        const targetFOV =
-            72 + speedStage * 1.5;
+        const targetFOV = Math.min(
+            72 + speedStage * 3 + speedIntensity * 9,
+            96
+        );
 
-        const nextFOV =
+        velocityCamera.fov =
             THREE.MathUtils.lerp(
                 velocityCamera.fov,
                 targetFOV,
                 cameraSmoothness
             );
 
-        if (
-            Math.abs(
-                nextFOV - velocityCamera.fov
-            ) > 0.01
-        ) {
-
-            velocityCamera.fov = nextFOV;
-
-            velocityCamera.updateProjectionMatrix();
-        }
+        velocityCamera.updateProjectionMatrix();
     }
 
     // COLOR STAGES
@@ -5744,20 +5880,15 @@ function velocityGameLoop(timestamp) {
         );
     }
 
-    // LASER TUNNEL BLACKOUT
+    // LASER BLACKOUT
 
-    const playerZ = velocityPlayerCraft
-        ? velocityPlayerCraft.position.z
-        : 3;
-
-    const laserBlackout = velocityLaserSections.some(
-        section => {
+    const laserBlackout =
+        velocityLaserSections.some(section => {
 
             return Math.abs(
                 section.position.z - playerZ
             ) < 8;
-        }
-    );
+        });
 
     if (
         laserBlackout !== velocityLaserBlackoutActive
@@ -5768,48 +5899,33 @@ function velocityGameLoop(timestamp) {
 
         velocityTunnelRings.forEach(beam => {
 
-            if (!laserBlackout) {
-
-                beam.visible = true;
-
-            } else {
-
-                beam.visible =
-                    Math.abs(
-                        beam.position.z - playerZ
-                    ) >= 16;
-            }
+            beam.visible =
+                !laserBlackout ||
+                Math.abs(
+                    beam.position.z - playerZ
+                ) >= 16;
         });
 
         if (velocityStars) {
             velocityStars.visible = !laserBlackout;
         }
 
-        if (laserBlackout) {
+        const stage = colorStages[colorStage];
 
-            velocityScene.background.setHex(
-                0x000000
-            );
+        velocityScene.background.setHex(
+            laserBlackout
+                ? 0x000000
+                : stage.background
+        );
 
-            velocityScene.fog.color.setHex(
-                0x030008
-            );
-
-        } else {
-
-            const stage = colorStages[colorStage];
-
-            velocityScene.background.setHex(
-                stage.background
-            );
-
-            velocityScene.fog.color.setHex(
-                stage.fog
-            );
-        }
+        velocityScene.fog.color.setHex(
+            laserBlackout
+                ? 0x030008
+                : stage.fog
+        );
     }
 
-    // TIMER HUD
+    // TIMER
 
     const remaining = Math.max(
         0,
@@ -5866,6 +5982,8 @@ function velocityGameLoop(timestamp) {
         velocityCamera
     );
 }
+
+
 
 
 
@@ -6236,6 +6354,7 @@ async function runVelocityCountdown(token) {
 
 
 
+
 async function startVelocityRound() {
 
     if (velocityRunning || velocityStarting) {
@@ -6253,9 +6372,7 @@ async function startVelocityRound() {
     try {
 
         // UNLOCK AUDIO
-
         try {
-
             initializeVelocityAudio();
 
             if (
@@ -6264,14 +6381,11 @@ async function startVelocityRound() {
             ) {
                 await velocityAudioContext.resume();
             }
-
         } catch (audioError) {
-
             console.warn(
                 'VELOCITY X audio resume failed:',
                 audioError
             );
-
             velocitySoundEnabled = false;
         }
 
@@ -6279,18 +6393,14 @@ async function startVelocityRound() {
             return;
         }
 
-        // CREATE SCENE BEFORE CONSUMING ATTEMPT
-
+        // CREATE SCENE
         if (!velocityInitialized) {
-
             const success = createVelocityScene();
 
             if (!success) {
-
                 alert(
                     'VELOCITY X engine could not load. Please refresh the app.'
                 );
-
                 return;
             }
         }
@@ -6303,7 +6413,6 @@ async function startVelocityRound() {
             alert(
                 'VELOCITY X engine could not load. Please refresh the app.'
             );
-
             return;
         }
 
@@ -6312,17 +6421,14 @@ async function startVelocityRound() {
         }
 
         // INITIALIZE CONTROLS
-
         if (!velocityControlsInitialized) {
             initializeVelocityControls();
         }
 
         // RESET LASER SECTIONS
-
         initializeVelocityLaserSections();
 
-        // CHECK ATTEMPT ONLY AFTER ENGINE SETUP
-
+        // CHECK ATTEMPT
         const response = await fetch(
             '/api/arcade/consume',
             {
@@ -6353,6 +6459,33 @@ async function startVelocityRound() {
 
             if (countdownToken === velocityCountdownToken) {
 
+                // CLOSE VELOCITY PAGE
+                const velocityPage = document.getElementById(
+                    'velocity-x-page'
+                );
+
+                if (velocityPage) {
+                    velocityPage.classList.remove('active');
+                }
+
+                // RETURN TO PREVIOUS ARCADE PAGE
+                if (window.velocityReturnPage) {
+                    window.velocityReturnPage.classList.add('active');
+                }
+
+                // RESTORE ARCADE TAB
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+
+                const arcadeTab = document.getElementById('tab-arcade');
+
+                if (arcadeTab) {
+                    arcadeTab.classList.add('active');
+                }
+
+                window.velocityReturnPage = null;
+
                 alert(
                     'No attempts left! Please try again after the cooldown.'
                 );
@@ -6364,62 +6497,35 @@ async function startVelocityRound() {
         loadArcadeAttempts();
 
         // RESET ROUND
-
         velocityElapsed = 0;
-
         velocityPlayerRaceProgress = 0;
-
-        velocityCompetitorRaceProgress = [
-            0, 0, 0, 0
-        ];
+        velocityCompetitorRaceProgress = [0, 0, 0, 0];
 
         // RESET FINISH GATE
-
         if (velocityFinishGate) {
-
-            velocityFinishGate.position.set(
-                0,
-                0,
-                -180
-            );
-
-            velocityFinishGate.rotation.set(
-                0,
-                0,
-                0
-            );
+            velocityFinishGate.position.set(0, 0, -180);
+            velocityFinishGate.rotation.set(0, 0, 0);
         }
 
         // RESET COMPETITOR HEARTS
-
-        velocityCompetitorHearts = [
-            3, 3, 3, 3
-        ];
+        velocityCompetitorHearts = [3, 3, 3, 3];
 
         velocityCompetitorInvulnerableUntil = [
             0, 0, 0, 0
         ];
 
         velocityLastFrame = 0;
-
         velocityGameSpeed = 18;
-
         velocityLastDisplayedSecond = -1;
-
         velocityCurrentColorStage = -1;
-
         velocityLaserBlackoutActive = false;
 
         velocityHearts = 3;
-
         velocityInvulnerableUntil = 0;
-
         velocityTargetX = 0;
-
         velocityTargetY = -1.5;
 
         // RESET STARS AND TUNNEL LIGHTS
-
         if (velocityStars) {
             velocityStars.visible = true;
         }
@@ -6429,50 +6535,44 @@ async function startVelocityRound() {
         });
 
         // RESET PLAYER CRAFT
+        velocityPlayerCraft.position.set(0, -1.5, 3);
+        velocityPlayerCraft.rotation.set(0, 0, 0);
 
-        velocityPlayerCraft.position.set(
-            0,
-            -1.5,
-            3
-        );
+        // RESET COMPETITORS TO STARTING GRID
+        const startingPositions = [
+            [-5.2, -1.5, 3],
+            [-2.6, -1.5, 3],
+            [2.6, -1.5, 3],
+            [5.2, -1.5, 3]
+        ];
 
-        velocityPlayerCraft.rotation.set(
-            0,
-            0,
-            0
-        );
+        velocityCompetitors.forEach((competitor, index) => {
 
-        // RESET COMPETITORS
+            const position = startingPositions[index];
 
-        velocityCompetitors.forEach(
-            (competitor, index) => {
-
-                const positions = [
-                    [-6, 2, -16],
-                    [5, -2, -24],
-                    [-3, -4, -33],
-                    [6, 4, -42]
-                ];
-
-                competitor.position.set(
-                    positions[index][0],
-                    positions[index][1],
-                    positions[index][2]
-                );
-
-                competitor.rotation.set(
-                    0,
-                    0,
-                    0
-                );
+            if (!competitor || !position) {
+                return;
             }
-        );
+
+            competitor.position.set(
+                position[0],
+                position[1],
+                position[2]
+            );
+
+            competitor.rotation.set(0, 0, 0);
+        });
+
+        // RESET CAMERA
+        if (velocityCamera) {
+            velocityCamera.position.set(0, 3.5, 11);
+            velocityCamera.lookAt(0, 0, -12);
+            velocityCamera.fov = 72;
+            velocityCamera.updateProjectionMatrix();
+        }
 
         // RESET HUD
-
-        const timer = document.getElementById(
-            'velocity-timer'
-        );
+        const timer = document.getElementById('velocity-timer');
 
         if (timer) {
             timer.textContent = '01:30';
@@ -6489,7 +6589,6 @@ async function startVelocityRound() {
         updateVelocityHearts();
 
         // HIDE OLD OVERLAYS
-
         const pauseOverlay = document.getElementById(
             'velocity-pause-overlay'
         );
@@ -6515,7 +6614,6 @@ async function startVelocityRound() {
         }
 
         // DISABLE PAUSE DURING COUNTDOWN
-
         if (pauseButton) {
             pauseButton.disabled = true;
         }
@@ -6526,7 +6624,6 @@ async function startVelocityRound() {
         );
 
         // 3 - 2 - 1 - GO
-
         const countdownCompleted =
             await runVelocityCountdown(countdownToken);
 
@@ -6538,8 +6635,9 @@ async function startVelocityRound() {
         }
 
         // START RACE
-
         velocityRunning = true;
+
+        window.velocityReturnPage = null;
 
         startVelocityEngineSound();
 
@@ -6559,7 +6657,6 @@ async function startVelocityRound() {
         stopVelocityEngineSound();
 
         if (countdownToken === velocityCountdownToken) {
-
             alert(
                 'Could not start VELOCITY X. Please try again.'
             );
@@ -6582,6 +6679,7 @@ async function startVelocityRound() {
         }
     }
 }
+
 
 
 
@@ -7495,6 +7593,7 @@ function exitVelocityGame() {
 
 
 // فتح شاشة اللعبة
+
 function openArcadeGame(gameId) {
 
     if (
@@ -7503,6 +7602,12 @@ function openArcadeGame(gameId) {
         gameId !== 'saturn-cosmic-journey' &&
         gameId !== 'velocity-x'
     ) return;
+
+    // SAVE THE PAGE TO RETURN TO IF VELOCITY IS BLOCKED
+    window.velocityReturnPage =
+        gameId === 'velocity-x'
+            ? document.querySelector('.page.active')
+            : null;
 
     document.querySelectorAll('.page').forEach(page => {
         page.classList.remove('active');
@@ -7547,6 +7652,7 @@ function openArcadeGame(gameId) {
         startVelocityRound();
     }
 }
+
 // بدء جولة جديدة
 async function startCosmicRound() {
     if (cosmicAttemptRequestPending) return;
