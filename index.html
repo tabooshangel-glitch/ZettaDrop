@@ -5480,7 +5480,6 @@ function updateVelocityPlayerMovement(delta) {
 
 
 
-
 function velocityGameLoop(timestamp) {
 
     if (!velocityRunning) {
@@ -5502,6 +5501,10 @@ function velocityGameLoop(timestamp) {
 
     velocityLastFrame = timestamp;
     velocityElapsed += delta;
+
+    // UPDATE LAUNCH SMOKE
+
+    updateVelocityLaunchSmoke(delta);
 
     // SPEED STAGES
 
@@ -5528,7 +5531,6 @@ function velocityGameLoop(timestamp) {
     }
 
     // REAL FORWARD MOVEMENT
-    // NEGATIVE Z IS THE FORWARD DIRECTION
 
     const forwardDistance =
         velocityGameSpeed * delta;
@@ -5542,13 +5544,22 @@ function velocityGameLoop(timestamp) {
     const playerZ =
         velocityPlayerCraft.position.z;
 
-    // CONTINUOUS TUNNEL MOVEMENT
+    // TUNNEL MOVEMENT AND RING VISIBILITY
 
     updateVelocityTunnel(delta);
 
-    // STAR FIELD MOVEMENT RELATIVE TO PLAYER
+    velocityTunnelRings.forEach(section => {
+
+        if (section) {
+            section.visible = true;
+        }
+    });
+
+    // STAR FIELD MOVEMENT
 
     if (velocityStars) {
+
+        velocityStars.visible = true;
 
         const positions =
             velocityStars.geometry.attributes.position;
@@ -5569,8 +5580,7 @@ function velocityGameLoop(timestamp) {
         positions.needsUpdate = true;
     }
 
-    // LASERS STAY IN THE WORLD
-    // RECYCLE ONLY AFTER PLAYER PASSES THEM
+    // LASER SECTIONS
 
     updateVelocityLaserSections(delta);
 
@@ -5838,7 +5848,7 @@ function velocityGameLoop(timestamp) {
         velocityCamera.updateProjectionMatrix();
     }
 
-    // COLOR STAGES
+    // COLOR STAGES - NO BLACKOUT
 
     const colorStage = Math.min(
         Math.floor(velocityElapsed / 20),
@@ -5869,47 +5879,20 @@ function velocityGameLoop(timestamp) {
     ) {
 
         velocityCurrentColorStage = colorStage;
+
+        const stage = colorStages[colorStage];
+
+        velocityScene.background.setHex(
+            stage.background
+        );
+
+        if (velocityScene.fog) {
+
+            velocityScene.fog.color.setHex(
+                stage.fog
+            );
+        }
     }
-
-    const stage = colorStages[colorStage];
-
-    // LASER BLACKOUT
-
-    const laserBlackout =
-        velocityLaserSections.some(section => {
-
-            return Math.abs(
-                section.position.z - playerZ
-            ) < 8;
-        });
-
-    velocityLaserBlackoutActive =
-        laserBlackout;
-
-    velocityTunnelRings.forEach(beam => {
-
-        beam.visible =
-            !laserBlackout ||
-            Math.abs(
-                beam.position.z - playerZ
-            ) >= 16;
-    });
-
-    if (velocityStars) {
-        velocityStars.visible = !laserBlackout;
-    }
-
-    velocityScene.background.setHex(
-        laserBlackout
-            ? 0x000000
-            : stage.background
-    );
-
-    velocityScene.fog.color.setHex(
-        laserBlackout
-            ? 0x030008
-            : stage.fog
-    );
 
     // TIMER
 
@@ -6033,6 +6016,16 @@ async function runVelocityCountdown(token) {
         return false;
     }
 
+    // REMOVE ANY OLD COUNTDOWN OVERLAY
+
+    const oldOverlay = document.getElementById(
+        'velocity-countdown-overlay'
+    );
+
+    if (oldOverlay) {
+        oldOverlay.remove();
+    }
+
     // COUNTDOWN DISPLAY
 
     const overlay = document.createElement('div');
@@ -6046,7 +6039,7 @@ async function runVelocityCountdown(token) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'rgba(0,0,0,0.25)',
+        background: 'rgba(0,0,0,0.18)',
         color: '#ffffff',
         fontSize: '76px',
         fontWeight: '900',
@@ -6057,114 +6050,48 @@ async function runVelocityCountdown(token) {
 
     container.appendChild(overlay);
 
-    // SMOKE PARTICLES
-
-    const crafts = [
-        velocityPlayerCraft,
-        ...velocityCompetitors
-    ];
-
-    const smokeParticles = [];
-
-    const smokeGeometry = new THREE.SphereGeometry(
-        0.16,
-        8,
-        8
-    );
-
-    crafts.forEach(craft => {
-
-        if (!craft) return;
-
-        for (let i = 0; i < 10; i++) {
-
-            const material = new THREE.MeshBasicMaterial({
-                color: 0xb9c5d8,
-                transparent: true,
-                opacity: 0.42,
-                depthWrite: false
-            });
-
-            const particle = new THREE.Mesh(
-                smokeGeometry,
-                material
-            );
-
-            particle.userData.age =
-                Math.random() * 0.9;
-
-            particle.userData.offsetX =
-                (Math.random() - 0.5) * 0.8;
-
-            particle.userData.offsetZ =
-                (Math.random() - 0.5) * 0.7;
-
-            particle.userData.baseX =
-                craft.position.x;
-
-            particle.userData.baseY =
-                craft.position.y - 0.48;
-
-            particle.userData.baseZ =
-                craft.position.z + 0.2;
-
-            velocityScene.add(particle);
-
-            smokeParticles.push(particle);
-        }
-    });
-
     // COUNTDOWN STATE
 
     let cancelled = false;
     let cleaned = false;
-    let smokeAnimationId = null;
-    let lastSmokeFrame = 0;
     let waitTimer = null;
     let waitResolver = null;
 
-    // CLEANUP RESOURCES
+    // CLEANUP
 
     function cleanupCountdown() {
 
-        if (cleaned) return;
+        if (cleaned) {
+            return;
+        }
 
         cleaned = true;
 
-        if (smokeAnimationId !== null) {
+        if (waitTimer !== null) {
 
-            cancelAnimationFrame(
-                smokeAnimationId
-            );
+            clearTimeout(waitTimer);
 
-            smokeAnimationId = null;
+            waitTimer = null;
         }
-
-        smokeParticles.forEach(particle => {
-
-            if (velocityScene) {
-                velocityScene.remove(particle);
-            }
-
-            particle.material.dispose();
-        });
-
-        smokeGeometry.dispose();
 
         if (overlay.parentNode) {
             overlay.remove();
         }
 
-        if (velocityCountdownCleanup === cancelCountdown) {
+        if (
+            velocityCountdownCleanup === cancelCountdown
+        ) {
             velocityCountdownCleanup = null;
         }
     }
 
-    // CANCEL COUNTDOWN IMMEDIATELY
+    // CANCEL COUNTDOWN
 
     function cancelCountdown() {
 
-        if (cancelled) return;
+        if (cancelled) {
+            return;
+        }
 
         cancelled = true;
 
@@ -6189,7 +6116,7 @@ async function runVelocityCountdown(token) {
 
     velocityCountdownCleanup = cancelCountdown;
 
-    // CANCELLABLE WAIT
+    // SHORT CANCELLABLE WAIT
 
     function wait(milliseconds) {
 
@@ -6207,71 +6134,6 @@ async function runVelocityCountdown(token) {
             }, milliseconds);
         });
     }
-
-    // SMOKE ANIMATION
-
-    function animateSmoke(timestamp) {
-
-        if (
-            cancelled ||
-            token !== velocityCountdownToken
-        ) {
-            return;
-        }
-
-        const delta = lastSmokeFrame
-            ? Math.min(
-                (timestamp - lastSmokeFrame) / 1000,
-                0.05
-            )
-            : 0;
-
-        lastSmokeFrame = timestamp;
-
-        smokeParticles.forEach(particle => {
-
-            particle.userData.age += delta;
-
-            if (particle.userData.age > 1.1) {
-
-                particle.userData.age = 0;
-
-                particle.userData.offsetX =
-                    (Math.random() - 0.5) * 0.8;
-
-                particle.userData.offsetZ =
-                    (Math.random() - 0.5) * 0.7;
-            }
-
-            const age = particle.userData.age;
-
-            particle.position.set(
-                particle.userData.baseX +
-                    particle.userData.offsetX,
-
-                particle.userData.baseY -
-                    age * 1.1,
-
-                particle.userData.baseZ +
-                    particle.userData.offsetZ
-            );
-
-            particle.scale.setScalar(
-                0.65 + age * 0.65
-            );
-
-            particle.material.opacity =
-                0.42 * (1 - age / 1.1);
-        });
-
-        smokeAnimationId = requestAnimationFrame(
-            animateSmoke
-        );
-    }
-
-    smokeAnimationId = requestAnimationFrame(
-        animateSmoke
-    );
 
     // COUNTDOWN
 
@@ -6292,7 +6154,7 @@ async function runVelocityCountdown(token) {
 
             playVelocityCountdown();
 
-            await wait(850);
+            await wait(650);
         }
 
         if (
@@ -6315,7 +6177,7 @@ async function runVelocityCountdown(token) {
 
         playVelocityGo();
 
-        await wait(550);
+        await wait(400);
 
         if (
             cancelled ||
@@ -6333,11 +6195,191 @@ async function runVelocityCountdown(token) {
 }
 
 
+function startVelocityLaunchSmoke() {
+
+    if (!velocityScene) {
+        return;
+    }
+
+    // CLEAN UP ANY PREVIOUS LAUNCH SMOKE
+
+    const previousSmoke =
+        velocityScene.userData.velocityLaunchSmoke;
+
+    if (previousSmoke) {
+
+        previousSmoke.particles.forEach(particle => {
+
+            velocityScene.remove(particle);
+
+            particle.material.dispose();
+        });
+
+        previousSmoke.geometry.dispose();
+
+        delete velocityScene.userData.velocityLaunchSmoke;
+    }
+
+    // SMOKE SETTINGS
+
+    const smokeGeometry = new THREE.SphereGeometry(
+        0.13,
+        8,
+        8
+    );
+
+    const smokeData = {
+        particles: [],
+        geometry: smokeGeometry,
+        duration: 1.8
+    };
+
+    // PLAYER AND COMPETITOR CRAFTS
+
+    const crafts = [
+        velocityPlayerCraft,
+        ...velocityCompetitors
+    ];
+
+    crafts.forEach(craft => {
+
+        if (!craft) {
+            return;
+        }
+
+        // CREATE EIGHT PARTICLES PER CRAFT
+
+        for (let i = 0; i < 8; i++) {
+
+            const material = new THREE.MeshBasicMaterial({
+                color: 0xb9d8e8,
+                transparent: true,
+                opacity: 0.55,
+                depthWrite: false
+            });
+
+            const particle = new THREE.Mesh(
+                smokeGeometry,
+                material
+            );
+
+            const spreadX =
+                (Math.random() - 0.5) * 0.55;
+
+            const spreadY =
+                (Math.random() - 0.5) * 0.25;
+
+            particle.position.set(
+                craft.position.x + spreadX,
+                craft.position.y - 0.35 + spreadY,
+                craft.position.z + 0.65
+            );
+
+            particle.scale.setScalar(
+                0.65 + Math.random() * 0.45
+            );
+
+            particle.userData.age = 0;
+
+            particle.userData.duration =
+                smokeData.duration;
+
+            particle.userData.velocityX =
+                (Math.random() - 0.5) * 0.9;
+
+            particle.userData.velocityY =
+                0.25 + Math.random() * 0.45;
+
+            particle.userData.velocityZ =
+                1.2 + Math.random() * 1.0;
+
+            velocityScene.add(particle);
+
+            smokeData.particles.push(particle);
+        }
+    });
+
+    velocityScene.userData.velocityLaunchSmoke =
+        smokeData;
+}
+
+
+function updateVelocityLaunchSmoke(delta) {
+
+    if (!velocityScene) {
+        return;
+    }
+
+    const smokeData =
+        velocityScene.userData.velocityLaunchSmoke;
+
+    if (!smokeData) {
+        return;
+    }
+
+    for (
+        let i = smokeData.particles.length - 1;
+        i >= 0;
+        i--
+    ) {
+
+        const particle = smokeData.particles[i];
+
+        particle.userData.age += delta;
+
+        const age = particle.userData.age;
+
+        const duration =
+            particle.userData.duration;
+
+        if (age >= duration) {
+
+            velocityScene.remove(particle);
+
+            particle.material.dispose();
+
+            smokeData.particles.splice(i, 1);
+
+            continue;
+        }
+
+        // MOVE SMOKE BACKWARDS
+
+        particle.position.x +=
+            particle.userData.velocityX * delta;
+
+        particle.position.y +=
+            particle.userData.velocityY * delta;
+
+        particle.position.z +=
+            particle.userData.velocityZ * delta;
+
+        // EXPAND SMOKE
+
+        const progress = age / duration;
+
+        particle.scale.setScalar(
+            0.7 + progress * 2.0
+        );
+
+        // FADE OUT
+
+        particle.material.opacity =
+            0.55 * (1 - progress);
+    }
+
+    // REMOVE SHARED GEOMETRY AFTER LAST PARTICLE
+
+    if (smokeData.particles.length === 0) {
+
+        smokeData.geometry.dispose();
+
+        delete velocityScene.userData.velocityLaunchSmoke;
+    }
+}
+
 
 // START VELOCITY X ROUND
-
-
-
 
 
 async function startVelocityRound() {
@@ -6357,7 +6399,9 @@ async function startVelocityRound() {
     try {
 
         // UNLOCK AUDIO
+
         try {
+
             initializeVelocityAudio();
 
             if (
@@ -6366,11 +6410,14 @@ async function startVelocityRound() {
             ) {
                 await velocityAudioContext.resume();
             }
+
         } catch (audioError) {
+
             console.warn(
                 'VELOCITY X audio resume failed:',
                 audioError
             );
+
             velocitySoundEnabled = false;
         }
 
@@ -6379,13 +6426,17 @@ async function startVelocityRound() {
         }
 
         // CREATE SCENE
+
         if (!velocityInitialized) {
+
             const success = createVelocityScene();
 
             if (!success) {
+
                 alert(
                     'VELOCITY X engine could not load. Please refresh the app.'
                 );
+
                 return;
             }
         }
@@ -6395,9 +6446,11 @@ async function startVelocityRound() {
             !velocityRenderer ||
             !velocityPlayerCraft
         ) {
+
             alert(
                 'VELOCITY X engine could not load. Please refresh the app.'
             );
+
             return;
         }
 
@@ -6406,14 +6459,30 @@ async function startVelocityRound() {
         }
 
         // INITIALIZE CONTROLS
+
         if (!velocityControlsInitialized) {
             initializeVelocityControls();
         }
 
+        // STOP ANY OLD ANIMATION LOOP
+
+        velocityRunning = false;
+
+        if (velocityAnimationId !== null) {
+
+            cancelAnimationFrame(
+                velocityAnimationId
+            );
+
+            velocityAnimationId = null;
+        }
+
         // RESET LASER SECTIONS
+
         initializeVelocityLaserSections();
 
         // CHECK ATTEMPT
+
         const response = await fetch(
             '/api/arcade/consume',
             {
@@ -6445,6 +6514,7 @@ async function startVelocityRound() {
             if (countdownToken === velocityCountdownToken) {
 
                 // CLOSE VELOCITY PAGE
+
                 const velocityPage = document.getElementById(
                     'velocity-x-page'
                 );
@@ -6453,17 +6523,21 @@ async function startVelocityRound() {
                     velocityPage.classList.remove('active');
                 }
 
-                // RETURN TO PREVIOUS ARCADE PAGE
+                // RETURN TO ARCADE PAGE
+
                 if (window.velocityReturnPage) {
                     window.velocityReturnPage.classList.add('active');
                 }
 
                 // RESTORE ARCADE TAB
+
                 document.querySelectorAll('.nav-item').forEach(item => {
                     item.classList.remove('active');
                 });
 
-                const arcadeTab = document.getElementById('tab-arcade');
+                const arcadeTab = document.getElementById(
+                    'tab-arcade'
+                );
 
                 if (arcadeTab) {
                     arcadeTab.classList.add('active');
@@ -6481,41 +6555,71 @@ async function startVelocityRound() {
 
         loadArcadeAttempts();
 
-        // RESET ROUND
+        // RESET ROUND PROGRESS
+
         velocityElapsed = 0;
+
         velocityPlayerRaceProgress = 0;
-        velocityCompetitorRaceProgress = [0, 0, 0, 0];
+
+        velocityCompetitorRaceProgress = [
+            0, 0, 0, 0
+        ];
 
         // RESET FINISH GATE
+
         if (velocityFinishGate) {
-            velocityFinishGate.position.set(0, 0, -180);
-            velocityFinishGate.rotation.set(0, 0, 0);
+
+            velocityFinishGate.position.set(
+                0,
+                0,
+                -180
+            );
+
+            velocityFinishGate.rotation.set(
+                0,
+                0,
+                0
+            );
         }
 
         // RESET COMPETITOR HEARTS
-        velocityCompetitorHearts = [3, 3, 3, 3];
+
+        velocityCompetitorHearts = [
+            3, 3, 3, 3
+        ];
 
         velocityCompetitorInvulnerableUntil = [
             0, 0, 0, 0
         ];
 
+        // RESET GAME STATE
+
         velocityLastFrame = 0;
+
         velocityGameSpeed = 18;
+
         velocityLastDisplayedSecond = -1;
+
         velocityCurrentColorStage = -1;
+
         velocityLaserBlackoutActive = false;
 
         velocityHearts = 3;
+
         velocityInvulnerableUntil = 0;
+
         velocityTargetX = 0;
+
         velocityTargetY = -1.5;
 
-        // RESET STARS AND TUNNEL LIGHTS
+        // RESTORE STARS
+
         if (velocityStars) {
             velocityStars.visible = true;
         }
 
-        // RESET TUNNEL SECTIONS TO STARTING POSITIONS
+        // RESET TUNNEL RINGS
+
         velocityTunnelRings.forEach((section, index) => {
 
             if (!section) {
@@ -6532,10 +6636,21 @@ async function startVelocityRound() {
         });
 
         // RESET PLAYER CRAFT
-        velocityPlayerCraft.position.set(0, -1.5, 3);
-        velocityPlayerCraft.rotation.set(0, 0, 0);
 
-        // RESET COMPETITORS TO STARTING GRID
+        velocityPlayerCraft.position.set(
+            0,
+            -1.5,
+            3
+        );
+
+        velocityPlayerCraft.rotation.set(
+            0,
+            0,
+            0
+        );
+
+        // RESET COMPETITORS
+
         const startingPositions = [
             [-5.2, -1.5, 3],
             [-2.6, -1.5, 3],
@@ -6557,19 +6672,52 @@ async function startVelocityRound() {
                 position[2]
             );
 
-            competitor.rotation.set(0, 0, 0);
+            competitor.rotation.set(
+                0,
+                0,
+                0
+            );
         });
 
         // RESET CAMERA
+
         if (velocityCamera) {
-            velocityCamera.position.set(0, 3.5, 11);
-            velocityCamera.lookAt(0, 0, -12);
+
+            velocityCamera.position.set(
+                0,
+                3.5,
+                11
+            );
+
+            velocityCamera.lookAt(
+                0,
+                0,
+                -12
+            );
+
             velocityCamera.fov = 72;
+
             velocityCamera.updateProjectionMatrix();
         }
 
+        // RESET BACKGROUND BEFORE FIRST RENDER
+
+        velocityScene.background.setHex(
+            0x020b2c
+        );
+
+        if (velocityScene.fog) {
+
+            velocityScene.fog.color.setHex(
+                0x06265c
+            );
+        }
+
         // RESET HUD
-        const timer = document.getElementById('velocity-timer');
+
+        const timer = document.getElementById(
+            'velocity-timer'
+        );
 
         if (timer) {
             timer.textContent = '01:30';
@@ -6586,6 +6734,7 @@ async function startVelocityRound() {
         updateVelocityHearts();
 
         // HIDE OLD OVERLAYS
+
         const pauseOverlay = document.getElementById(
             'velocity-pause-overlay'
         );
@@ -6611,9 +6760,12 @@ async function startVelocityRound() {
         }
 
         // DISABLE PAUSE DURING COUNTDOWN
+
         if (pauseButton) {
             pauseButton.disabled = true;
         }
+
+        // SHOW CLEAN STARTING SCENE
 
         velocityRenderer.render(
             velocityScene,
@@ -6621,6 +6773,7 @@ async function startVelocityRound() {
         );
 
         // 3 - 2 - 1 - GO
+
         const countdownCompleted =
             await runVelocityCountdown(countdownToken);
 
@@ -6632,9 +6785,14 @@ async function startVelocityRound() {
         }
 
         // START RACE
+
         velocityRunning = true;
 
         window.velocityReturnPage = null;
+
+        // LAUNCH SMOKE
+
+        startVelocityLaunchSmoke();
 
         startVelocityEngineSound();
 
@@ -6654,6 +6812,7 @@ async function startVelocityRound() {
         stopVelocityEngineSound();
 
         if (countdownToken === velocityCountdownToken) {
+
             alert(
                 'Could not start VELOCITY X. Please try again.'
             );
