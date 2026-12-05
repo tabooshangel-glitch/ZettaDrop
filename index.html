@@ -4066,6 +4066,7 @@ let velocityLastPointerY = 0;
 
 
 
+
 function createVelocityScene() {
 
     try {
@@ -4106,7 +4107,7 @@ function createVelocityScene() {
         velocityScene = new THREE.Scene();
 
         velocityScene.background = new THREE.Color(
-            0x020617
+            0x02030a
         );
 
         velocityScene.fog = new THREE.FogExp2(
@@ -4163,6 +4164,195 @@ function createVelocityScene() {
             THREE.ACESFilmicToneMapping;
 
         velocityRenderer.toneMappingExposure = 1.35;
+
+        // DEEP SPACE NEBULA BACKGROUND
+
+        const spaceGeometry = new THREE.PlaneGeometry(
+            1800,
+            1200
+        );
+
+        const spaceMaterial = new THREE.ShaderMaterial({
+
+            depthWrite: false,
+            depthTest: true,
+
+            uniforms: {},
+
+            vertexShader: `
+                varying vec2 vUv;
+
+                void main() {
+
+                    vUv = uv;
+
+                    gl_Position =
+                        projectionMatrix *
+                        modelViewMatrix *
+                        vec4(position, 1.0);
+                }
+            `,
+
+            fragmentShader: `
+                varying vec2 vUv;
+
+                float hash(vec2 p) {
+
+                    return fract(
+                        sin(dot(
+                            p,
+                            vec2(127.1, 311.7)
+                        )) * 43758.5453
+                    );
+                }
+
+                float noise(vec2 p) {
+
+                    vec2 i = floor(p);
+                    vec2 f = fract(p);
+
+                    f = f * f * (3.0 - 2.0 * f);
+
+                    float a = hash(i);
+                    float b = hash(i + vec2(1.0, 0.0));
+                    float c = hash(i + vec2(0.0, 1.0));
+                    float d = hash(i + vec2(1.0, 1.0));
+
+                    return mix(
+                        mix(a, b, f.x),
+                        mix(c, d, f.x),
+                        f.y
+                    );
+                }
+
+                float fbm(vec2 p) {
+
+                    float value = 0.0;
+                    float amplitude = 0.5;
+
+                    for (int i = 0; i < 5; i++) {
+
+                        value +=
+                            noise(p) * amplitude;
+
+                        p *= 2.0;
+
+                        amplitude *= 0.5;
+                    }
+
+                    return value;
+                }
+
+                void main() {
+
+                    vec2 uv = vUv;
+
+                    vec2 p = (uv - 0.5) *
+                        vec2(2.0, 1.5);
+
+                    float clouds = fbm(
+                        p * 3.0 + vec2(1.7, 2.4)
+                    );
+
+                    float clouds2 = fbm(
+                        p * 5.0 - vec2(2.1, 1.3)
+                    );
+
+                    float purpleCloud = smoothstep(
+                        0.32,
+                        0.78,
+                        clouds
+                    );
+
+                    float blueCloud = smoothstep(
+                        0.38,
+                        0.76,
+                        clouds2
+                    );
+
+                    float cyanCloud = smoothstep(
+                        0.55,
+                        0.82,
+                        fbm(p * 4.0 + vec2(4.2, 1.5))
+                    );
+
+                    vec3 color = vec3(
+                        0.003,
+                        0.005,
+                        0.022
+                    );
+
+                    color += vec3(
+                        0.20,
+                        0.025,
+                        0.42
+                    ) * purpleCloud * 0.85;
+
+                    color += vec3(
+                        0.015,
+                        0.10,
+                        0.48
+                    ) * blueCloud * 0.75;
+
+                    color += vec3(
+                        0.0,
+                        0.30,
+                        0.48
+                    ) * cyanCloud * 0.48;
+
+                    float pinkGlow = smoothstep(
+                        0.62,
+                        0.88,
+                        fbm(p * 2.5 + vec2(-3.0, 2.0))
+                    );
+
+                    color += vec3(
+                        0.42,
+                        0.025,
+                        0.22
+                    ) * pinkGlow * 0.35;
+
+                    float centerGlow = exp(
+                        -dot(p, p) * 1.5
+                    );
+
+                    color += vec3(
+                        0.035,
+                        0.025,
+                        0.12
+                    ) * centerGlow;
+
+                    float edgeFade = smoothstep(
+                        1.25,
+                        0.15,
+                        length(p)
+                    );
+
+                    color *=
+                        0.55 + edgeFade * 0.65;
+
+                    gl_FragColor = vec4(
+                        color,
+                        1.0
+                    );
+                }
+            `
+        });
+
+        const spaceBackground = new THREE.Mesh(
+            spaceGeometry,
+            spaceMaterial
+        );
+
+        spaceBackground.position.set(
+            0,
+            0,
+            -400
+        );
+
+        spaceBackground.frustumCulled = false;
+
+        velocityScene.add(spaceBackground);
 
         // LIGHTING
 
@@ -4267,8 +4457,6 @@ function createVelocityScene() {
             starMaterial
         );
 
-        // KEEP MOVING STARS VISIBLE
-
         velocityStars.frustumCulled = false;
 
         velocityScene.add(velocityStars);
@@ -4277,137 +4465,137 @@ function createVelocityScene() {
 
         initializeVelocityLaserSections();
 
-// HEXAGONAL TUNNEL
+        // HEXAGONAL TUNNEL
 
-velocityTunnelRings = [];
+        velocityTunnelRings = [];
 
-const tunnelRadius = 12;
-const tunnelLength = 12;
-const tunnelSections = 18;
+        const tunnelRadius = 12;
+        const tunnelLength = 12;
+        const tunnelSections = 18;
 
-const railMaterial = new THREE.MeshBasicMaterial({
-    color: 0x087dff
-});
+        const railMaterial = new THREE.MeshBasicMaterial({
+            color: 0x087dff
+        });
 
-const neonMaterial = new THREE.MeshBasicMaterial({
-    color: 0x00eaff
-});
+        const neonMaterial = new THREE.MeshBasicMaterial({
+            color: 0x00eaff
+        });
 
-const violetMaterial = new THREE.MeshBasicMaterial({
-    color: 0x9c35ff
-});
+        const violetMaterial = new THREE.MeshBasicMaterial({
+            color: 0x9c35ff
+        });
 
-function addVelocityBeam(
-    parent,
-    start,
-    end,
-    radius,
-    material
-) {
-
-    const direction = new THREE.Vector3()
-        .subVectors(end, start);
-
-    const length = direction.length();
-
-    const geometry = new THREE.CylinderGeometry(
-        radius,
-        radius,
-        length,
-        8
-    );
-
-    const beam = new THREE.Mesh(
-        geometry,
-        material
-    );
-
-    beam.position.copy(
-        start.clone().add(end).multiplyScalar(0.5)
-    );
-
-    beam.quaternion.setFromUnitVectors(
-        new THREE.Vector3(0, 1, 0),
-        direction.normalize()
-    );
-
-    parent.add(beam);
-
-    return beam;
-}
-
-for (
-    let section = 0;
-    section <= tunnelSections;
-    section++
-) {
-
-    const tunnelGroup = new THREE.Group();
-
-    tunnelGroup.position.z =
-        -section * tunnelLength;
-
-    const vertices = [];
-
-    for (let side = 0; side < 6; side++) {
-
-        const angle =
-            (Math.PI / 3) * side +
-            Math.PI / 6;
-
-        vertices.push(
-            new THREE.Vector3(
-                Math.cos(angle) * tunnelRadius,
-                Math.sin(angle) * tunnelRadius,
-                0
-            )
-        );
-    }
-
-    // HEXAGON RING
-
-    for (let side = 0; side < 6; side++) {
-
-        const next = (side + 1) % 6;
-
-        const material =
-            section % 2 === 0
-                ? neonMaterial
-                : violetMaterial;
-
-        addVelocityBeam(
-            tunnelGroup,
-            vertices[side],
-            vertices[next],
-            0.075,
+        function addVelocityBeam(
+            parent,
+            start,
+            end,
+            radius,
             material
-        );
-    }
+        ) {
 
-    // LONGITUDINAL TUNNEL RAILS
+            const direction = new THREE.Vector3()
+                .subVectors(end, start);
 
-    if (section < tunnelSections) {
+            const length = direction.length();
 
-        for (let side = 0; side < 6; side++) {
-
-            const end = vertices[side].clone();
-
-            end.z -= tunnelLength;
-
-            addVelocityBeam(
-                tunnelGroup,
-                vertices[side],
-                end,
-                0.055,
-                railMaterial
+            const geometry = new THREE.CylinderGeometry(
+                radius,
+                radius,
+                length,
+                8
             );
+
+            const beam = new THREE.Mesh(
+                geometry,
+                material
+            );
+
+            beam.position.copy(
+                start.clone().add(end).multiplyScalar(0.5)
+            );
+
+            beam.quaternion.setFromUnitVectors(
+                new THREE.Vector3(0, 1, 0),
+                direction.normalize()
+            );
+
+            parent.add(beam);
+
+            return beam;
         }
-    }
 
-    velocityScene.add(tunnelGroup);
+        for (
+            let section = 0;
+            section <= tunnelSections;
+            section++
+        ) {
 
-    velocityTunnelRings.push(tunnelGroup);
-}
+            const tunnelGroup = new THREE.Group();
+
+            tunnelGroup.position.z =
+                -section * tunnelLength;
+
+            const vertices = [];
+
+            for (let side = 0; side < 6; side++) {
+
+                const angle =
+                    (Math.PI / 3) * side +
+                    Math.PI / 6;
+
+                vertices.push(
+                    new THREE.Vector3(
+                        Math.cos(angle) * tunnelRadius,
+                        Math.sin(angle) * tunnelRadius,
+                        0
+                    )
+                );
+            }
+
+            // HEXAGON RING
+
+            for (let side = 0; side < 6; side++) {
+
+                const next = (side + 1) % 6;
+
+                const material =
+                    section % 2 === 0
+                        ? neonMaterial
+                        : violetMaterial;
+
+                addVelocityBeam(
+                    tunnelGroup,
+                    vertices[side],
+                    vertices[next],
+                    0.075,
+                    material
+                );
+            }
+
+            // LONGITUDINAL TUNNEL RAILS
+
+            if (section < tunnelSections) {
+
+                for (let side = 0; side < 6; side++) {
+
+                    const end = vertices[side].clone();
+
+                    end.z -= tunnelLength;
+
+                    addVelocityBeam(
+                        tunnelGroup,
+                        vertices[side],
+                        end,
+                        0.055,
+                        railMaterial
+                    );
+                }
+            }
+
+            velocityScene.add(tunnelGroup);
+
+            velocityTunnelRings.push(tunnelGroup);
+        }
 
         // VELOCITY FINISH GATE
 
@@ -4735,7 +4923,6 @@ for (
         );
 
         // FOUR AI COMPETITORS
-        // ALL FIVE CRAFTS START SIDE BY SIDE
 
         velocityCompetitors = [];
 
@@ -4856,6 +5043,7 @@ for (
         return false;
     }
 }
+
 
 function resetVelocityStars() {
 
