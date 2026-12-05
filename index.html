@@ -4067,6 +4067,7 @@ let velocityLastPointerY = 0;
 
 
 
+
 function createVelocityScene() {
 
     try {
@@ -4168,16 +4169,21 @@ function createVelocityScene() {
         // DEEP SPACE NEBULA BACKGROUND
 
         const spaceGeometry = new THREE.PlaneGeometry(
-            1800,
-            1200
+            2600,
+            1800
         );
 
         const spaceMaterial = new THREE.ShaderMaterial({
 
             depthWrite: false,
-            depthTest: true,
+            depthTest: false,
+            side: THREE.DoubleSide,
 
-            uniforms: {},
+            uniforms: {
+                uStage: {
+                    value: 0
+                }
+            },
 
             vertexShader: `
                 varying vec2 vUv;
@@ -4195,6 +4201,7 @@ function createVelocityScene() {
 
             fragmentShader: `
                 varying vec2 vUv;
+                uniform float uStage;
 
                 float hash(vec2 p) {
 
@@ -4276,57 +4283,331 @@ function createVelocityScene() {
                         fbm(p * 4.0 + vec2(4.2, 1.5))
                     );
 
-                    vec3 color = vec3(
-                        0.003,
-                        0.005,
-                        0.022
-                    );
-
-                    color += vec3(
-                        0.20,
-                        0.025,
-                        0.42
-                    ) * purpleCloud * 0.85;
-
-                    color += vec3(
-                        0.015,
-                        0.10,
-                        0.48
-                    ) * blueCloud * 0.75;
-
-                    color += vec3(
-                        0.0,
-                        0.30,
-                        0.48
-                    ) * cyanCloud * 0.48;
-
                     float pinkGlow = smoothstep(
                         0.62,
                         0.88,
                         fbm(p * 2.5 + vec2(-3.0, 2.0))
                     );
 
-                    color += vec3(
-                        0.42,
-                        0.025,
-                        0.22
-                    ) * pinkGlow * 0.35;
-
                     float centerGlow = exp(
                         -dot(p, p) * 1.5
                     );
-
-                    color += vec3(
-                        0.035,
-                        0.025,
-                        0.12
-                    ) * centerGlow;
 
                     float edgeFade = smoothstep(
                         1.25,
                         0.15,
                         length(p)
                     );
+
+                    float stage = clamp(
+                        uStage,
+                        0.0,
+                        3.0
+                    );
+
+                    // ORIGINAL PURPLE / BLUE / CYAN / PINK
+
+                    vec3 baseColor = vec3(
+                        0.003,
+                        0.005,
+                        0.022
+                    );
+
+                    vec3 purpleColor = vec3(
+                        0.20,
+                        0.025,
+                        0.42
+                    );
+
+                    vec3 blueColor = vec3(
+                        0.015,
+                        0.10,
+                        0.48
+                    );
+
+                    vec3 cyanColor = vec3(
+                        0.0,
+                        0.30,
+                        0.48
+                    );
+
+                    vec3 pinkColor = vec3(
+                        0.42,
+                        0.025,
+                        0.22
+                    );
+
+                    vec3 centerColor = vec3(
+                        0.035,
+                        0.025,
+                        0.12
+                    );
+
+                    // TURQUOISE / EMERALD
+
+                    vec3 tealBase = vec3(
+                        0.002,
+                        0.018,
+                        0.018
+                    );
+
+                    vec3 tealPurple = vec3(
+                        0.005,
+                        0.28,
+                        0.22
+                    );
+
+                    vec3 tealBlue = vec3(
+                        0.0,
+                        0.20,
+                        0.38
+                    );
+
+                    vec3 tealCyan = vec3(
+                        0.0,
+                        0.55,
+                        0.32
+                    );
+
+                    vec3 tealPink = vec3(
+                        0.02,
+                        0.35,
+                        0.20
+                    );
+
+                    vec3 tealCenter = vec3(
+                        0.005,
+                        0.09,
+                        0.075
+                    );
+
+                    // GOLD / ORANGE / PINK
+
+                    vec3 goldBase = vec3(
+                        0.025,
+                        0.008,
+                        0.002
+                    );
+
+                    vec3 goldPurple = vec3(
+                        0.42,
+                        0.10,
+                        0.015
+                    );
+
+                    vec3 goldBlue = vec3(
+                        0.55,
+                        0.16,
+                        0.015
+                    );
+
+                    vec3 goldCyan = vec3(
+                        0.65,
+                        0.35,
+                        0.02
+                    );
+
+                    vec3 goldPink = vec3(
+                        0.55,
+                        0.045,
+                        0.12
+                    );
+
+                    vec3 goldCenter = vec3(
+                        0.12,
+                        0.045,
+                        0.008
+                    );
+
+                    // ELECTRIC VIOLET / ROYAL BLUE / CYAN
+
+                    vec3 finalBase = vec3(
+                        0.008,
+                        0.003,
+                        0.035
+                    );
+
+                    vec3 finalPurple = vec3(
+                        0.32,
+                        0.02,
+                        0.65
+                    );
+
+                    vec3 finalBlue = vec3(
+                        0.04,
+                        0.12,
+                        0.72
+                    );
+
+                    vec3 finalCyan = vec3(
+                        0.0,
+                        0.55,
+                        0.75
+                    );
+
+                    vec3 finalPink = vec3(
+                        0.45,
+                        0.02,
+                        0.42
+                    );
+
+                    vec3 finalCenter = vec3(
+                        0.07,
+                        0.025,
+                        0.20
+                    );
+
+                    // SMOOTH COLOR TRANSITIONS
+
+                    if (stage < 1.0) {
+
+                        float t = smoothstep(
+                            0.0,
+                            1.0,
+                            stage
+                        );
+
+                        baseColor = mix(
+                            baseColor,
+                            tealBase,
+                            t
+                        );
+
+                        purpleColor = mix(
+                            purpleColor,
+                            tealPurple,
+                            t
+                        );
+
+                        blueColor = mix(
+                            blueColor,
+                            tealBlue,
+                            t
+                        );
+
+                        cyanColor = mix(
+                            cyanColor,
+                            tealCyan,
+                            t
+                        );
+
+                        pinkColor = mix(
+                            pinkColor,
+                            tealPink,
+                            t
+                        );
+
+                        centerColor = mix(
+                            centerColor,
+                            tealCenter,
+                            t
+                        );
+
+                    } else if (stage < 2.0) {
+
+                        float t = smoothstep(
+                            1.0,
+                            2.0,
+                            stage
+                        );
+
+                        baseColor = mix(
+                            tealBase,
+                            goldBase,
+                            t
+                        );
+
+                        purpleColor = mix(
+                            tealPurple,
+                            goldPurple,
+                            t
+                        );
+
+                        blueColor = mix(
+                            tealBlue,
+                            goldBlue,
+                            t
+                        );
+
+                        cyanColor = mix(
+                            tealCyan,
+                            goldCyan,
+                            t
+                        );
+
+                        pinkColor = mix(
+                            tealPink,
+                            goldPink,
+                            t
+                        );
+
+                        centerColor = mix(
+                            tealCenter,
+                            goldCenter,
+                            t
+                        );
+
+                    } else {
+
+                        float t = smoothstep(
+                            2.0,
+                            3.0,
+                            stage
+                        );
+
+                        baseColor = mix(
+                            goldBase,
+                            finalBase,
+                            t
+                        );
+
+                        purpleColor = mix(
+                            goldPurple,
+                            finalPurple,
+                            t
+                        );
+
+                        blueColor = mix(
+                            goldBlue,
+                            finalBlue,
+                            t
+                        );
+
+                        cyanColor = mix(
+                            goldCyan,
+                            finalCyan,
+                            t
+                        );
+
+                        pinkColor = mix(
+                            goldPink,
+                            finalPink,
+                            t
+                        );
+
+                        centerColor = mix(
+                            goldCenter,
+                            finalCenter,
+                            t
+                        );
+                    }
+
+                    vec3 color = baseColor;
+
+                    color +=
+                        purpleColor * purpleCloud * 0.85;
+
+                    color +=
+                        blueColor * blueCloud * 0.75;
+
+                    color +=
+                        cyanColor * cyanCloud * 0.48;
+
+                    color +=
+                        pinkColor * pinkGlow * 0.35;
+
+                    color +=
+                        centerColor * centerGlow;
 
                     color *=
                         0.55 + edgeFade * 0.65;
@@ -4352,7 +4633,14 @@ function createVelocityScene() {
 
         spaceBackground.frustumCulled = false;
 
+        spaceBackground.renderOrder = -1000;
+
         velocityScene.add(spaceBackground);
+
+        // STORE BACKGROUND FOR GAME LOOP
+
+        velocityScene.userData.spaceBackground =
+            spaceBackground;
 
         // LIGHTING
 
@@ -5043,6 +5331,7 @@ function createVelocityScene() {
         return false;
     }
 }
+
 
 
 function resetVelocityStars() {
@@ -5743,6 +6032,7 @@ function updateVelocityPlayerMovement(delta) {
 
 
 
+
 function velocityGameLoop(timestamp) {
 
     if (!velocityRunning) {
@@ -5831,8 +6121,6 @@ function velocityGameLoop(timestamp) {
 
             let z = positions.getZ(i);
 
-            // RECYCLE STARS OUTSIDE THE ACTIVE RANGE
-
             if (
                 z > playerZ + 5 ||
                 z < playerZ - 260
@@ -5904,8 +6192,6 @@ function velocityGameLoop(timestamp) {
 
             const phase =
                 velocityElapsed * (0.9 + index * 0.12);
-
-            // COMPETITOR BOOSTS
 
             const speedVariation =
                 Math.sin(phase * 0.65) * 0.18;
@@ -6116,50 +6402,52 @@ function velocityGameLoop(timestamp) {
         velocityCamera.updateProjectionMatrix();
     }
 
-    // COLOR STAGES - NO BLACKOUT
-
-    const colorStage = Math.min(
-        Math.floor(velocityElapsed / 20),
-        3
-    );
-
-    const colorStages = [
-        {
-            background: 0x020b2c,
-            fog: 0x06265c
-        },
-        {
-            background: 0x17002e,
-            fog: 0x480078
-        },
-        {
-            background: 0x250508,
-            fog: 0x8b160c
-        },
-        {
-            background: 0x241500,
-            fog: 0x8a4a00
-        }
-    ];
+    // CONTINUOUS NEBULA COLOR TRANSITIONS
 
     if (
-        colorStage !== velocityCurrentColorStage
+        velocityScene &&
+        velocityCamera &&
+        velocityScene.userData.spaceBackground
     ) {
 
-        velocityCurrentColorStage = colorStage;
+        const spaceBackground =
+            velocityScene.userData.spaceBackground;
 
-        const stage = colorStages[colorStage];
+        const nebulaStage =
+            THREE.MathUtils.clamp(
+                velocityElapsed / 20,
+                0,
+                3
+            );
 
-        velocityScene.background.setHex(
-            stage.background
+        // UPDATE NEBULA COLORS
+
+        if (
+            spaceBackground.material &&
+            spaceBackground.material.uniforms &&
+            spaceBackground.material.uniforms.uStage
+        ) {
+
+            spaceBackground.material.uniforms.uStage.value =
+                nebulaStage;
+        }
+
+        // KEEP NEBULA BEHIND THE MOVING CAMERA
+
+        spaceBackground.position.copy(
+            velocityCamera.position
         );
 
-        if (velocityScene.fog) {
+        spaceBackground.position.add(
+            new THREE.Vector3(0, 0, -400)
+                .applyQuaternion(
+                    velocityCamera.quaternion
+                )
+        );
 
-            velocityScene.fog.color.setHex(
-                stage.fog
-            );
-        }
+        spaceBackground.quaternion.copy(
+            velocityCamera.quaternion
+        );
     }
 
     // TIMER
@@ -6219,6 +6507,7 @@ function velocityGameLoop(timestamp) {
         velocityCamera
     );
 }
+
 
 
 
