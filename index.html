@@ -4744,33 +4744,33 @@ for (
                 x: -5.2,
                 y: -1.5,
                 z: 3,
-                body: 0xb8a0ff,
-                glow: 0xbf36ff,
-                alien: 0xd9a6ff
+                body: 0xff3030,
+                glow: 0xff0000,
+                alien: 0xffb0b0
             },
             {
                 x: -2.6,
                 y: -1.5,
                 z: 3,
-                body: 0xffb56b,
-                glow: 0xff642d,
-                alien: 0xffe08a
+                body: 0xffd700,
+                glow: 0xffa500,
+                alien: 0xffffa0
             },
             {
                 x: 2.6,
                 y: -1.5,
                 z: 3,
-                body: 0x65e6a5,
-                glow: 0x00c878,
-                alien: 0xa5ffd0
+                body: 0x00d968,
+                glow: 0x00a844,
+                alien: 0xaaffaa
             },
             {
                 x: 5.2,
                 y: -1.5,
                 z: 3,
-                body: 0xffa6dc,
-                glow: 0xff38a8,
-                alien: 0xffd0ec
+                body: 0x8525e8,
+                glow: 0x5e00cc,
+                alien: 0xe0a0ff
             }
         ];
 
@@ -6311,7 +6311,7 @@ function startVelocityLaunchSmoke() {
     const smokeData = {
         particles: [],
         geometry: smokeGeometry,
-        duration: 3
+        duration: 5
     };
 
     // PLAYER AND COMPETITOR CRAFTS
@@ -6359,7 +6359,7 @@ function startVelocityLaunchSmoke() {
 
             particle.userData.age = 0;
 
-            particle.userData.duration = 3;
+            particle.userData.duration = 5;
 
             particle.userData.velocityX =
                 (Math.random() - 0.5) * 0.35;
@@ -6442,7 +6442,7 @@ function updateVelocityLaunchSmoke(delta) {
         // SLOW FADE OUT
 
         particle.material.opacity =
-            0.7 * (1 - progress) * (1 - progress);
+            0.7 * (1 - progress * progress);
     }
 
     // CLEAN UP SHARED GEOMETRY
