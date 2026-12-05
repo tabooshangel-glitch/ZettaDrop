@@ -538,6 +538,10 @@ h2 {
     font-weight: 900;
     letter-spacing: 0.5px;
     margin-bottom: 8px;
+    min-height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .arcade-game-desc {

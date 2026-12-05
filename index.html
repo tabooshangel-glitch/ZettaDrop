@@ -3989,6 +3989,10 @@ let velocityCompetitorInvulnerableUntil = [
     0, 0, 0, 0
 ];
 
+let velocityCompetitorSlowdownUntil = [
+    0, 0, 0, 0
+];
+
 let velocityStars = null;
 let velocityTunnelRings = [];
 let velocityFinishGate = null;
@@ -4001,6 +4005,7 @@ let velocityLaserSections = [];
 let velocityLaserBlackoutActive = false;
 let velocityHearts = 3;
 let velocityInvulnerableUntil = 0;
+let velocitySlowdownUntil = 0;
 
 function updateVelocityHearts() {
 
@@ -6033,6 +6038,8 @@ function updateVelocityPlayerMovement(delta) {
 
 
 
+
+
 function velocityGameLoop(timestamp) {
 
     if (!velocityRunning) {
@@ -6083,10 +6090,19 @@ function velocityGameLoop(timestamp) {
         return;
     }
 
+    // PLAYER SPEED PENALTY AFTER LASER COLLISION
+
+    const playerSpeedFactor =
+        Date.now() < velocitySlowdownUntil
+            ? 0.72
+            : 1;
+
     // REAL FORWARD MOVEMENT
 
     const forwardDistance =
-        velocityGameSpeed * delta;
+        velocityGameSpeed *
+        playerSpeedFactor *
+        delta;
 
     velocityPlayerCraft.position.z -=
         forwardDistance;
@@ -6221,10 +6237,19 @@ function velocityGameLoop(timestamp) {
                     temporarySlowdown
                 );
 
+            // COMPETITOR LASER SLOWDOWN
+
+            const competitorSlowdownFactor =
+                Date.now() <
+                velocityCompetitorSlowdownUntil[index]
+                    ? 0.72
+                    : 1;
+
             const competitorSpeed =
                 velocityGameSpeed *
                 competitorSpeedFactor *
-                damagePenalty;
+                damagePenalty *
+                competitorSlowdownFactor;
 
             // INDEPENDENT COMPETITOR PROGRESS
 
@@ -6507,6 +6532,7 @@ function velocityGameLoop(timestamp) {
         velocityCamera
     );
 }
+
 
 
 
@@ -6936,6 +6962,7 @@ function updateVelocityLaunchSmoke(delta) {
 // START VELOCITY X ROUND
 
 
+
 async function startVelocityRound() {
 
     if (velocityRunning || velocityStarting) {
@@ -7156,13 +7183,11 @@ async function startVelocityRound() {
 
         // RESET COMPETITOR HEARTS
 
-        velocityCompetitorHearts = [
-            3, 3, 3, 3
-        ];
+        velocityCompetitorHearts = [3, 3, 3, 3];
 
-        velocityCompetitorInvulnerableUntil = [
-            0, 0, 0, 0
-        ];
+        velocityCompetitorInvulnerableUntil = [0, 0, 0, 0];
+
+        velocityCompetitorSlowdownUntil = [0, 0, 0, 0];
 
         // RESET GAME STATE
 
@@ -7179,6 +7204,10 @@ async function startVelocityRound() {
         velocityHearts = 3;
 
         velocityInvulnerableUntil = 0;
+
+        // RESET PLAYER SLOWDOWN
+
+        velocitySlowdownUntil = 0;
 
         velocityTargetX = 0;
 
@@ -7411,6 +7440,7 @@ async function startVelocityRound() {
         }
     }
 }
+
 
 
 
@@ -7727,6 +7757,7 @@ function getVelocityPointToSegmentDistance(
 // COMPETITOR LASER AI
 
 
+
 function updateVelocityCompetitorLaserAI(
     competitor,
     index,
@@ -7862,16 +7893,18 @@ function updateVelocityCompetitorLaserAI(
                 velocityCompetitorHearts[index] - 1
             );
 
+        // TEMPORARY INVULNERABILITY
+
         velocityCompetitorInvulnerableUntil[index] =
             Date.now() + 1300;
 
-        velocityCompetitorRaceProgress[index] =
-            Math.max(
-                0,
-                velocityCompetitorRaceProgress[index] - 12
-            );
+        // TEMPORARY SPEED PENALTY
+
+        velocityCompetitorSlowdownUntil[index] =
+            Date.now() + 1500;
     }
 }
+
 
 
 window.startVelocityRound = startVelocityRound;
@@ -7949,6 +7982,11 @@ function checkVelocityLaserCollision() {
 
                 velocityInvulnerableUntil =
                     Date.now() + 1300;
+
+                // TEMPORARY PLAYER SPEED PENALTY
+
+                velocitySlowdownUntil =
+                    Date.now() + 1500;
 
                 // UPDATE HUD
 
