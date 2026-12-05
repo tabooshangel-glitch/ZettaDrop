@@ -5480,6 +5480,7 @@ function updateVelocityPlayerMovement(delta) {
 
 
 
+
 function velocityGameLoop(timestamp) {
 
     if (!velocityRunning) {
@@ -5539,7 +5540,7 @@ function velocityGameLoop(timestamp) {
         forwardDistance;
 
     const playerZ =
-    velocityPlayerCraft.position.z;
+        velocityPlayerCraft.position.z;
 
     // CONTINUOUS TUNNEL MOVEMENT
 
@@ -5868,17 +5869,9 @@ function velocityGameLoop(timestamp) {
     ) {
 
         velocityCurrentColorStage = colorStage;
-
-        const stage = colorStages[colorStage];
-
-        velocityScene.background.setHex(
-            stage.background
-        );
-
-        velocityScene.fog.color.setHex(
-            stage.fog
-        );
     }
+
+    const stage = colorStages[colorStage];
 
     // LASER BLACKOUT
 
@@ -5890,40 +5883,33 @@ function velocityGameLoop(timestamp) {
             ) < 8;
         });
 
-    if (
-        laserBlackout !== velocityLaserBlackoutActive
-    ) {
+    velocityLaserBlackoutActive =
+        laserBlackout;
 
-        velocityLaserBlackoutActive =
-            laserBlackout;
+    velocityTunnelRings.forEach(beam => {
 
-        velocityTunnelRings.forEach(beam => {
+        beam.visible =
+            !laserBlackout ||
+            Math.abs(
+                beam.position.z - playerZ
+            ) >= 16;
+    });
 
-            beam.visible =
-                !laserBlackout ||
-                Math.abs(
-                    beam.position.z - playerZ
-                ) >= 16;
-        });
-
-        if (velocityStars) {
-            velocityStars.visible = !laserBlackout;
-        }
-
-        const stage = colorStages[colorStage];
-
-        velocityScene.background.setHex(
-            laserBlackout
-                ? 0x000000
-                : stage.background
-        );
-
-        velocityScene.fog.color.setHex(
-            laserBlackout
-                ? 0x030008
-                : stage.fog
-        );
+    if (velocityStars) {
+        velocityStars.visible = !laserBlackout;
     }
+
+    velocityScene.background.setHex(
+        laserBlackout
+            ? 0x000000
+            : stage.background
+    );
+
+    velocityScene.fog.color.setHex(
+        laserBlackout
+            ? 0x030008
+            : stage.fog
+    );
 
     // TIMER
 
@@ -5982,7 +5968,6 @@ function velocityGameLoop(timestamp) {
         velocityCamera
     );
 }
-
 
 
 
