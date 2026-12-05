@@ -3311,6 +3311,19 @@ h2 {
 .velocity-x-card .arcade-attempts-panel {
     width: 100%;
     box-sizing: border-box;
-    margin-top: 16px;
+    margin-top: 20px;
     flex-shrink: 0;
+}
+
+/* DISABLED ARCADE GAME */
+
+.arcade-game-card.arcade-game-disabled {
+    cursor: not-allowed;
+}
+
+.arcade-game-card.arcade-game-disabled .arcade-game-status {
+    opacity: 0.35;
+    filter: grayscale(1);
+    cursor: not-allowed;
+    pointer-events: none;
 }

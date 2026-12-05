@@ -2056,6 +2056,8 @@ let cosmicShipTargetX = 0;
 let cosmicInvulnerable = false;
 let cosmicAttemptConsumed = false;
 let cosmicAttemptRequestPending = false;
+
+
 // 🎮 تحديث عدادات محاولات ألعاب Arcade
 
 
@@ -2092,6 +2094,23 @@ async function loadArcadeAttempts() {
             const gameData = data.games[gameId];
 
             if (!gameData) return;
+
+            // UPDATE GAME CARD LOCK STATE
+
+            const isLocked = gameData.attempts_left <= 0;
+
+            card.dataset.attemptsLeft =
+                gameData.attempts_left;
+
+            card.classList.toggle(
+                'arcade-game-disabled',
+                isLocked
+            );
+
+            card.setAttribute(
+                'aria-disabled',
+                isLocked ? 'true' : 'false'
+            );
 
             const title = card.querySelector('.arcade-attempts-title');
             const attempts = card.querySelectorAll('.arcade-attempt');
@@ -4727,7 +4746,7 @@ for (
                 z: 3,
                 body: 0xb8a0ff,
                 glow: 0xbf36ff,
-                alien: 0x66ff72
+                alien: 0xd9a6ff
             },
             {
                 x: -2.6,
@@ -4735,15 +4754,15 @@ for (
                 z: 3,
                 body: 0xffb56b,
                 glow: 0xff642d,
-                alien: 0x75ff55
+                alien: 0xffe08a
             },
             {
                 x: 2.6,
                 y: -1.5,
                 z: 3,
-                body: 0x8fcfff,
-                glow: 0x248dff,
-                alien: 0x72ff4d
+                body: 0x65e6a5,
+                glow: 0x00c878,
+                alien: 0xa5ffd0
             },
             {
                 x: 5.2,
@@ -4751,7 +4770,7 @@ for (
                 z: 3,
                 body: 0xffa6dc,
                 glow: 0xff38a8,
-                alien: 0x67ff64
+                alien: 0xffd0ec
             }
         ];
 
@@ -7838,6 +7857,18 @@ function openArcadeGame(gameId) {
         gameId !== 'saturn-cosmic-journey' &&
         gameId !== 'velocity-x'
     ) return;
+        // BLOCK GAMES WITH NO ATTEMPTS LEFT
+
+    const selectedCard = document.querySelector(
+        `.arcade-game-card[data-game-id="${gameId}"]`
+    );
+
+    if (
+        selectedCard &&
+        Number(selectedCard.dataset.attemptsLeft) <= 0
+    ) {
+        return;
+    }
 
     // SAVE THE PAGE TO RETURN TO IF VELOCITY IS BLOCKED
     window.velocityReturnPage =
