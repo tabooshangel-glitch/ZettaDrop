@@ -8588,7 +8588,8 @@ function exitVelocityGame() {
 // فتح شاشة اللعبة
 
 
-function openArcadeGame(gameId) {
+
+async function openArcadeGame(gameId) {
 
     if (
         gameId !== 'cosmic-tunnel' &&
@@ -8598,7 +8599,7 @@ function openArcadeGame(gameId) {
         gameId !== 'star-catcher'
     ) return;
 
-    // BLOCK GAMES WITH NO ATTEMPTS LEFT
+    if (window.arcadeOpeningGame) return;
 
     const selectedCard = document.querySelector(
         `.arcade-game-card[data-game-id="${gameId}"]`
@@ -8611,16 +8612,39 @@ function openArcadeGame(gameId) {
         return;
     }
 
-    // SAVE THE PAGE TO RETURN TO IF VELOCITY IS BLOCKED
+    const pages = {
+        'cosmic-tunnel': 'cosmic-tunnel-page',
+        'potion-lab': 'potion-lab-page',
+        'saturn-cosmic-journey': 'saturn-journey-page',
+        'velocity-x': 'velocity-x-page',
+        'star-catcher': 'star-catcher-page'
+    };
+
+    const gamePage = document.getElementById(pages[gameId]);
+    const arcadePage = document.getElementById('arcade-page');
+
+    if (!gamePage || !arcadePage) return;
+
+    window.arcadeOpeningGame = true;
 
     window.velocityReturnPage =
         gameId === 'velocity-x'
             ? document.querySelector('.page.active')
             : null;
 
+    // KEEP ARCADE VISIBLE WHILE PREPARING THE GAME
+
     document.querySelectorAll('.page').forEach(page => {
-        page.classList.remove('active');
+
+        if (page !== arcadePage && page !== gamePage) {
+            page.classList.remove('active');
+        }
     });
+
+    arcadePage.classList.add('active');
+
+    gamePage.style.visibility = 'hidden';
+    gamePage.classList.add('active');
 
     document.querySelectorAll('.nav-item').forEach(item => {
         item.classList.remove('active');
@@ -8632,42 +8656,40 @@ function openArcadeGame(gameId) {
         arcadeTab.classList.add('active');
     }
 
-    if (gameId === 'cosmic-tunnel') {
+    try {
 
-        document.getElementById('cosmic-tunnel-page')
-            .classList.add('active');
+        if (gameId === 'cosmic-tunnel') {
+            await startCosmicRound();
 
-        startCosmicRound();
+        } else if (gameId === 'potion-lab') {
+            await startPotionRound();
 
-    } else if (gameId === 'potion-lab') {
+        } else if (gameId === 'saturn-cosmic-journey') {
+            await startSaturnRound();
 
-        document.getElementById('potion-lab-page')
-            .classList.add('active');
+        } else if (gameId === 'velocity-x') {
+            await startVelocityRound();
 
-        startPotionRound();
+        } else if (gameId === 'star-catcher') {
+            await startStarCatcherRound();
+        }
 
-    } else if (gameId === 'saturn-cosmic-journey') {
+    } catch (error) {
 
-        document.getElementById('saturn-journey-page')
-            .classList.add('active');
+        console.error('Arcade game startup failed:', error);
 
-        startSaturnRound();
+    } finally {
 
-    } else if (gameId === 'velocity-x') {
+        gamePage.style.visibility = '';
 
-        document.getElementById('velocity-x-page')
-            .classList.add('active');
+        if (gamePage.classList.contains('active')) {
+            arcadePage.classList.remove('active');
+        }
 
-        startVelocityRound();
-
-    } else if (gameId === 'star-catcher') {
-
-        document.getElementById('star-catcher-page')
-            .classList.add('active');
-
-        startStarCatcherRound();
+        window.arcadeOpeningGame = false;
     }
 }
+
 
 
 // بدء جولة جديدة
