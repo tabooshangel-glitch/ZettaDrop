@@ -452,7 +452,8 @@ def get_arcade_attempts():
         "cosmic-tunnel",
         "potion-lab",
         "saturn-cosmic-journey",
-        "velocity-x"
+        "velocity-x",
+        "star-catcher"
     ]
 
     legacy_ids = {
@@ -548,6 +549,7 @@ def consume_arcade_attempt():
         "potion-lab",
         "saturn-cosmic-journey",
         "velocity-x",
+        "star-catcher",
 
         # Legacy IDs - temporary compatibility
         "asteroid-rush",

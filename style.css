@@ -3331,3 +3331,573 @@ h2 {
     cursor: not-allowed;
     pointer-events: none;
 }
+
+
+/* =========================================
+   ⭐ STAR CATCHER GAME DESIGN
+========================================= */
+
+#star-catcher-page {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 15% 20%, rgba(0, 255, 190, 0.22), transparent 35%),
+        radial-gradient(ellipse at 85% 25%, rgba(180, 35, 255, 0.30), transparent 40%),
+        radial-gradient(ellipse at 50% 75%, rgba(0, 125, 255, 0.25), transparent 45%),
+        linear-gradient(145deg, #071b32, #160b35 48%, #07152e);
+}
+
+.star-catcher-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    position: relative;
+    z-index: 5;
+}
+
+.star-catcher-game-title {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-shadow:
+        0 0 8px #00eaff,
+        0 0 18px #a735ff;
+}
+
+.star-catcher-control-btn {
+    width: 39px;
+    height: 39px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 238, 255, 0.65);
+    background: linear-gradient(145deg, #192c60, #321052);
+    color: #ffffff;
+    font-size: 17px;
+    box-shadow:
+        0 0 10px rgba(0, 225, 255, 0.25),
+        inset 0 0 10px rgba(160, 50, 255, 0.2);
+}
+
+.star-catcher-hud {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    padding: 5px 12px 12px;
+    position: relative;
+    z-index: 5;
+}
+
+.star-catcher-hud-box {
+    min-width: 0;
+    padding: 9px 5px;
+    text-align: center;
+    border: 1px solid rgba(0, 225, 255, 0.4);
+    border-radius: 11px;
+    background: linear-gradient(
+        145deg,
+        rgba(15, 48, 83, 0.92),
+        rgba(43, 13, 76, 0.92)
+    );
+    box-shadow:
+        0 0 12px rgba(0, 220, 255, 0.12),
+        inset 0 0 12px rgba(170, 45, 255, 0.12);
+}
+
+.star-catcher-hud-box small {
+    display: block;
+    color: #8ffaff;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.star-catcher-hud-box strong {
+    display: block;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 900;
+    text-shadow: 0 0 9px rgba(0, 225, 255, 0.7);
+    white-space: nowrap;
+}
+
+#star-catcher-game-container {
+    position: relative;
+    width: 100%;
+    height: min(62vh, 620px);
+    min-height: 320px;
+    overflow: hidden;
+    touch-action: none;
+    background:
+        radial-gradient(ellipse at 20% 25%, rgba(0, 255, 190, 0.16), transparent 40%),
+        radial-gradient(ellipse at 80% 45%, rgba(210, 35, 255, 0.18), transparent 42%),
+        linear-gradient(180deg, #071a38, #100c32 55%, #071b35);
+}
+
+#star-catcher-game-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+
+#star-catcher-loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #ffffff;
+    background: rgba(5, 10, 35, 0.88);
+    z-index: 3;
+}
+
+#star-catcher-loading div {
+    font-size: 48px;
+    filter: drop-shadow(0 0 14px #00eaff);
+    animation: starCatcherLoadingFloat 1.5s ease-in-out infinite;
+}
+
+#star-catcher-loading p {
+    color: #8ffaff;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+@keyframes starCatcherLoadingFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(8deg);
+    }
+}
+
+.star-catcher-controls-hint {
+    padding: 13px 8px;
+    text-align: center;
+    color: #9cefff;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    text-shadow: 0 0 9px #00cfff;
+}
+
+.star-catcher-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(3, 6, 25, 0.82);
+    backdrop-filter: blur(9px);
+}
+
+.star-catcher-popup {
+    width: 100%;
+    max-width: 310px;
+    padding: 25px 18px;
+    text-align: center;
+    border: 1px solid rgba(0, 230, 255, 0.65);
+    border-radius: 18px;
+    background: linear-gradient(145deg, #17265a, #35104e);
+    box-shadow:
+        0 0 20px rgba(0, 220, 255, 0.25),
+        0 0 35px rgba(190, 40, 255, 0.2);
+}
+
+.star-catcher-popup-icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 0 12px #00eaff);
+}
+
+.star-catcher-popup h2 {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 900;
+    margin-bottom: 15px;
+    text-shadow: 0 0 12px #a735ff;
+}
+
+.star-catcher-popup p {
+    color: #a8faff;
+    font-size: 12px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.star-catcher-popup .action-btn {
+    width: 100%;
+    margin-top: 10px;
+}
+
+@media (max-width: 360px) {
+    .star-catcher-game-title {
+        font-size: 14px;
+    }
+
+    .star-catcher-hud {
+        gap: 6px;
+        padding-left: 9px;
+        padding-right: 9px;
+    }
+
+    .star-catcher-hud-box strong {
+        font-size: 15px;
+    }
+
+    #star-catcher-game-container {
+        min-height: 290px;
+    }
+}
+
+
+/* ==========================================
+   STAR CATCHER ARCADE CARD
+========================================== */
+
+.star-catcher-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse at 15% 10%, rgba(0, 255, 190, 0.30), transparent 42%),
+        radial-gradient(ellipse at 90% 85%, rgba(220, 35, 255, 0.32), transparent 45%),
+        linear-gradient(145deg, #073e50 0%, #17205c 48%, #390d59 100%);
+    border: 1px solid rgba(0, 235, 255, 0.75);
+    box-shadow:
+        0 0 12px rgba(0, 225, 255, 0.22),
+        0 0 24px rgba(170, 35, 255, 0.16),
+        inset 0 0 18px rgba(0, 225, 255, 0.10);
+}
+
+.star-catcher-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 50% 35%, rgba(0, 238, 255, 0.18), transparent 38%),
+        linear-gradient(120deg, transparent 25%, rgba(255,255,255,0.06) 50%, transparent 75%);
+}
+
+.star-catcher-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 43px;
+    filter:
+        drop-shadow(0 0 7px #00eaff)
+        drop-shadow(0 0 17px #a735ff);
+    animation: starCatcherCardFloat 2.5s ease-in-out infinite;
+}
+
+@keyframes starCatcherCardFloat {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-5px) scale(1.07);
+    }
+}
+
+.star-catcher-card .arcade-game-name {
+    color: #ffffff;
+    text-shadow:
+        0 0 8px #00eaff,
+        0 0 16px #a735ff;
+}
+
+.star-catcher-card .arcade-game-desc {
+    color: #b9faff;
+}
+
+.star-catcher-card .arcade-game-status {
+    color: #75fff0;
+    text-shadow: 0 0 9px #00eaff;
+}
+
+.star-catcher-card .arcade-attempts-panel {
+    border-color: rgba(0, 235, 255, 0.45);
+    background: rgba(5, 15, 55, 0.58);
+    box-shadow: inset 0 0 12px rgba(0, 225, 255, 0.10);
+}
+
+
+/* ==========================================
+   STAR CATCHER 3D FLOATING OBJECT
+========================================== */
+
+.star-catcher-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 105px;
+    overflow: visible;
+    perspective: 500px;
+}
+
+.star-catcher-icon::before {
+    content: "";
+    position: absolute;
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(0, 238, 255, 0.32) 0%,
+        rgba(150, 35, 255, 0.20) 42%,
+        transparent 72%
+    );
+    filter: blur(9px);
+    animation: starCatcherAura 2.8s ease-in-out infinite;
+}
+
+.star-catcher-3d-object {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 112px;
+    height: 104px;
+    overflow: visible;
+    transform-origin: center center;
+    filter:
+        drop-shadow(0 7px 5px rgba(0, 0, 0, 0.35))
+        drop-shadow(0 0 9px rgba(0, 230, 255, 0.65))
+        drop-shadow(0 0 17px rgba(175, 45, 255, 0.45));
+    animation: starCatcher3DFloat 3s ease-in-out infinite;
+}
+
+@keyframes starCatcher3DFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg) scale(1);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(3deg) scale(1.045);
+    }
+}
+
+@keyframes starCatcherAura {
+    0%, 100% {
+        opacity: 0.65;
+        transform: scale(0.9);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+
+/* ==========================================
+   STAR CATCHER CARD ICON POSITION
+========================================== */
+
+.star-catcher-card {
+    padding-top: 12px;
+}
+
+.star-catcher-card .star-catcher-icon {
+    width: 100%;
+    height: 112px;
+    min-height: 112px;
+    margin: 0 auto 5px;
+    font-size: 0;
+    filter: none;
+}
+
+.star-catcher-card .star-catcher-3d-object {
+    width: 116px;
+    height: 108px;
+    flex-shrink: 0;
+}
+
+.star-catcher-card .arcade-game-name {
+    margin-top: 0;
+    position: relative;
+    z-index: 2;
+}
+
+.star-catcher-card .arcade-game-desc,
+.star-catcher-card .arcade-game-status,
+.star-catcher-card .arcade-attempts-panel {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* ==========================================
+   STAR CATCHER COSMIC ORBIT
+========================================== */
+
+.star-catcher-card .star-catcher-icon::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 34px;
+    left: 50%;
+    top: 48%;
+    border: 1.5px solid rgba(0, 238, 255, 0.65);
+    border-left-color: rgba(190, 60, 255, 0.9);
+    border-right-color: rgba(255, 210, 70, 0.85);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotate(-20deg);
+    box-shadow:
+        0 0 8px rgba(0, 230, 255, 0.35),
+        inset 0 0 8px rgba(160, 60, 255, 0.2);
+    pointer-events: none;
+    animation: starCatcherOrbit 5s linear infinite;
+}
+
+@keyframes starCatcherOrbit {
+    from {
+        transform: translate(-50%, -50%) rotate(-20deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(340deg);
+    }
+}
+
+
+/* ==========================================
+   STAR CATCHER ANIMATED GALAXY BACKGROUND
+========================================== */
+
+.star-catcher-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle at 12% 22%, #ffffff 0 1px, transparent 2px),
+        radial-gradient(circle at 82% 18%, #00f5ff 0 1.5px, transparent 2.5px),
+        radial-gradient(circle at 72% 62%, #ffffff 0 1px, transparent 2px),
+        radial-gradient(circle at 18% 76%, #ffdc65 0 1.5px, transparent 2.5px),
+        radial-gradient(circle at 91% 88%, #d77aff 0 1px, transparent 2px),
+        radial-gradient(circle at 45% 12%, #00eaff 0 1px, transparent 2px),
+        radial-gradient(circle at 55% 85%, #ffffff 0 1px, transparent 2px);
+    opacity: 0.85;
+    animation: starCatcherGalaxyTwinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes starCatcherGalaxyTwinkle {
+    from {
+        opacity: 0.35;
+        transform: scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.02);
+    }
+}
+
+
+/* ==========================================
+   STAR CATCHER NEON BORDER GLOW
+========================================== */
+
+.star-catcher-card {
+    animation: starCatcherBorderGlow 3.5s ease-in-out infinite;
+}
+
+@keyframes starCatcherBorderGlow {
+    0%, 100% {
+        border-color: rgba(0, 235, 255, 0.65);
+        box-shadow:
+            0 0 10px rgba(0, 225, 255, 0.20),
+            0 0 20px rgba(150, 40, 255, 0.15),
+            inset 0 0 14px rgba(0, 225, 255, 0.08);
+    }
+
+    50% {
+        border-color: rgba(255, 195, 65, 0.85);
+        box-shadow:
+            0 0 14px rgba(0, 235, 255, 0.30),
+            0 0 26px rgba(190, 45, 255, 0.28),
+            0 0 34px rgba(255, 190, 50, 0.12),
+            inset 0 0 18px rgba(150, 60, 255, 0.13);
+    }
+}
+
+
+/* STAR CATCHER - FULLSCREEN GAME */
+
+#star-catcher-page {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 9999;
+
+    display: none;
+    flex-direction: column;
+
+    overflow: hidden;
+    box-sizing: border-box;
+
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+#star-catcher-page.page.active {
+    display: flex;
+}
+
+/* TOP BAR */
+
+#star-catcher-page .star-catcher-topbar {
+    flex-shrink: 0;
+}
+
+/* HUD */
+
+#star-catcher-page .star-catcher-hud {
+    flex-shrink: 0;
+}
+
+/* FULL PLAYING AREA */
+
+#star-catcher-page #star-catcher-game-container {
+    position: relative;
+
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    height: auto;
+    max-height: none;
+
+    overflow: hidden;
+    touch-action: none;
+}
+
+/* CANVAS */
+
+#star-catcher-page #star-catcher-game-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+
+/* CONTROL HINT */
+
+#star-catcher-page .star-catcher-controls-hint {
+    flex-shrink: 0;
+    padding: 9px 8px;
+}

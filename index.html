@@ -11,7 +11,7 @@
 <body>
 
     <div class="app-container">
-        
+
         <!-- 🪐 التبويب الأول: البروفايل ونظام الإحالة (Profile Tab) -->
         <div id="home-page" class="page active">
             <div class="profile-language-row">
@@ -23,7 +23,7 @@
                 <div id="user-id" class="user-id-badge">ID: Fetching...</div>
                 <div id="rank-text" class="rank-badge">Galaxy Rank: Pioneer</div>
             </div>
-            
+
             <div class="space-card balance-card">
                 <p id="total-energy-text">⚡ Total Accumulated Energy</p>
                 <h3><span id="points">0</span> <span id="core-text">Core Points</span></h3>
@@ -49,7 +49,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <!-- 👥 قسم الإحالة ومربع الرابط المتصل بقاعدة البيانات -->
             <div class="space-card ref-card">
                 <div id="ref-title" class="section-title" style="margin-top:0;">👥 Share & Multiply</div>
@@ -67,7 +67,7 @@
         <!-- 💎 التبويب الثاني: لوحة المهام والشركات (Missions Tab) -->
         <div id="tasks-page" class="page">
             <div id="mission-board-title" class="section-title" style="margin-top:0;">🛸 Quantum Mission Board</div>
-            
+
             <div class="platform-container">
                 <!-- 1. كبسولة شركة AdsGram (5 إعلانات كل 11 ساعة) -->
                 <div class="ad-block-card border-adsgram">
@@ -178,7 +178,7 @@
             <div class="space-card wallet-card">
                 <div id="withdraw-title" class="section-title" style="margin-top:0;">💳 Withdraw Station</div>
                 <p id="withdraw-desc" style="color: #a19bb0; font-size: 12px; margin-bottom: 15px;">Minimum threshold required to bridge assets: <span style='color:#00ff88; font-weight:bold;'>10,000 Points</span> (≈ $0.10)</p>
-                
+
                 <input type="text" id="wallet-input" placeholder="Enter your Wallet Address" class="space-input">
 
                 <input
@@ -232,7 +232,7 @@
                 <p id="spin-desc" style="color: #a19bb0; font-size: 12px; margin-bottom: 20px; line-height: 1.4;">
                 Spin the cosmic wheel once every 12 hours for free!
                 </p>
-                
+
                 <!-- 🪐 مجسم كوكب زحل النيوني المشع مع الحلقة المضيئة والمؤشر الفضائي 🛸 -->
                 <div class="saturn-container">
                     <div class="spacecraft-pointer">🛸</div>
@@ -303,7 +303,7 @@
                         </div>
                         <div class="rocket-spark rocket-spark-one">✦</div>
                         <div class="rocket-spark rocket-spark-two">✧</div>
-                    </div>                     
+                    </div>
                     <div class="arcade-game-name">COSMIC TUNNEL</div>
                     <div class="arcade-game-desc">Dodge asteroids. Collect energy.</div>
                     <div class="arcade-game-status">▶ PLAY NOW</div>
@@ -483,11 +483,107 @@
                 </div>
 
 
-                <div class="space-card arcade-game-card">
-                    <div class="arcade-game-icon">🛸</div>
-                    <div class="arcade-game-name">GALAXY PILOT</div>
-                    <div class="arcade-game-desc">Master your spacecraft.</div>
-                    <div class="arcade-game-status">COMING SOON</div>
+
+
+                <div class="space-card arcade-game-card star-catcher-card" data-game-id="star-catcher" onclick="openArcadeGame('star-catcher')">
+
+                    <div class="arcade-game-icon star-catcher-icon">
+                        <svg class="star-catcher-3d-object"
+                             viewBox="0 0 120 110"
+                             xmlns="http://www.w3.org/2000/svg">
+
+                            <defs>
+                                <linearGradient id="scBasketGold" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#fff6a0"/>
+                                    <stop offset="35%" stop-color="#ffcf36"/>
+                                    <stop offset="70%" stop-color="#e87912"/>
+                                    <stop offset="100%" stop-color="#7835c9"/>
+                                </linearGradient>
+
+                                <linearGradient id="scBasketSide" x1="0" y1="0" x2="1" y2="0">
+                                    <stop offset="0%" stop-color="#7436c9"/>
+                                    <stop offset="50%" stop-color="#ffbd27"/>
+                                    <stop offset="100%" stop-color="#b94bff"/>
+                                </linearGradient>
+
+                                <radialGradient id="scStarGold">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="45%" stop-color="#fff58b"/>
+                                    <stop offset="100%" stop-color="#ff9d16"/>
+                                </radialGradient>
+
+                                <filter id="scGlow">
+                                    <feGaussianBlur stdDeviation="4" result="blur"/>
+                                    <feMerge>
+                                        <feMergeNode in="blur"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
+                            </defs>
+
+                            <ellipse cx="60" cy="96" rx="31" ry="6"
+                                     fill="#00eaff" opacity=".35"/>
+
+                            <g filter="url(#scGlow)">
+                                <path d="M60 5 L67 19 L82 21 L71 32
+                                         L74 47 L60 40 L46 47 L49 32
+                                         L38 21 L53 19 Z"
+                                      fill="url(#scStarGold)"
+                                      stroke="#fff8bc"
+                                      stroke-width="2"/>
+
+                                <path d="M60 9 L60 37 L70 31 L80 22 L66 19 Z"
+                                      fill="#ff9d16" opacity=".45"/>
+                            </g>
+
+                            <path d="M32 51 Q60 45 88 51 L78 84
+                                     Q60 94 42 84 Z"
+                                  fill="url(#scBasketSide)"
+                                  stroke="#ffe47a"
+                                  stroke-width="2"/>
+
+                            <path d="M32 51 Q60 43 88 51
+                                     Q60 61 32 51 Z"
+                                  fill="#fff0a0"
+                                  stroke="#ffffff"
+                                  stroke-width="1.5"/>
+
+                            <path d="M39 55 L47 83 M52 56 L55 88
+                                     M68 56 L65 88 M81 55 L73 83"
+                                  stroke="#fff2a3"
+                                  stroke-width="2"
+                                  opacity=".7"/>
+
+                            <path d="M38 65 Q60 73 82 65
+                                     M41 76 Q60 83 79 76"
+                                  fill="none"
+                                  stroke="#fff4bd"
+                                  stroke-width="2"
+                                  opacity=".65"/>
+
+                            <path d="M32 51 Q60 61 88 51"
+                                  fill="none"
+                                  stroke="#ffffff"
+                                  stroke-width="3"/>
+
+                            <g fill="#00f5ff" filter="url(#scGlow)">
+                                <circle cx="23" cy="38" r="2.5"/>
+                                <circle cx="96" cy="35" r="2"/>
+                                <circle cx="92" cy="77" r="2.5"/>
+                            </g>
+
+                            <g fill="#ffffff">
+                                <path d="M22 17 L24 23 L30 25 L24 27 L22 33 L20 27 L14 25 L20 23 Z"/>
+                                <path d="M98 12 L100 17 L105 19 L100 21 L98 26 L96 21 L91 19 L96 17 Z"/>
+                            </g>
+
+                        </svg>
+                    </div>
+
+                    <div class="arcade-game-name">STAR CATCHER</div>
+                    <div class="arcade-game-desc">Catch the stars. Dodge the danger.</div>
+                    <div class="arcade-game-status">▶ PLAY NOW</div>
+
                     <div class="arcade-attempts-panel">
                         <div class="arcade-attempts-title">3 ATTEMPTS LEFT</div>
 
@@ -496,8 +592,11 @@
                             <div class="arcade-attempt">ϟ</div>
                             <div class="arcade-attempt">ϟ</div>
                         </div>
-                    </div>                    
+                    </div>
+
                 </div>
+
+
 
                 <div class="space-card arcade-game-card">
                     <div class="arcade-game-icon">🌠</div>
@@ -512,7 +611,7 @@
                             <div class="arcade-attempt">ϟ</div>
                             <div class="arcade-attempt">ϟ</div>
                         </div>
-                    </div>                    
+                    </div>
                 </div>
 
 
@@ -1002,6 +1101,129 @@
 
         </div>
 
+        <!-- ⭐ STAR CATCHER GAME SCREEN -->
+        <div id="star-catcher-page" class="page">
+
+            <!-- GAME TOPBAR -->
+            <div class="star-catcher-topbar">
+
+                <button class="star-catcher-control-btn"
+                        onclick="toggleStarCatcherSound()"
+                        id="star-catcher-sound-btn">
+                    🔊
+                </button>
+
+                <div class="star-catcher-game-title">
+                    STAR CATCHER
+                </div>
+
+                <button class="star-catcher-control-btn"
+                        onclick="pauseStarCatcherGame()"
+                        id="star-catcher-pause-btn">
+                    ⏸️
+                </button>
+
+            </div>
+
+            <!-- GAME HUD -->
+            <div class="star-catcher-hud">
+
+                <div class="star-catcher-hud-box">
+                    <small>SCORE</small>
+                    <strong id="star-catcher-score">0</strong>
+                </div>
+
+                <div class="star-catcher-hud-box">
+                    <small>TIME</small>
+                    <strong id="star-catcher-timer">90</strong>
+                </div>
+
+                <div class="star-catcher-hud-box">
+                    <small>HEARTS</small>
+                    <strong id="star-catcher-hearts">❤️❤️❤️</strong>
+                </div>
+
+            </div>
+
+            <!-- GAME VIEWPORT -->
+            <div id="star-catcher-game-container">
+
+                <canvas id="star-catcher-game-canvas"></canvas>
+
+                <div id="star-catcher-loading">
+                    <div>🌟</div>
+                    <p>PREPARING THE GALAXY...</p>
+                </div>
+
+            </div>
+
+            <!-- GAME HINT -->
+            <div class="star-catcher-controls-hint">
+                DRAG TO CATCH THE FALLING STARS
+            </div>
+
+            <!-- PAUSE WINDOW -->
+            <div id="star-catcher-pause-overlay"
+                 class="star-catcher-overlay"
+                 style="display:none;">
+
+                <div class="star-catcher-popup">
+
+                    <div class="star-catcher-popup-icon">⏸️</div>
+
+                    <h2>GAME PAUSED</h2>
+
+                    <button class="action-btn ref-btn"
+                            onclick="resumeStarCatcherGame()">
+                        ▶ RESUME GAME
+                    </button>
+
+                    <button class="action-btn ref-btn"
+                            onclick="toggleStarCatcherSound()">
+                        🔊 SOUND
+                    </button>
+
+                    <button class="action-btn ref-btn"
+                            onclick="exitStarCatcherGame()">
+                        ↩ EXIT GAME
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- GAME RESULT WINDOW -->
+            <div id="star-catcher-result-overlay"
+                 class="star-catcher-overlay"
+                 style="display:none;">
+
+                <div class="star-catcher-popup">
+
+                    <div class="star-catcher-popup-icon">🌟</div>
+
+                    <h2 id="star-catcher-result-title">
+                        GAME COMPLETE!
+                    </h2>
+
+                    <p id="star-catcher-result-score">
+                        YOUR SCORE: 0
+                    </p>
+
+                    <p id="star-catcher-result-message">
+                        AMAZING STAR CATCHING!
+                    </p>
+
+                    <button class="action-btn ref-btn"
+                            onclick="exitStarCatcherGame()">
+                        🌌 BACK TO ARCADE
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
 
 
         <!-- 👥 شريط التبويبات السفلي -->
@@ -1026,7 +1248,7 @@
         userId = urlParams.get('id') || 0;
         globalUsername = urlParams.get('name') || "Cosmo_User";
         let rawRef = urlParams.get('ref') || "";
-        
+
         document.getElementById('ref-url').value = rawRef;
 
         let activeTimers = {};
@@ -1084,7 +1306,7 @@ if (data.ref_link) {
                     document.getElementById('user-id').innerText = "ID: " + userId;
                     document.getElementById('points').innerText = data.points;
                     document.getElementById('usd').innerText = (data.points / 100000).toFixed(6);
-                    
+
                     updateChannelRow('news', data.joined_news);
                     updateChannelRow('proofs', data.joined_proofs);
 
@@ -1094,7 +1316,7 @@ if (data.ref_link) {
                     } else {
                         crewContainer.innerHTML = `<p id="no-crew-text" style="color: #555; font-size: 11px; margin: 5px 0;">${translations[currentLang].noCrew}</p>`;
                     }
-                    
+
 
                     const histContainer = document.getElementById('history-container');
 
@@ -1132,7 +1354,7 @@ if (data.ref_link) {
                     } else {
                         histContainer.innerHTML = `<p id="no-history-text" style="color: #777; font-size: 13px; text-align: center; margin: 10px 0;">${translations[currentLang].noHist}</p>`;
                     }
-              
+
                     renderQuantumAdBoard(data.ad_states);
                 }
             } catch (e) { console.log("Core link failure", e); }
@@ -1233,7 +1455,7 @@ function startSpinCooldown(seconds) {
 }
         function renderQuantumAdBoard(states) {
             if(!states) return;
-            
+
             // جداول ومصفوفات النقاط التناقصية الصارمة للشركات الـ 6 بالترتيب الكامل
             const adsgramPoints = [100, 75, 50, 40, 30];
             const richadsPoints = [40, 20, 10, 5, 5];
@@ -1270,7 +1492,7 @@ function startSpinCooldown(seconds) {
             updateAdCard("tonads", states["TonAds"] || {index: 0, cooldown: false, remaining_seconds: 0}, 5, tonadsPoints, tonadsTipsEn, tonadsTipsAr);
             updateAdCard("admaven", states["AdMaven"] || {index: 0, cooldown: false, remaining_seconds: 0}, 1, admavenPoints, null, null);
             updateAdCard("hivepost", states["HivePost"] || {index: 0, cooldown: false, remaining_seconds: 0}, 1, hivepostPoints, null, null);
-            
+
             const spinState = states["SpinWheel"] || {
     cooldown: false,
     remaining_seconds: 0
@@ -1286,9 +1508,9 @@ startSpinCooldown(
             const bonusText = document.getElementById(`${id}-bonus-text`);
             const descText = document.getElementById(`${id}-desc-text`);
             const mainBtn = document.getElementById(`${id}-btn`);
-            
+
             if(countBtn) countBtn.innerText = `${state.index}/${maxCount} ${currentLang === 'en' ? 'Ads' : 'إعلانات'}`;
-            
+
             if(state.cooldown) {
                 if(mainBtn) { mainBtn.classList.add('disabled-btn'); mainBtn.innerText = `⏳ ${formatTime(state.remaining_seconds)}`; }
                 if(bonusText) bonusText.innerText = currentLang === 'en' ? "⚡ Sector Locked" : "⚡ القسم مقفل مؤقتاً";
@@ -1304,17 +1526,17 @@ startSpinCooldown(
         }
         function processAdClick(platform, type) {
             const mainBtn = document.getElementById(`${platform.toLowerCase()}-btn`);
-            
+
             if(type === 'video') {
                 alert(currentLang === 'en' ? `Launching video block: ${platform}` : `جاري تشغيل إعلان الفيديو الآمن: ${platform}`);
                 sendRewardToken(platform, type, false);
-                
+
                 // ⏳ سيستم الـ 15 ثانية كولد داون الذكي بين الإعلانات الإجبارية لمنع الحظر
                 if(mainBtn) {
                     mainBtn.classList.add('disabled-btn');
                     let intraCooldown = 15;
                     mainBtn.innerText = currentLang === 'en' ? `⏳ Wait ${intraCooldown}s` : `⏳ انتظر ${intraCooldown}ث`;
-                    
+
                     let intraTimer = setInterval(() => {
                         intraCooldown--;
                         if(intraCooldown > 0) {
@@ -1330,20 +1552,20 @@ startSpinCooldown(
                 alert(currentLang === 'en' ? "Opening ad tunnel. Wait 10 seconds inside app to verify reward!" : "جاري فتح نفق الرابط الإعلاني. انتظر 10 ثوانٍ داخل البوت لنيل مكافأتك!");
                 const timerDiv = document.getElementById(`${platform.toLowerCase()}-timer`);
                 const verifyBtn = document.getElementById(`${platform.toLowerCase()}-verify-btn`);
-                
+
                 if(mainBtn) mainBtn.style.display = 'none';
                 if(timerDiv) {
                     timerDiv.style.display = 'block';
                     let timeLeft = 10;
                     timerDiv.innerText = currentLang === 'en' ? `⏳ Verification Timer: ${timeLeft}s` : `⏳ عداد التحقق: ${timeLeft}ث`;
-                    
+
                     activeTimers[platform] = setInterval(() => {
                         timeLeft--;
                         if(timeLeft > 0) { timerDiv.innerText = currentLang === 'en' ? `⏳ Verification Timer: ${timeLeft}s` : `⏳ عداد التحقق: ${timeLeft}ث`; }
                         else { clearInterval(activeTimers[platform]); timerDiv.style.display = 'none'; if(verifyBtn) verifyBtn.style.display = 'block'; }
                     }, 1000);
                 }
-                tg.openLink("https://monetag.com"); 
+                tg.openLink("https://monetag.com");
             }
         }
 
@@ -1533,7 +1755,7 @@ async function sendRewardToken(platform, type, isDouble, customPoints = 0) {
         }
 
         function formatTime(seconds) { const h = Math.floor(seconds / 3600); const m = Math.floor((seconds % 3600) / 60); const s = seconds % 60; return `${h}h ${m}m ${s}s`; }
-        
+
 function switchTab(pageId, element) {
     const targetPage = document.getElementById(pageId);
 
@@ -1660,7 +1882,7 @@ async function loadRewardsHistory() {
             : 'Could not load rewards. Please try again.';
     }
 }
-        
+
 function toggleLanguage() {
     currentLang = currentLang === 'en' ? 'ar' : 'en';
     const ar = currentLang === 'ar';
@@ -2081,7 +2303,8 @@ async function loadArcadeAttempts() {
             "cosmic-tunnel",
             "potion-lab",
             "saturn-cosmic-journey",
-            "velocity-x"
+            "velocity-x",
+            "star-catcher"
         ];
 
         const cards = document.querySelectorAll('.arcade-game-card');
@@ -2596,7 +2819,7 @@ function createCosmicSpaceship() {
     );
 
     chestLight.position.set(0, 0.02, 0.195);
-    astronautBody.add(chestLight);  
+    astronautBody.add(chestLight);
     // حقيبة الأكسجين خلف الظهر
     const oxygenPack = new THREE.Mesh(
         new THREE.BoxGeometry(0.28, 0.32, 0.13),
@@ -2637,10 +2860,10 @@ function createCosmicSpaceship() {
     );
 
     oxygenLight.position.set(0, 0.05, -0.25);
-    astronautBody.add(oxygenLight);      
+    astronautBody.add(oxygenLight);
 
     astronautBody.position.set(0, 0.12, 0.12);
-    cosmicShip.add(astronautBody);    
+    cosmicShip.add(astronautBody);
 
     // الأجنحة
     const wingGeometry = new THREE.BoxGeometry(
@@ -3515,7 +3738,7 @@ if (cosmicPhase === 2) {
                     Math.sin(floatTime * 2) * 0.045;
             }
 
-        });            
+        });
 
         if (alien.position.z > 10) {
 
@@ -3675,8 +3898,8 @@ if (cosmicPhase === 2) {
             disposeCosmicObject(effect);
             cosmicEffects.splice(i, 1);
         }
-    }    
-    
+    }
+
     // تحريك الكويكبات
     for (let i = cosmicAsteroids.length - 1; i >= 0; i--) {
 
@@ -8364,15 +8587,18 @@ function exitVelocityGame() {
 
 // فتح شاشة اللعبة
 
+
 function openArcadeGame(gameId) {
 
     if (
         gameId !== 'cosmic-tunnel' &&
         gameId !== 'potion-lab' &&
         gameId !== 'saturn-cosmic-journey' &&
-        gameId !== 'velocity-x'
+        gameId !== 'velocity-x' &&
+        gameId !== 'star-catcher'
     ) return;
-        // BLOCK GAMES WITH NO ATTEMPTS LEFT
+
+    // BLOCK GAMES WITH NO ATTEMPTS LEFT
 
     const selectedCard = document.querySelector(
         `.arcade-game-card[data-game-id="${gameId}"]`
@@ -8386,6 +8612,7 @@ function openArcadeGame(gameId) {
     }
 
     // SAVE THE PAGE TO RETURN TO IF VELOCITY IS BLOCKED
+
     window.velocityReturnPage =
         gameId === 'velocity-x'
             ? document.querySelector('.page.active')
@@ -8432,8 +8659,16 @@ function openArcadeGame(gameId) {
             .classList.add('active');
 
         startVelocityRound();
+
+    } else if (gameId === 'star-catcher') {
+
+        document.getElementById('star-catcher-page')
+            .classList.add('active');
+
+        startStarCatcherRound();
     }
 }
+
 
 // بدء جولة جديدة
 async function startCosmicRound() {
@@ -8457,7 +8692,7 @@ async function startCosmicRound() {
         });
 
         const data = await response.json();
-        if (sessionToken !== cosmicSessionToken) return;        
+        if (sessionToken !== cosmicSessionToken) return;
 
         if (!response.ok || !data.success) {
             await loadArcadeAttempts();
@@ -13011,8 +13246,8 @@ function updateSaturnPlayer(delta) {
 
         saturnPlayer.visible = true;
     }
-    
-    
+
+
 
     // ROTATE RAINBOW RINGS
 
@@ -16582,6 +16817,1909 @@ function showSaturnResult(success) {
     </script>
 
     <script src="https://richinfo.co/richpartners/telegram/js/tg-ob.js"></script>
+
+
+    <!-- STAR CATCHER GAME ENGINE -->
+    <script>
+    (() => {
+
+        const GAME_DURATION = 90;
+
+        let canvas = null;
+        let ctx = null;
+
+        let running = false;
+        let paused = false;
+        let animationId = null;
+        let lastFrame = 0;
+        let starCatcherSession = 0;
+
+        let score = 0;
+        let timeLeft = GAME_DURATION;
+        let hearts = 3;
+
+        let basketX = 0;
+        let targetX = 0;
+
+        let items = [];
+        let particles = [];
+        let backgroundStars = [];
+
+        let spawnTimer = 0;
+        let elapsed = 0;
+        let countdownTimer = null;
+        let invulnerableUntil = 0;
+        let magnetUntil = 0;
+
+        let soundEnabled = true;
+        let audioContext = null;
+
+        let width = 0;
+        let height = 0;
+        let scale = 1;
+
+        let pointerDown = false;
+        let lastTimestamp = 0;
+
+        const random = (min, max) =>
+            Math.random() * (max - min) + min;
+
+        const clamp = (value, min, max) =>
+            Math.max(min, Math.min(max, value));
+
+
+        function getElement(id) {
+            return document.getElementById(id);
+        }
+
+
+        function resize() {
+
+            if (!canvas || !ctx) return;
+
+            const rect = canvas.getBoundingClientRect();
+
+            if (!rect.width || !rect.height) return;
+
+            scale = Math.min(window.devicePixelRatio || 1, 2);
+
+            width = rect.width;
+            height = rect.height;
+
+            canvas.width = Math.floor(width * scale);
+            canvas.height = Math.floor(height * scale);
+
+            ctx.setTransform(scale, 0, 0, scale, 0, 0);
+
+            basketX = clamp(basketX || width / 2, 35, width - 35);
+            targetX = clamp(targetX || width / 2, 35, width - 35);
+
+            createBackgroundStars();
+        }
+
+
+        function createBackgroundStars() {
+
+            backgroundStars = [];
+
+            const count = Math.max(
+                65,
+                Math.floor((width * height) / 6500)
+            );
+
+            for (let i = 0; i < count; i++) {
+
+                backgroundStars.push({
+                    x: random(0, width),
+                    y: random(0, height),
+                    size: random(0.5, 2.1),
+                    alpha: random(0.25, 0.95),
+                    speed: random(8, 42),
+                    phase: random(0, Math.PI * 2)
+                });
+            }
+        }
+
+
+        function updateHUD() {
+
+            const scoreElement = getElement('star-catcher-score');
+            const timerElement = getElement('star-catcher-timer');
+            const heartsElement = getElement('star-catcher-hearts');
+
+            if (scoreElement) {
+                scoreElement.textContent = score;
+            }
+
+            if (timerElement) {
+                timerElement.textContent = Math.max(0, Math.ceil(timeLeft));
+            }
+
+            if (heartsElement) {
+                heartsElement.textContent =
+                    '❤️'.repeat(Math.max(0, hearts)) +
+                    '🖤'.repeat(Math.max(0, 3 - hearts));
+            }
+        }
+
+
+        function playSound(frequency, duration, type = 'sine') {
+
+            if (!soundEnabled) return;
+
+            try {
+
+                const AudioContextClass =
+                    window.AudioContext || window.webkitAudioContext;
+
+                if (!AudioContextClass) return;
+
+                if (!audioContext) {
+                    audioContext = new AudioContextClass();
+                }
+
+                if (audioContext.state === 'suspended') {
+                    audioContext.resume();
+                }
+
+                const oscillator = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+
+                oscillator.type = type;
+                oscillator.frequency.setValueAtTime(
+                    frequency,
+                    audioContext.currentTime
+                );
+
+                gain.gain.setValueAtTime(
+                    0.08,
+                    audioContext.currentTime
+                );
+
+                gain.gain.exponentialRampToValueAtTime(
+                    0.001,
+                    audioContext.currentTime + duration
+                );
+
+                oscillator.connect(gain);
+                gain.connect(audioContext.destination);
+
+                oscillator.start();
+                oscillator.stop(audioContext.currentTime + duration);
+
+            } catch (error) {
+                console.warn('STAR CATCHER audio unavailable:', error);
+            }
+        }
+
+
+        function createBurst(x, y, color, amount = 12) {
+
+            for (let i = 0; i < amount; i++) {
+
+                const angle = random(0, Math.PI * 2);
+                const speed = random(35, 150);
+
+                particles.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    life: random(0.35, 0.8),
+                    maxLife: 0.8,
+                    size: random(1.5, 4),
+                    color
+                });
+            }
+        }
+
+
+
+        function spawnItem() {
+
+            const difficultyLevel = Math.min(
+                4,
+                Math.floor(elapsed / 20)
+            );
+
+            const roll = Math.random();
+
+            let type = 'star';
+
+            const meteorChance = 0.12 + difficultyLevel * 0.018;
+            const bombChance = 0.025 + difficultyLevel * 0.006;
+            const fireChance = 0.025 + difficultyLevel * 0.005;
+
+            const goldChance = 0.14;
+            const crystalChance = 0.045;
+            const magnetChance = 0.025;
+
+            if (roll < meteorChance) {
+                type = 'meteor';
+
+            } else if (
+                roll < meteorChance + bombChance
+            ) {
+                type = 'bomb';
+
+            } else if (
+                roll < meteorChance + bombChance + fireChance
+            ) {
+                type = 'fire';
+
+            } else if (
+                roll < meteorChance + bombChance +
+                fireChance + goldChance
+            ) {
+                type = 'gold';
+
+            } else if (
+                roll < meteorChance + bombChance +
+                fireChance + goldChance + crystalChance
+            ) {
+                type = 'crystal';
+
+            } else if (
+                roll < meteorChance + bombChance +
+                fireChance + goldChance +
+                crystalChance + magnetChance
+            ) {
+                type = 'magnet';
+            }
+
+            const size = type === 'meteor'
+                ? random(13, 22)
+                : type === 'bomb'
+                    ? random(13, 18)
+                    : type === 'fire'
+                        ? random(12, 19)
+                        : random(10, 16);
+
+            items.push({
+                type,
+                x: random(25, Math.max(26, width - 25)),
+                y: -30,
+                size,
+                speed:
+                    random(105, 145) +
+                    difficultyLevel * 14,
+                rotation: random(0, Math.PI * 2),
+                spin: random(-2, 2),
+                phase: random(0, Math.PI * 2),
+                hit: false
+            });
+        }
+
+
+        function collectItem(item) {
+
+            if (
+                item.type === 'meteor' ||
+                item.type === 'bomb' ||
+                item.type === 'fire'
+            ) {
+                return;
+            }
+
+            let burstColor = '#e8aaff';
+            let burstAmount = 14;
+
+            if (item.type === 'star') {
+                score += 10;
+                playSound(820, 0.12, 'sine');
+                burstColor = '#fff16a';
+            }
+
+            else if (item.type === 'gold') {
+                score += 50;
+                playSound(1100, 0.20, 'triangle');
+                burstColor = '#ffd84a';
+                burstAmount = 20;
+            }
+
+            else if (item.type === 'crystal') {
+                score += 100;
+                playSound(1450, 0.30, 'sine');
+                burstColor = '#62f5ff';
+                burstAmount = 24;
+            }
+
+            else if (item.type === 'magnet') {
+                magnetUntil = performance.now() + 7000;
+                playSound(480, 0.4, 'triangle');
+                burstColor = '#b45cff';
+                burstAmount = 22;
+            }
+
+            createBurst(
+                item.x,
+                item.y,
+                burstColor,
+                burstAmount
+            );
+
+            updateHUD();
+        }
+
+
+        function hitPlayer(item) {
+
+            if (
+                item.hit ||
+                performance.now() < invulnerableUntil
+            ) {
+                return;
+            }
+
+            item.hit = true;
+            hearts--;
+
+            invulnerableUntil = performance.now() + 1100;
+
+            let impactColor = '#ff557f';
+            let impactSound = 150;
+
+            if (item.type === 'meteor') {
+                impactColor = '#ff873d';
+                impactSound = 130;
+            }
+
+            else if (item.type === 'bomb') {
+                impactColor = '#c05cff';
+                impactSound = 95;
+            }
+
+            else if (item.type === 'fire') {
+                impactColor = '#ffb52e';
+                impactSound = 180;
+            }
+
+            createBurst(
+                item.x,
+                item.y,
+                impactColor,
+                22
+            );
+
+            playSound(
+                impactSound,
+                0.3,
+                'sawtooth'
+            );
+
+            updateHUD();
+
+            if (hearts <= 0) {
+                finishGame(false);
+            }
+        }
+
+        function update(delta) {
+
+            elapsed += delta;
+            timeLeft = Math.max(0, GAME_DURATION - elapsed);
+
+            if (timeLeft <= 0) {
+                finishGame(true);
+                return;
+            }
+
+            const difficultyLevel = Math.min(
+                4,
+                Math.floor(elapsed / 20)
+            );
+
+            const difficulty = difficultyLevel / 4;
+
+            const spawnIntervals = [
+                0.95,
+                0.82,
+                0.68,
+                0.54,
+                0.42
+            ];
+
+            const extraSpawnChances = [
+                0,
+                0.05,
+                0.10,
+                0.15,
+                0.18
+            ];
+
+            const spawnInterval =
+                spawnIntervals[difficultyLevel];
+
+            spawnTimer += delta;
+
+            if (spawnTimer >= spawnInterval) {
+
+                spawnTimer -= spawnInterval;
+
+                spawnItem();
+
+                if (
+                    Math.random() <
+                    extraSpawnChances[difficultyLevel]
+                ) {
+                    spawnItem();
+                }
+            }
+
+            basketX += (targetX - basketX) *
+                Math.min(1, delta * 13);
+
+            const basketY = height - 65;
+            const basketHalfWidth = 37;
+
+            items.forEach(item => {
+
+                item.y += item.speed * delta;
+                item.rotation += item.spin * delta;
+
+                if (
+                    performance.now() < magnetUntil &&
+                    item.type === 'star' &&
+                    item.y > height * 0.2
+                ) {
+
+                    const dx = basketX - item.x;
+                    const dy = basketY - item.y;
+
+                    item.x += dx * delta * 2.2;
+                    item.y += dy * delta * 1.3;
+                }
+
+                const closeX =
+                    Math.abs(item.x - basketX) <
+                    basketHalfWidth + item.size * 0.65;
+
+                const closeY =
+                    Math.abs(item.y - basketY) <
+                    23 + item.size * 0.55;
+
+                if (closeX && closeY && !item.hit) {
+
+                    if (
+                        item.type === 'meteor' ||
+                        item.type === 'bomb' ||
+                        item.type === 'fire'
+                    ) {
+                        hitPlayer(item);
+                    } else {
+                        collectItem(item);
+                        item.hit = true;
+                    }
+                }
+            });
+
+            if (!running) {
+                return;
+            }
+
+            items = items.filter(item =>
+                item.y < height + 45 && !item.hit
+            );
+
+            particles.forEach(particle => {
+
+                particle.x += particle.vx * delta;
+                particle.y += particle.vy * delta;
+
+                particle.vx *= 0.98;
+                particle.vy *= 0.98;
+
+                particle.life -= delta;
+            });
+
+            particles = particles.filter(p => p.life > 0);
+
+            backgroundStars.forEach(star => {
+                star.y += star.speed * delta * (1 + difficulty * 1.5);
+                star.phase += delta * 2;
+
+                if (star.y > height) {
+                    star.y = 0;
+                    star.x = random(0, width);
+                }
+            });
+
+            updateHUD();
+        }
+
+
+
+        function mixStarCatcherColors(colorA, colorB, amount) {
+
+            const a = colorA.match(/[A-Fa-f0-9]{2}/g).map(v => parseInt(v, 16));
+            const b = colorB.match(/[A-Fa-f0-9]{2}/g).map(v => parseInt(v, 16));
+
+            const t = clamp(amount, 0, 1);
+
+            const result = a.map((value, index) =>
+                Math.round(value + (b[index] - value) * t)
+            );
+
+            return '#' + result
+                .map(value => value.toString(16).padStart(2, '0'))
+                .join('');
+        }
+
+
+        function getStarCatcherGalaxyColors() {
+
+            const palettes = [
+                ['#063e3d', '#075b91', '#402078', '#ed43b8'],
+                ['#27075c', '#7214a5', '#073d9a', '#ed45cf'],
+                ['#a64a12', '#e16b19', '#a92775', '#087f91'],
+                ['#003d63', '#087d70', '#421078', '#ed3b9e'],
+                ['#075d65', '#633080', '#a94a20', '#00d9ed']
+            ];
+
+            const boundaries = [0, 20, 40, 60, 80, 90];
+
+            let stage = 0;
+
+            while (
+                stage < boundaries.length - 2 &&
+                elapsed >= boundaries[stage + 1]
+            ) {
+                stage++;
+            }
+
+            const start = boundaries[stage];
+            const end = boundaries[stage + 1];
+
+            const transition = clamp(
+                (elapsed - start) / (end - start),
+                0,
+                1
+            );
+
+            return palettes[stage].map((color, index) =>
+                mixStarCatcherColors(
+                    color,
+                    palettes[stage + 1][index],
+                    transition
+                )
+            );
+        }
+
+
+        function drawBackground() {
+
+            const colors = getStarCatcherGalaxyColors();
+
+            const gradient = ctx.createLinearGradient(
+                0,
+                0,
+                width * 0.8,
+                height
+            );
+
+            gradient.addColorStop(0, colors[0]);
+            gradient.addColorStop(0.38, colors[1]);
+            gradient.addColorStop(0.72, colors[2]);
+            gradient.addColorStop(1, colors[3]);
+
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, width, height);
+
+
+            // LAYERED MOVING NEBULA CLOUDS
+
+            const nebulae = [
+                {
+                    x: width * (0.18 + Math.sin(elapsed * 0.19) * 0.07),
+                    y: height * 0.22,
+                    radius: width * 0.65,
+                    color: colors[3],
+                    alpha: 0.38
+                },
+                {
+                    x: width * (0.82 + Math.cos(elapsed * 0.15) * 0.08),
+                    y: height * 0.43,
+                    radius: width * 0.72,
+                    color: colors[1],
+                    alpha: 0.42
+                },
+                {
+                    x: width * (0.35 + Math.sin(elapsed * 0.12) * 0.12),
+                    y: height * 0.77,
+                    radius: width * 0.7,
+                    color: colors[2],
+                    alpha: 0.34
+                },
+                {
+                    x: width * 0.55,
+                    y: height * (0.48 + Math.cos(elapsed * 0.17) * 0.09),
+                    radius: width * 0.48,
+                    color: colors[0],
+                    alpha: 0.3
+                }
+            ];
+
+            nebulae.forEach(nebula => {
+
+                const glow = ctx.createRadialGradient(
+                    nebula.x,
+                    nebula.y,
+                    0,
+                    nebula.x,
+                    nebula.y,
+                    nebula.radius
+                );
+
+                glow.addColorStop(
+                    0,
+                    nebula.color + '88'
+                );
+
+                glow.addColorStop(
+                    0.35,
+                    nebula.color + '44'
+                );
+
+                glow.addColorStop(
+                    1,
+                    nebula.color + '00'
+                );
+
+                ctx.save();
+
+                ctx.globalAlpha = nebula.alpha;
+
+                ctx.fillStyle = glow;
+
+                ctx.fillRect(
+                    nebula.x - nebula.radius,
+                    nebula.y - nebula.radius,
+                    nebula.radius * 2,
+                    nebula.radius * 2
+                );
+
+                ctx.restore();
+            });
+
+
+            // DISTANT COSMIC STARFIELD
+
+            backgroundStars.forEach(star => {
+
+                const twinkle =
+                    0.55 + Math.sin(star.phase) * 0.4;
+
+                ctx.globalAlpha = star.alpha * twinkle;
+
+                ctx.fillStyle = '#ffffff';
+
+                ctx.shadowBlur = star.size * 4;
+                ctx.shadowColor = '#a8faff';
+
+                ctx.beginPath();
+
+                ctx.arc(
+                    star.x,
+                    star.y,
+                    star.size,
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.fill();
+
+                if (star.size > 1.65) {
+
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.lineWidth = 0.7;
+
+                    ctx.beginPath();
+                    ctx.moveTo(star.x - 4, star.y);
+                    ctx.lineTo(star.x + 4, star.y);
+                    ctx.moveTo(star.x, star.y - 4);
+                    ctx.lineTo(star.x, star.y + 4);
+                    ctx.stroke();
+                }
+            });
+
+            ctx.globalAlpha = 1;
+            ctx.shadowBlur = 0;
+
+
+            // THREE-DIMENSIONAL PLANETS
+
+            drawPlanet(
+                width * (0.81 + Math.sin(elapsed * 0.12) * 0.025),
+                height * 0.19,
+                31,
+                colors[2],
+                colors[3]
+            );
+
+            drawPlanet(
+                width * (0.15 + Math.cos(elapsed * 0.16) * 0.025),
+                height * 0.53,
+                19,
+                colors[0],
+                colors[1]
+            );
+
+            drawPlanet(
+                width * 0.88,
+                height * 0.76,
+                13,
+                colors[1],
+                colors[3]
+            );
+
+        }
+
+
+        function drawPlanet(x, y, radius, color, ringColor) {
+
+            ctx.save();
+
+            ctx.translate(x, y);
+
+            ctx.rotate(-0.3 + elapsed * 0.025);
+
+
+            // PLANET OUTER GLOW
+
+            ctx.shadowBlur = 22;
+            ctx.shadowColor = ringColor;
+
+
+            // BACK RING
+
+            ctx.strokeStyle = ringColor + '99';
+            ctx.lineWidth = Math.max(2, radius * 0.09);
+
+            ctx.beginPath();
+
+            ctx.ellipse(
+                0,
+                0,
+                radius * 1.85,
+                radius * 0.52,
+                0,
+                Math.PI,
+                Math.PI * 2
+            );
+
+            ctx.stroke();
+
+
+            // PLANET SPHERICAL SURFACE
+
+            const sphere = ctx.createRadialGradient(
+                -radius * 0.38,
+                -radius * 0.4,
+                radius * 0.05,
+                0,
+                0,
+                radius * 1.25
+            );
+
+            sphere.addColorStop(0, '#ffffff');
+            sphere.addColorStop(0.18, color);
+            sphere.addColorStop(0.65, color);
+            sphere.addColorStop(1, '#080b35');
+
+            ctx.fillStyle = sphere;
+
+            ctx.beginPath();
+            ctx.arc(0, 0, radius, 0, Math.PI * 2);
+            ctx.fill();
+
+
+            // PLANET SURFACE HIGHLIGHT
+
+            ctx.shadowBlur = 0;
+
+            ctx.globalAlpha = 0.28;
+            ctx.fillStyle = '#ffffff';
+
+            ctx.beginPath();
+
+            ctx.ellipse(
+                -radius * 0.28,
+                -radius * 0.38,
+                radius * 0.38,
+                radius * 0.16,
+                -0.5,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fill();
+
+            ctx.globalAlpha = 1;
+
+
+            // FRONT RING
+
+            ctx.strokeStyle = ringColor;
+            ctx.lineWidth = Math.max(1.5, radius * 0.055);
+
+            ctx.beginPath();
+
+            ctx.ellipse(
+                0,
+                0,
+                radius * 1.85,
+                radius * 0.52,
+                0,
+                0.08,
+                Math.PI - 0.08
+            );
+
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+
+        function drawItem(item) {
+
+            ctx.save();
+
+            ctx.translate(item.x, item.y);
+            ctx.rotate(item.rotation);
+
+            const r = item.size;
+
+            // NORMAL AND GOLDEN STARS
+
+            if (item.type === 'star' || item.type === 'gold') {
+
+                const golden = item.type === 'gold';
+
+                const mainColor = golden ? '#ffd43b' : '#58efff';
+                const lightColor = golden ? '#fff9b0' : '#e3ffff';
+                const darkColor = golden ? '#d66b12' : '#087fbd';
+
+                ctx.shadowBlur = golden ? 28 : 20;
+                ctx.shadowColor = mainColor;
+
+                const starPath = () => {
+
+                    ctx.beginPath();
+
+                    for (let i = 0; i < 10; i++) {
+
+                        const radius = i % 2 === 0
+                            ? r
+                            : r * 0.44;
+
+                        const angle =
+                            -Math.PI / 2 + i * Math.PI / 5;
+
+                        const px = Math.cos(angle) * radius;
+                        const py = Math.sin(angle) * radius;
+
+                        if (i === 0) ctx.moveTo(px, py);
+                        else ctx.lineTo(px, py);
+                    }
+
+                    ctx.closePath();
+                };
+
+                const starGradient = ctx.createLinearGradient(
+                    -r, -r, r, r
+                );
+
+                starGradient.addColorStop(0, lightColor);
+                starGradient.addColorStop(0.42, mainColor);
+                starGradient.addColorStop(1, darkColor);
+
+                starPath();
+
+                ctx.fillStyle = starGradient;
+                ctx.fill();
+
+                ctx.shadowBlur = 0;
+
+                ctx.strokeStyle = lightColor;
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                ctx.fillStyle = '#ffffff';
+
+                ctx.beginPath();
+                ctx.arc(-r * 0.2, -r * 0.3, r * 0.12, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.strokeStyle = '#ffffff99';
+                ctx.lineWidth = 1.5;
+
+                ctx.beginPath();
+                ctx.moveTo(-r * 0.12, -r * 0.55);
+                ctx.lineTo(r * 0.08, -r * 0.12);
+                ctx.stroke();
+            }
+
+
+            // CRYSTAL
+
+            else if (item.type === 'crystal') {
+
+                ctx.shadowBlur = 26;
+                ctx.shadowColor = '#42eaff';
+
+                const crystalGradient = ctx.createLinearGradient(
+                    -r, -r * 1.3, r, r
+                );
+
+                crystalGradient.addColorStop(0, '#ffffff');
+                crystalGradient.addColorStop(0.25, '#a8ffff');
+                crystalGradient.addColorStop(0.58, '#42cfff');
+                crystalGradient.addColorStop(1, '#8c42ff');
+
+                ctx.beginPath();
+                ctx.moveTo(0, -r * 1.35);
+                ctx.lineTo(r * 0.78, -r * 0.45);
+                ctx.lineTo(r * 0.65, r * 0.75);
+                ctx.lineTo(0, r * 1.12);
+                ctx.lineTo(-r * 0.65, r * 0.75);
+                ctx.lineTo(-r * 0.78, -r * 0.45);
+                ctx.closePath();
+
+                ctx.fillStyle = crystalGradient;
+                ctx.fill();
+
+                ctx.shadowBlur = 0;
+
+                ctx.strokeStyle = '#e5ffff';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                ctx.fillStyle = '#ffffff77';
+
+                ctx.beginPath();
+                ctx.moveTo(0, -r * 1.25);
+                ctx.lineTo(-r * 0.12, r * 0.65);
+                ctx.lineTo(-r * 0.68, -r * 0.4);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = '#713dcb88';
+
+                ctx.beginPath();
+                ctx.moveTo(0, -r * 1.25);
+                ctx.lineTo(r * 0.72, -r * 0.4);
+                ctx.lineTo(r * 0.58, r * 0.7);
+                ctx.lineTo(0, r * 1.05);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = '#ffffff';
+
+                ctx.beginPath();
+                ctx.arc(-r * 0.2, -r * 0.45, r * 0.09, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+
+            // ROCKY METEOR
+
+            else if (item.type === 'meteor') {
+
+                ctx.shadowBlur = 16;
+                ctx.shadowColor = '#ff7447';
+
+                const points = 12;
+
+                ctx.beginPath();
+
+                for (let i = 0; i < points; i++) {
+
+                    const angle = i * Math.PI * 2 / points;
+
+                    const variation =
+                        0.82 + 0.13 * Math.sin(i * 4.7);
+
+                    const radius = r * variation;
+
+                    const px = Math.cos(angle) * radius;
+                    const py = Math.sin(angle) * radius;
+
+                    if (i === 0) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+
+                ctx.closePath();
+
+                const rockGradient = ctx.createRadialGradient(
+                    -r * 0.35,
+                    -r * 0.4,
+                    r * 0.08,
+                    0,
+                    0,
+                    r * 1.2
+                );
+
+                rockGradient.addColorStop(0, '#e9a17b');
+                rockGradient.addColorStop(0.42, '#a95b49');
+                rockGradient.addColorStop(1, '#382333');
+
+                ctx.fillStyle = rockGradient;
+                ctx.fill();
+
+                ctx.shadowBlur = 0;
+
+                ctx.strokeStyle = '#ffad8066';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                // Craters
+
+                const craters = [
+                    [-0.35, -0.2, 0.22],
+                    [0.32, 0.28, 0.17],
+                    [0.15, -0.48, 0.11]
+                ];
+
+                craters.forEach(crater => {
+
+                    const cx = crater[0] * r;
+                    const cy = crater[1] * r;
+                    const cr = crater[2] * r;
+
+                    ctx.fillStyle = '#39232e';
+
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, cr, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.strokeStyle = '#e49a79';
+                    ctx.lineWidth = 1.5;
+
+                    ctx.beginPath();
+                    ctx.arc(cx - cr * 0.12, cy - cr * 0.12,
+                        cr * 0.82, Math.PI, Math.PI * 1.85);
+                    ctx.stroke();
+                });
+            }
+
+
+            // COSMIC BOMB
+
+            else if (item.type === 'bomb') {
+
+                ctx.shadowBlur = 30;
+                ctx.shadowColor = '#bd42ff';
+
+                const bombGlow = ctx.createRadialGradient(
+                    0, 0, r * 0.45,
+                    0, 0, r * 1.5
+                );
+
+                bombGlow.addColorStop(0, '#a83dff88');
+                bombGlow.addColorStop(1, '#a83dff00');
+
+                ctx.fillStyle = bombGlow;
+
+                ctx.beginPath();
+                ctx.arc(0, 0, r * 1.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                const bombGradient = ctx.createRadialGradient(
+                    -r * 0.35,
+                    -r * 0.4,
+                    r * 0.05,
+                    0,
+                    0,
+                    r * 1.15
+                );
+
+                bombGradient.addColorStop(0, '#604078');
+                bombGradient.addColorStop(0.4, '#25152f');
+                bombGradient.addColorStop(1, '#080711');
+
+                ctx.fillStyle = bombGradient;
+
+                ctx.beginPath();
+                ctx.arc(0, 0, r, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.shadowBlur = 0;
+
+                ctx.strokeStyle = '#d66aff';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(0, 0, r * 0.96, 0, Math.PI * 2);
+                ctx.stroke();
+
+                // Glowing cracks
+
+                ctx.strokeStyle = '#ed75ff';
+                ctx.lineWidth = 2.5;
+                ctx.shadowBlur = 12;
+                ctx.shadowColor = '#d94cff';
+
+                ctx.beginPath();
+                ctx.moveTo(-r * 0.55, -r * 0.35);
+                ctx.lineTo(-r * 0.12, -r * 0.08);
+                ctx.lineTo(-r * 0.28, r * 0.28);
+                ctx.moveTo(-r * 0.12, -r * 0.08);
+                ctx.lineTo(r * 0.35, -r * 0.48);
+                ctx.moveTo(-r * 0.28, r * 0.28);
+                ctx.lineTo(r * 0.25, r * 0.52);
+                ctx.stroke();
+
+                ctx.shadowBlur = 0;
+
+                ctx.fillStyle = '#ffffff';
+
+                ctx.beginPath();
+                ctx.arc(-r * 0.3, -r * 0.4, r * 0.09, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+
+            // FIRE
+
+            else if (item.type === 'fire') {
+
+                ctx.shadowBlur = 26;
+                ctx.shadowColor = '#ff6a18';
+
+                const outerFlame = ctx.createLinearGradient(
+                    0, -r * 1.4, 0, r
+                );
+
+                outerFlame.addColorStop(0, '#fff8a0');
+                outerFlame.addColorStop(0.35, '#ffbd27');
+                outerFlame.addColorStop(0.7, '#ff641c');
+                outerFlame.addColorStop(1, '#d91e36');
+
+                ctx.fillStyle = outerFlame;
+
+                ctx.beginPath();
+                ctx.moveTo(0, -r * 1.45);
+                ctx.quadraticCurveTo(r * 0.15, -r * 0.65, r * 0.9, -r * 0.2);
+                ctx.quadraticCurveTo(r * 1.3, r * 0.55, 0, r);
+                ctx.quadraticCurveTo(-r * 1.3, r * 0.55, -r * 0.9, -r * 0.2);
+                ctx.quadraticCurveTo(-r * 0.15, -r * 0.65, 0, -r * 1.45);
+                ctx.fill();
+
+                ctx.shadowBlur = 0;
+
+                const innerFlame = ctx.createLinearGradient(
+                    0, -r * 0.8, 0, r * 0.8
+                );
+
+                innerFlame.addColorStop(0, '#ffffff');
+                innerFlame.addColorStop(0.45, '#fff47a');
+                innerFlame.addColorStop(1, '#ff9d21');
+
+                ctx.fillStyle = innerFlame;
+
+                ctx.beginPath();
+                ctx.moveTo(0, -r * 0.8);
+                ctx.quadraticCurveTo(r * 0.12, -r * 0.15, r * 0.48, r * 0.3);
+                ctx.quadraticCurveTo(0, r * 0.85, -r * 0.48, r * 0.3);
+                ctx.quadraticCurveTo(-r * 0.12, -r * 0.15, 0, -r * 0.8);
+                ctx.fill();
+            }
+
+
+            // MAGNET
+
+            else if (item.type === 'magnet') {
+
+                ctx.shadowBlur = 25;
+                ctx.shadowColor = '#a64dff';
+
+                // Energy aura
+
+                const aura = ctx.createRadialGradient(
+                    0, 0, r * 0.2,
+                    0, 0, r * 1.6
+                );
+
+                aura.addColorStop(0, '#b34cff66');
+                aura.addColorStop(1, '#b34cff00');
+
+                ctx.fillStyle = aura;
+
+                ctx.beginPath();
+                ctx.arc(0, 0, r * 1.6, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Horseshoe body
+
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+
+                ctx.strokeStyle = '#21102f';
+                ctx.lineWidth = r * 0.48;
+
+                ctx.beginPath();
+                ctx.arc(0, 0, r * 0.72, Math.PI, 0);
+                ctx.stroke();
+
+                ctx.strokeStyle = '#8c42d9';
+                ctx.lineWidth = r * 0.3;
+
+                ctx.beginPath();
+                ctx.arc(0, 0, r * 0.72, Math.PI, 0);
+                ctx.stroke();
+
+                // Cyan magnetic tips
+
+                ctx.lineCap = 'square';
+                ctx.strokeStyle = '#48f5ff';
+                ctx.lineWidth = r * 0.3;
+
+                ctx.beginPath();
+                ctx.moveTo(-r * 0.72, 0);
+                ctx.lineTo(-r * 0.72, r * 0.48);
+                ctx.moveTo(r * 0.72, 0);
+                ctx.lineTo(r * 0.72, r * 0.48);
+                ctx.stroke();
+
+                ctx.lineCap = 'round';
+
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 1.5;
+
+                ctx.beginPath();
+                ctx.moveTo(-r * 0.82, r * 0.12);
+                ctx.lineTo(-r * 0.82, r * 0.35);
+                ctx.moveTo(r * 0.62, r * 0.12);
+                ctx.lineTo(r * 0.62, r * 0.35);
+                ctx.stroke();
+
+                // Energy sparks
+
+                ctx.fillStyle = '#aefcff';
+                ctx.shadowBlur = 14;
+                ctx.shadowColor = '#52f5ff';
+
+                [[-1.15, -0.45], [1.1, -0.65], [0, -1.35]].forEach(point => {
+
+                    const sx = point[0] * r;
+                    const sy = point[1] * r;
+
+                    ctx.beginPath();
+                    ctx.arc(sx, sy, r * 0.07, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+            }
+
+            ctx.restore();
+        }
+
+
+
+        function drawBasket() {
+
+            const x = basketX;
+            const y = height - 65;
+
+            ctx.save();
+            ctx.translate(x, y);
+
+            if (performance.now() < invulnerableUntil) {
+                ctx.globalAlpha =
+                    0.5 + Math.sin(performance.now() / 60) * 0.35;
+            }
+
+            // Ground glow
+
+            ctx.save();
+
+            const groundGlow = ctx.createRadialGradient(
+                0, 18, 2,
+                0, 18, 58
+            );
+
+            groundGlow.addColorStop(0, '#00eaff66');
+            groundGlow.addColorStop(1, '#00eaff00');
+
+            ctx.fillStyle = groundGlow;
+
+            ctx.beginPath();
+            ctx.ellipse(0, 18, 58, 22, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+
+            // Basket body shadow
+
+            ctx.shadowBlur = 24;
+            ctx.shadowColor = '#a84dff';
+
+            // Main metallic body
+
+            const bodyGradient = ctx.createLinearGradient(
+                -38, -18, 38, 27
+            );
+
+            bodyGradient.addColorStop(0, '#f7e58b');
+            bodyGradient.addColorStop(0.18, '#ffbd36');
+            bodyGradient.addColorStop(0.48, '#e87923');
+            bodyGradient.addColorStop(0.72, '#963bd5');
+            bodyGradient.addColorStop(1, '#421a83');
+
+            ctx.fillStyle = bodyGradient;
+
+            ctx.beginPath();
+            ctx.moveTo(-35, -16);
+            ctx.lineTo(35, -16);
+            ctx.lineTo(27, 19);
+            ctx.quadraticCurveTo(0, 33, -27, 19);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.shadowBlur = 0;
+
+            // Outer basket outline
+
+            ctx.strokeStyle = '#ffe9a0';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            // Bright side reflections
+
+            ctx.strokeStyle = '#ffffff99';
+            ctx.lineWidth = 2;
+
+            ctx.beginPath();
+            ctx.moveTo(-29, -8);
+            ctx.lineTo(-23, 15);
+            ctx.moveTo(29, -8);
+            ctx.lineTo(23, 15);
+            ctx.stroke();
+
+            // Golden basket weave
+
+            ctx.strokeStyle = '#fff1a6cc';
+            ctx.lineWidth = 2;
+
+            ctx.beginPath();
+            ctx.moveTo(-23, -7);
+            ctx.lineTo(-18, 20);
+
+            ctx.moveTo(-8, -9);
+            ctx.lineTo(-6, 26);
+
+            ctx.moveTo(8, -9);
+            ctx.lineTo(6, 26);
+
+            ctx.moveTo(23, -7);
+            ctx.lineTo(18, 20);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#7c2ab8aa';
+            ctx.lineWidth = 2;
+
+            ctx.beginPath();
+            ctx.moveTo(-28, 3);
+            ctx.quadraticCurveTo(0, 13, 28, 3);
+
+            ctx.moveTo(-26, 12);
+            ctx.quadraticCurveTo(0, 22, 26, 12);
+            ctx.stroke();
+
+            // Bright upper rim
+
+            const rimGradient = ctx.createLinearGradient(
+                -38, -22, 38, -10
+            );
+
+            rimGradient.addColorStop(0, '#fff8c2');
+            rimGradient.addColorStop(0.35, '#ffd34e');
+            rimGradient.addColorStop(0.7, '#fff0a0');
+            rimGradient.addColorStop(1, '#d77a26');
+
+            ctx.shadowBlur = 15;
+            ctx.shadowColor = '#ffe47a';
+
+            ctx.fillStyle = rimGradient;
+
+            ctx.beginPath();
+            ctx.ellipse(0, -16, 37, 9, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.shadowBlur = 0;
+
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Inner opening
+
+            ctx.fillStyle = '#3c176c';
+
+            ctx.beginPath();
+            ctx.ellipse(0, -17, 29, 5.5, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = '#ffedaa';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            // Small glowing front jewel
+
+            ctx.shadowBlur = 12;
+            ctx.shadowColor = '#55f5ff';
+
+            const jewelGradient = ctx.createRadialGradient(
+                -2, 0, 1,
+                0, 0, 7
+            );
+
+            jewelGradient.addColorStop(0, '#ffffff');
+            jewelGradient.addColorStop(0.4, '#7affff');
+            jewelGradient.addColorStop(1, '#168bd8');
+
+            ctx.fillStyle = jewelGradient;
+
+            ctx.beginPath();
+            ctx.arc(0, 7, 4, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+
+            // Magnet active field
+
+            if (performance.now() < magnetUntil) {
+
+                ctx.save();
+
+                const pulse =
+                    1 + Math.sin(performance.now() / 120) * 0.08;
+
+                ctx.strokeStyle = '#a95cffcc';
+                ctx.lineWidth = 2.5;
+                ctx.shadowBlur = 20;
+                ctx.shadowColor = '#9c52ff';
+
+                ctx.beginPath();
+
+                ctx.ellipse(
+                    x,
+                    y - 5,
+                    72 * pulse,
+                    29 * pulse,
+                    0,
+                    Math.PI,
+                    Math.PI * 2
+                );
+
+                ctx.stroke();
+
+                ctx.strokeStyle = '#55f5ff99';
+                ctx.lineWidth = 1.5;
+
+                ctx.beginPath();
+
+                ctx.ellipse(
+                    x,
+                    y - 5,
+                    82 * pulse,
+                    35 * pulse,
+                    0,
+                    Math.PI,
+                    Math.PI * 2
+                );
+
+                ctx.stroke();
+
+                ctx.restore();
+            }
+        }
+
+
+
+        function drawParticles() {
+
+            particles.forEach(particle => {
+
+                ctx.globalAlpha = Math.max(
+                    0,
+                    particle.life / particle.maxLife
+                );
+
+                ctx.fillStyle = particle.color;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = particle.color;
+
+                ctx.beginPath();
+                ctx.arc(
+                    particle.x,
+                    particle.y,
+                    particle.size,
+                    0,
+                    Math.PI * 2
+                );
+                ctx.fill();
+            });
+
+            ctx.globalAlpha = 1;
+            ctx.shadowBlur = 0;
+        }
+
+
+        function draw() {
+
+            if (!ctx) return;
+
+            drawBackground();
+
+            items.forEach(drawItem);
+
+            drawParticles();
+
+            drawBasket();
+        }
+
+
+        function gameLoop(timestamp) {
+
+            if (!running || paused) return;
+
+            if (!lastFrame) {
+                lastFrame = timestamp;
+            }
+
+            const delta = Math.min(
+                (timestamp - lastFrame) / 1000,
+                0.04
+            );
+
+            lastFrame = timestamp;
+
+            update(delta);
+
+            if (!running || paused) {
+                return;
+            }
+
+            draw();
+
+            animationId = requestAnimationFrame(
+                gameLoop
+            );
+        }
+
+        function setupControls() {
+
+            if (!canvas || canvas.dataset.controlsReady === 'true') {
+                return;
+            }
+
+            canvas.dataset.controlsReady = 'true';
+
+            function movePointer(event) {
+
+                const rect = canvas.getBoundingClientRect();
+
+                const clientX = event.clientX ??
+                    (event.touches && event.touches[0].clientX);
+
+                if (clientX === undefined) return;
+
+                targetX = clamp(
+                    clientX - rect.left,
+                    35,
+                    width - 35
+                );
+            }
+
+            canvas.addEventListener('pointerdown', event => {
+
+                pointerDown = true;
+
+                if (canvas.setPointerCapture) {
+                    canvas.setPointerCapture(event.pointerId);
+                }
+
+                movePointer(event);
+            });
+
+            canvas.addEventListener('pointermove', event => {
+
+                if (!pointerDown) return;
+
+                movePointer(event);
+            });
+
+            canvas.addEventListener('pointerup', () => {
+                pointerDown = false;
+            });
+
+            canvas.addEventListener('pointercancel', () => {
+                pointerDown = false;
+            });
+        }
+
+
+        function showOverlay(id, visible) {
+
+            const element = getElement(id);
+
+            if (element) {
+                element.style.display = visible ? 'flex' : 'none';
+            }
+        }
+
+
+        function finishGame(completed) {
+
+            if (!running) return;
+
+            running = false;
+            paused = false;
+
+            cancelAnimationFrame(animationId);
+            animationId = null;
+
+            if (countdownTimer) {
+                clearTimeout(countdownTimer);
+                countdownTimer = null;
+            }
+
+            if (completed && timeLeft <= 0) {
+                score += 100;
+            }
+
+            updateHUD();
+
+            const title = getElement(
+                'star-catcher-result-title'
+            );
+
+            const scoreText = getElement(
+                'star-catcher-result-score'
+            );
+
+            const message = getElement(
+                'star-catcher-result-message'
+            );
+
+            if (title) {
+                title.textContent = completed
+                    ? 'GALAXY MASTER!'
+                    : 'OUT OF HEARTS';
+            }
+
+            if (scoreText) {
+                scoreText.textContent =
+                    'YOUR SCORE: ' + score;
+            }
+
+            if (message) {
+                message.textContent = completed
+                    ? '90 SECONDS COMPLETE! +100 BONUS'
+                    : 'KEEP EXPLORING THE GALAXY!';
+            }
+
+            showOverlay(
+                'star-catcher-result-overlay',
+                true
+            );
+        }
+
+window.startStarCatcherRound = async function() {
+
+    if (running || window.starCatcherStarting) return;
+
+    canvas = getElement('star-catcher-game-canvas');
+    ctx = canvas ? canvas.getContext('2d') : null;
+
+    if (!canvas || !ctx) {
+        console.error('STAR CATCHER canvas not found.');
+        return;
+    }
+
+    const initData =
+        window.Telegram?.WebApp?.initData ||
+        (typeof tg !== 'undefined' ? tg.initData : '');
+
+    if (!initData) {
+        alert('Please open STAR CATCHER inside Telegram.');
+        return;
+    }
+
+            window.starCatcherStarting = true;
+
+            const currentSession = ++starCatcherSession;
+
+    try {
+
+        const response = await fetch('/api/arcade/consume', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Telegram-Init-Data': initData
+            },
+            body: JSON.stringify({
+                game_id: 'star-catcher'
+            })
+        });
+
+        const data = await response.json();
+
+                if (currentSession !== starCatcherSession) {
+                    return;
+                }
+
+            if (!response.ok || !data.success) {
+
+            if (response.status === 403) {
+                alert('No attempts left. Please wait for the reset.');
+            } else {
+                alert(data.error || 'Could not start STAR CATCHER.');
+            }
+
+            if (typeof loadArcadeAttempts === 'function') {
+                loadArcadeAttempts();
+            }
+
+            return;
+        }
+
+        if (typeof loadArcadeAttempts === 'function') {
+            loadArcadeAttempts();
+        }
+
+        running = false;
+        paused = false;
+
+        score = 0;
+        timeLeft = GAME_DURATION;
+        hearts = 3;
+
+        elapsed = 0;
+        spawnTimer = 0;
+
+        items = [];
+        particles = [];
+
+        lastFrame = 0;
+        invulnerableUntil = 0;
+        magnetUntil = 0;
+
+        basketX = 0;
+        targetX = 0;
+
+        showOverlay('star-catcher-result-overlay', false);
+        showOverlay('star-catcher-pause-overlay', false);
+
+        const loading = getElement('star-catcher-loading');
+
+        if (loading) {
+            loading.style.display = 'none';
+        }
+
+        resize();
+        setupControls();
+        updateHUD();
+
+        running = true;
+
+        let count = 3;
+
+        const timerElement = getElement('star-catcher-timer');
+
+        if (timerElement) {
+            timerElement.textContent = '3';
+        }
+
+        function countdown() {
+
+            if (!running) return;
+
+            if (count > 0) {
+
+                if (timerElement) {
+                    timerElement.textContent = count;
+                }
+
+                count--;
+
+                countdownTimer = setTimeout(countdown, 1000);
+
+            } else {
+
+                if (timerElement) {
+                    timerElement.textContent = GAME_DURATION;
+                }
+
+                lastFrame = 0;
+                animationId = requestAnimationFrame(gameLoop);
+            }
+        }
+
+        countdown();
+
+    } catch (error) {
+
+        console.error('STAR CATCHER start error:', error);
+        alert('Connection error. Please try again.');
+
+    } finally {
+
+        window.starCatcherStarting = false;
+    }
+};
+
+
+        window.pauseStarCatcherGame = function() {
+
+            if (!running || paused) return;
+
+            paused = true;
+
+            cancelAnimationFrame(animationId);
+
+            showOverlay('star-catcher-pause-overlay', true);
+        };
+
+
+        window.resumeStarCatcherGame = function() {
+
+            if (!running || !paused) return;
+
+            paused = false;
+
+            showOverlay('star-catcher-pause-overlay', false);
+
+            lastFrame = 0;
+            animationId = requestAnimationFrame(gameLoop);
+        };
+
+
+        window.toggleStarCatcherSound = function() {
+
+            soundEnabled = !soundEnabled;
+
+            const button = getElement('star-catcher-sound-btn');
+
+            if (button) {
+                button.textContent = soundEnabled ? '🔊' : '🔇';
+            }
+
+            if (soundEnabled) {
+                playSound(600, 0.12);
+            }
+        };
+
+
+        window.exitStarCatcherGame = function() {
+
+            running = false;
+            paused = false;
+
+            starCatcherSession++;
+
+            cancelAnimationFrame(animationId);
+
+            if (countdownTimer) {
+                clearTimeout(countdownTimer);
+                countdownTimer = null;
+            }
+
+            showOverlay('star-catcher-pause-overlay', false);
+            showOverlay('star-catcher-result-overlay', false);
+
+            const arcadeTab = getElement('tab-arcade');
+
+            if (arcadeTab) {
+                arcadeTab.click();
+            }
+        };
+
+
+        window.addEventListener('resize', resize);
+
+    })();
+    </script>
+
 
 </body>
 </html>
