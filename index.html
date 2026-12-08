@@ -17225,6 +17225,7 @@ function showSaturnResult(success) {
             }
         }
 
+
         function update(delta) {
 
             elapsed += delta;
@@ -17250,7 +17251,6 @@ function showSaturnResult(success) {
                 0.42
             ];
 
-
             const extraSpawnChances = [
                 0,
                 0.12,
@@ -17259,23 +17259,40 @@ function showSaturnResult(success) {
                 0.35
             ];
 
-
             const spawnInterval =
                 spawnIntervals[difficultyLevel];
+
+            // REMOVE OLD AND HIT ITEMS
+
+            items = items.filter(item =>
+                item.y < height + 45 && !item.hit
+            );
+
+            // LIMIT ACTIVE ITEMS
+
+            if (items.length > 38) {
+                items.splice(0, items.length - 38);
+            }
+
+            // CONTROLLED SPAWNING
 
             spawnTimer += delta;
 
             if (spawnTimer >= spawnInterval) {
 
-                spawnTimer -= spawnInterval;
+                spawnTimer %= spawnInterval;
 
-                spawnItem();
+                if (items.length < 39) {
 
-                if (
-                    Math.random() <
-                    extraSpawnChances[difficultyLevel]
-                ) {
                     spawnItem();
+
+                    if (
+                        Math.random() <
+                        extraSpawnChances[difficultyLevel] &&
+                        items.length < 39
+                    ) {
+                        spawnItem();
+                    }
                 }
             }
 
@@ -17330,6 +17347,8 @@ function showSaturnResult(success) {
                 return;
             }
 
+            // CLEAN UP COLLECTED ITEMS
+
             items = items.filter(item =>
                 item.y < height + 45 && !item.hit
             );
@@ -17348,7 +17367,10 @@ function showSaturnResult(success) {
             particles = particles.filter(p => p.life > 0);
 
             backgroundStars.forEach(star => {
-                star.y += star.speed * delta * (1 + difficulty * 1.5);
+
+                star.y += star.speed * delta *
+                    (1 + difficulty * 1.5);
+
                 star.phase += delta * 2;
 
                 if (star.y > height) {
@@ -17394,7 +17416,7 @@ function showSaturnResult(success) {
             let stage = 0;
 
             while (
-                stage < boundaries.length - 2 &&
+                stage < palettes.length - 2 &&
                 elapsed >= boundaries[stage + 1]
             ) {
                 stage++;
