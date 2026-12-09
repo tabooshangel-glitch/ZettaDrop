@@ -1150,6 +1150,10 @@
 
                 <canvas id="star-catcher-game-canvas"></canvas>
 
+                <div id="star-catcher-countdown">
+                    <span id="star-catcher-countdown-text">3</span>
+                </div>
+
                 <div id="star-catcher-loading">
                     <div>🌟</div>
                     <p>PREPARING THE GALAXY...</p>
@@ -18746,33 +18750,60 @@ window.startStarCatcherRound = async function() {
         let count = 3;
 
         const timerElement = getElement('star-catcher-timer');
+        const countdownOverlay = getElement('star-catcher-countdown');
+        const countdownText = getElement('star-catcher-countdown-text');
 
         if (timerElement) {
-            timerElement.textContent = '3';
+            timerElement.textContent = GAME_DURATION;
+        }
+
+        if (countdownOverlay) {
+            countdownOverlay.style.display = 'flex';
         }
 
         function countdown() {
 
-            if (!running) return;
+            if (!running) {
+                if (countdownOverlay) {
+                    countdownOverlay.style.display = 'none';
+                }
+                return;
+            }
 
             if (count > 0) {
 
-                if (timerElement) {
-                    timerElement.textContent = count;
+                if (countdownText) {
+                    countdownText.textContent = count;
                 }
 
                 count--;
+
+                if (countdownText) {
+                    countdownText.style.animation = 'none';
+                    void countdownText.offsetWidth;
+                    countdownText.style.animation = '';
+                }
 
                 countdownTimer = setTimeout(countdown, 1000);
 
             } else {
 
-                if (timerElement) {
-                    timerElement.textContent = GAME_DURATION;
+                if (countdownText) {
+                    countdownText.textContent = 'GO!';
                 }
 
-                lastFrame = 0;
-                animationId = requestAnimationFrame(gameLoop);
+                countdownTimer = setTimeout(() => {
+
+                    if (!running) return;
+
+                    if (countdownOverlay) {
+                        countdownOverlay.style.display = 'none';
+                    }
+
+                    lastFrame = 0;
+                    animationId = requestAnimationFrame(gameLoop);
+
+                }, 700);
             }
         }
 
