@@ -3965,3 +3965,536 @@ h2 {
         opacity: 1;
     }
 }
+
+
+/* CLOUD JUMPER - 3D ASTRONAUT & NEON CLOUD */
+
+.cloud-jumper-card .cloud-jumper-icon {
+    position: relative;
+    width: 100%;
+    height: 145px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    margin: 0 auto 10px;
+    font-size: 0;
+}
+
+.cloud-jumper-cloud {
+    position: absolute;
+    width: 112px;
+    height: 34px;
+    left: 50%;
+    bottom: 13px;
+    transform: translateX(-50%);
+    border-radius: 50px;
+    z-index: 2;
+    background: linear-gradient(
+        180deg,
+        #c8ffff 0%,
+        #39eaff 35%,
+        #685cff 75%,
+        #a83dff 100%
+    );
+    box-shadow:
+        0 0 8px #00eaff,
+        0 0 18px #00cfff,
+        0 0 30px rgba(151, 55, 255, 0.9),
+        inset 0 5px 8px rgba(255, 255, 255, 0.9),
+        inset 0 -8px 12px rgba(74, 35, 210, 0.65);
+}
+
+.cloud-jumper-cloud::before {
+    content: "";
+    position: absolute;
+    width: 42px;
+    height: 42px;
+    left: 13px;
+    top: -19px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #ffffff, #55edff 65%, #7755ff);
+    box-shadow: 0 0 14px #00eaff;
+}
+
+.cloud-jumper-cloud::after {
+    content: "";
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    right: 12px;
+    top: -22px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #ffffff, #67eaff 60%, #a34bff);
+    box-shadow: 0 0 14px #00eaff;
+}
+
+.cloud-jumper-astronaut {
+    position: absolute;
+    width: 82px;
+    height: 112px;
+    left: 50%;
+    bottom: 31px;
+    transform: translateX(-50%);
+    z-index: 3;
+    animation: cloudJumperFloat 2.8s ease-in-out infinite;
+    filter: drop-shadow(0 0 9px rgba(0, 225, 255, 0.65));
+}
+
+.cloud-jumper-helmet {
+    position: absolute;
+    width: 59px;
+    height: 59px;
+    top: 0;
+    left: 11px;
+    border-radius: 48% 48% 45% 45%;
+    background: linear-gradient(
+        135deg,
+        #ffffff 0%,
+        #dffaff 42%,
+        #8ccfff 75%,
+        #ffffff 100%
+    );
+    border: 2px solid #ffffff;
+    box-shadow:
+        0 0 8px #ffffff,
+        0 0 18px #00dfff,
+        inset -5px -5px 9px rgba(36, 104, 210, 0.35);
+}
+
+.cloud-jumper-helmet::before {
+    content: "";
+    position: absolute;
+    width: 39px;
+    height: 34px;
+    left: 8px;
+    top: 11px;
+    border-radius: 45%;
+    background: linear-gradient(
+        145deg,
+        #06142e,
+        #0755a8 55%,
+        #00dfff
+    );
+    border: 2px solid #68f5ff;
+    box-shadow:
+        inset 0 0 9px #00152e,
+        0 0 8px #00eaff;
+}
+
+.cloud-jumper-helmet::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 5px;
+    left: 17px;
+    top: 17px;
+    border-radius: 50%;
+    background: #ffffff;
+    transform: rotate(-25deg);
+    box-shadow: 17px 13px 0 -1px #73faff;
+}
+
+.cloud-jumper-body {
+    position: absolute;
+    width: 39px;
+    height: 43px;
+    left: 21px;
+    top: 57px;
+    border-radius: 13px 13px 11px 11px;
+    background: linear-gradient(
+        100deg,
+        #9bcfff,
+        #ffffff 35%,
+        #e8faff 70%,
+        #80caff
+    );
+    border: 1px solid #ffffff;
+    box-shadow:
+        inset 0 -6px 8px rgba(42, 116, 220, 0.3),
+        0 0 9px rgba(0, 225, 255, 0.7);
+}
+
+.cloud-jumper-body::before {
+    content: "";
+    position: absolute;
+    width: 13px;
+    height: 31px;
+    left: -10px;
+    top: 2px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #80caff, #ffffff);
+    transform: rotate(18deg);
+    box-shadow: 46px -2px 0 -1px #dffaff;
+}
+
+.cloud-jumper-body::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 18px;
+    left: 5px;
+    bottom: -13px;
+    border-radius: 5px 5px 7px 7px;
+    background: linear-gradient(90deg, #8bcaff, #ffffff);
+    box-shadow: 17px 0 0 #dffaff;
+}
+
+.cloud-jumper-jetpack {
+    position: absolute;
+    width: 13px;
+    height: 31px;
+    left: 5px;
+    top: 62px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, #168bdc, #b9faff);
+    border: 1px solid #72efff;
+    box-shadow: 0 0 9px #00dfff;
+}
+
+.cloud-jumper-jetpack::after {
+    content: "";
+    position: absolute;
+    width: 7px;
+    height: 12px;
+    left: 2px;
+    bottom: -10px;
+    border-radius: 50%;
+    background: #00eaff;
+    box-shadow: 0 0 10px #00eaff;
+}
+
+@keyframes cloudJumperFloat {
+    0%, 100% {
+        transform: translate(-50%, 0);
+    }
+
+    50% {
+        transform: translate(-50%, -7px);
+    }
+}
+
+
+/* ==========================================
+   CLOUD JUMPER - FULLSCREEN GAME DESIGN
+========================================== */
+
+#cloud-jumper-page {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 9999;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    background: #080d2c;
+    color: #ffffff;
+}
+
+#cloud-jumper-page.page.active {
+    display: flex;
+}
+
+/* TOP BAR */
+
+#cloud-jumper-page .cloud-jumper-topbar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 13px;
+    position: relative;
+    z-index: 5;
+    background: linear-gradient(
+        180deg,
+        rgba(8, 15, 48, 0.96),
+        rgba(12, 17, 55, 0.72)
+    );
+}
+
+.cloud-jumper-game-title {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-shadow:
+        0 0 8px #00eaff,
+        0 0 18px #a735ff;
+}
+
+.cloud-jumper-control-btn {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 238, 255, 0.65);
+    background: linear-gradient(145deg, #192c60, #321052);
+    color: #ffffff;
+    font-size: 17px;
+    box-shadow:
+        0 0 10px rgba(0, 225, 255, 0.25),
+        inset 0 0 10px rgba(160, 50, 255, 0.2);
+}
+
+/* GAME HUD */
+
+#cloud-jumper-page .cloud-jumper-hud {
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+    padding: 5px 9px 9px;
+    position: relative;
+    z-index: 5;
+    background: rgba(8, 13, 44, 0.82);
+}
+
+.cloud-jumper-hud-box {
+    min-width: 0;
+    padding: 8px 2px;
+    text-align: center;
+    border: 1px solid rgba(0, 225, 255, 0.32);
+    border-radius: 9px;
+    background: linear-gradient(
+        145deg,
+        rgba(15, 48, 83, 0.96),
+        rgba(43, 13, 76, 0.96)
+    );
+    box-shadow:
+        0 0 9px rgba(0, 220, 255, 0.10),
+        inset 0 0 10px rgba(170, 45, 255, 0.10);
+}
+
+.cloud-jumper-hud-box small {
+    display: block;
+    color: #8ffaff;
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.cloud-jumper-hud-box strong {
+    display: block;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 900;
+    text-shadow: 0 0 8px rgba(0, 225, 255, 0.65);
+    white-space: nowrap;
+}
+
+/* FULLSCREEN GAME WORLD */
+
+#cloud-jumper-game-container {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    overflow: hidden;
+    isolation: isolate;
+    touch-action: none;
+    background:
+        radial-gradient(
+            ellipse at 50% 75%,
+            rgba(0, 120, 255, 0.22),
+            transparent 55%
+        ),
+        linear-gradient(
+            180deg,
+            #080d32 0%,
+            #10134b 48%,
+            #211052 100%
+        );
+}
+
+#cloud-jumper-game-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    outline: none;
+    touch-action: none;
+}
+
+/* LOADING SCREEN */
+
+#cloud-jumper-loading {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(
+            circle at 50% 45%,
+            rgba(0, 220, 255, 0.18),
+            transparent 45%
+        ),
+        linear-gradient(180deg, #080d32, #211052);
+    pointer-events: none;
+}
+
+#cloud-jumper-loading p {
+    color: #9afaff;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-shadow:
+        0 0 10px #00eaff,
+        0 0 20px #8c42ff;
+    animation: cloudJumperLoadingPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes cloudJumperLoadingPulse {
+    0%, 100% {
+        opacity: 0.55;
+        transform: scale(0.97);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.04);
+    }
+}
+
+/* CENTER COUNTDOWN */
+
+#cloud-jumper-countdown {
+    position: absolute;
+    inset: 0;
+    z-index: 15;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    background: rgba(3, 5, 30, 0.16);
+}
+
+#cloud-jumper-countdown-text {
+    color: #ffffff;
+    font-size: 82px;
+    font-weight: 900;
+    text-shadow:
+        0 0 12px #00eaff,
+        0 0 28px #00cfff,
+        0 0 48px #a855ff;
+    animation: cloudJumperCountPulse 0.8s ease-in-out;
+}
+
+@keyframes cloudJumperCountPulse {
+    0% {
+        transform: scale(1.7);
+        opacity: 0;
+    }
+
+    50% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0.9);
+        opacity: 1;
+    }
+}
+
+/* TOUCH CONTROL HINT */
+
+#cloud-jumper-page .cloud-jumper-controls-hint {
+    flex-shrink: 0;
+    padding: 8px 5px;
+    text-align: center;
+    color: #9cefff;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.7px;
+    text-shadow: 0 0 9px #00cfff;
+    background: rgba(8, 13, 44, 0.92);
+}
+
+/* PAUSE AND RESULT WINDOWS */
+
+.cloud-jumper-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(3, 6, 25, 0.84);
+    backdrop-filter: blur(9px);
+}
+
+.cloud-jumper-popup {
+    width: 100%;
+    max-width: 310px;
+    padding: 25px 18px;
+    text-align: center;
+    border: 1px solid rgba(0, 230, 255, 0.65);
+    border-radius: 18px;
+    background: linear-gradient(145deg, #17265a, #35104e);
+    box-shadow:
+        0 0 20px rgba(0, 220, 255, 0.25),
+        0 0 35px rgba(190, 40, 255, 0.2);
+}
+
+.cloud-jumper-popup h2 {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 900;
+    margin-bottom: 15px;
+    text-shadow:
+        0 0 10px #00eaff,
+        0 0 16px #a735ff;
+}
+
+.cloud-jumper-popup p {
+    color: #a8faff;
+    font-size: 12px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.cloud-jumper-popup .action-btn {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* SMALL MOBILE SCREENS */
+
+@media (max-width: 360px) {
+    .cloud-jumper-game-title {
+        font-size: 13px;
+    }
+
+    #cloud-jumper-page .cloud-jumper-hud {
+        gap: 3px;
+        padding-left: 6px;
+        padding-right: 6px;
+    }
+
+    .cloud-jumper-hud-box {
+        padding: 7px 1px;
+    }
+
+    .cloud-jumper-hud-box small {
+        font-size: 7px;
+    }
+
+    .cloud-jumper-hud-box strong {
+        font-size: 12px;
+    }
+
+    #cloud-jumper-page .cloud-jumper-controls-hint {
+        font-size: 8px;
+        letter-spacing: 0.3px;
+    }
+}

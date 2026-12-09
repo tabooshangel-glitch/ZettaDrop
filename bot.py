@@ -453,7 +453,8 @@ def get_arcade_attempts():
         "potion-lab",
         "saturn-cosmic-journey",
         "velocity-x",
-        "star-catcher"
+        "star-catcher",
+        "cloud-jumper"
     ]
 
     legacy_ids = {
@@ -544,12 +545,14 @@ def consume_arcade_attempt():
     data = request.get_json(silent=True) or {}
     game_id = data.get("game_id")
 
+
     allowed_games = [
         "cosmic-tunnel",
         "potion-lab",
         "saturn-cosmic-journey",
         "velocity-x",
         "star-catcher",
+        "cloud-jumper",
 
         # Legacy IDs - temporary compatibility
         "asteroid-rush",
