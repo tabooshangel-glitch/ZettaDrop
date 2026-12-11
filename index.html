@@ -19239,16 +19239,16 @@ function randomPlatformType() {
 
     if (CJ.phase === 0) {
 
-        return roll < 0.12
-            ? 'gold'
-            : 'normal';
+        if (roll < 0.12) return 'gold';
+
+        return 'normal';
 
     }
 
     if (CJ.phase === 1) {
 
-        if (roll < 0.12) return 'gold';
-        if (roll < 0.16) return 'rain';
+        if (roll < 0.10) return 'gold';
+        if (roll < 0.30) return 'rain';
 
         return 'normal';
 
@@ -19256,8 +19256,9 @@ function randomPlatformType() {
 
     if (CJ.phase === 2) {
 
-        if (roll < 0.12) return 'gold';
-        if (roll < 0.20) return 'rain';
+        if (roll < 0.10) return 'gold';
+        if (roll < 0.30) return 'rain';
+        if (roll < 0.48) return 'ice';
 
         return 'normal';
 
@@ -19265,9 +19266,9 @@ function randomPlatformType() {
 
     if (CJ.phase === 3) {
 
-        if (roll < 0.12) return 'gold';
-        if (roll < 0.30) return 'ice';
-        if (roll < 0.38) return 'rain';
+        if (roll < 0.10) return 'gold';
+        if (roll < 0.35) return 'rain';
+        if (roll < 0.60) return 'ice';
 
         return 'normal';
 
@@ -19275,9 +19276,9 @@ function randomPlatformType() {
 
     if (CJ.phase === 4) {
 
-        if (roll < 0.14) return 'gold';
-        if (roll < 0.31) return 'ice';
-        if (roll < 0.39) return 'rain';
+        if (roll < 0.12) return 'gold';
+        if (roll < 0.37) return 'rain';
+        if (roll < 0.65) return 'ice';
 
         return 'normal';
 
@@ -19289,8 +19290,7 @@ function randomPlatformType() {
 
 function extendWorld() {
 
-    const worldViewHeight =
-        CJ.height / worldScale();
+    const worldViewHeight = CJ.height / worldScale();
 
     while (
         CJ.lastPlatformY <
@@ -19300,25 +19300,57 @@ function extendWorld() {
         const previousPlatform =
             CJ.platforms[CJ.platforms.length - 1];
 
-        const gap = random(2.1, 2.4);
+        const gap = random(2.15, 2.35);
 
         CJ.lastPlatformY += gap;
 
         let x = previousPlatform
-            ? previousPlatform.x + random(-0.9, 0.9)
+            ? previousPlatform.x + random(-1.3, 1.3)
             : random(-2, 2);
 
         x = clamp(x, -4, 4);
 
+        // PREVENT PLATFORMS FROM STACKING
+
+        if (
+            previousPlatform &&
+            Math.abs(x - previousPlatform.x) < 0.75
+        ) {
+
+            const direction =
+                previousPlatform.x <= 0 ? 1 : -1;
+
+            x = clamp(
+                previousPlatform.x + direction * 0.9,
+                -4,
+                4
+            );
+        }
+
         let type = randomPlatformType();
 
-        // Keep the route fair after a rain cloud.
+        // PREVENT CONSECUTIVE RAIN CLOUDS
 
         if (
             previousPlatform &&
             previousPlatform.type === 'rain'
         ) {
+
             type = 'normal';
+
+        }
+
+        // GUARANTEE ICE CLOUDS FROM PHASE 2
+
+        if (
+            CJ.phase >= 2 &&
+            previousPlatform &&
+            Math.floor(CJ.lastPlatformY / 12) >
+            Math.floor(previousPlatform.y / 12)
+        ) {
+
+            type = 'ice';
+
         }
 
         const platform = createPlatform(
@@ -19327,7 +19359,7 @@ function extendWorld() {
             CJ.lastPlatformY
         );
 
-        // Add collectibles occasionally.
+        // COLLECTIBLES
 
         if (Math.random() < 0.32) {
 
@@ -19341,11 +19373,8 @@ function extendWorld() {
                 x + random(-0.35, 0.35),
                 CJ.lastPlatformY + random(0.8, 1.5)
             );
-
         }
-
     }
-
 }
 
 function resetWorld() {
@@ -19377,6 +19406,11 @@ function resetWorld() {
     CJ.jumpCharge = 0;
     CJ.pointerDown = false;
     CJ.invulnerable = 0;
+
+    // RESET RAIN TIP
+
+    CJ.rainTipShown = false;
+    CJ.rainTipTimer = 0;
 
     CJ.lastPlatformTouch = null;
     CJ.lastSafePlatform = null;
@@ -20078,7 +20112,7 @@ function jumpPlayer() {
         return;
     }
 
-    // SMALL SECOND JUMP
+    // POWERFUL DOUBLE JUMP
 
     if (CJ.airJumpUsed) {
         return;
@@ -20086,15 +20120,11 @@ function jumpPlayer() {
 
     CJ.airJumpUsed = true;
 
-    // A controlled boost, not a full powerful jump.
-
-    CJ.player.vy = Math.max(
-        CJ.player.vy,
-        0
-    ) + 3.2;
+    CJ.player.vy =
+        Math.max(CJ.player.vy, 0) + 4.8;
 
     CJ.player.vx +=
-        (CJ.targetX - CJ.player.x) * 0.18;
+        (CJ.targetX - CJ.player.x) * 0.35;
 
     CJ.player.vx = clamp(
         CJ.player.vx,
@@ -20110,10 +20140,17 @@ function jumpPlayer() {
         CJ.player.x,
         CJ.player.y,
         '#b9f7ff',
+        20
+    );
+
+    addParticle(
+        CJ.player.x,
+        CJ.player.y - 0.3,
+        '#55eaff',
         12
     );
 
-    playTone(650, 0.15, 'triangle');
+    playTone(760, 0.18, 'triangle');
 }
 
 function loseHeart(reason) {
@@ -20169,37 +20206,57 @@ function loseHeart(reason) {
     }
 }
 
-    function collectItems() {
-        const player = CJ.player;
+function collectItems() {
 
-        CJ.collectibles.forEach(item => {
-            if (item.collected) return;
+    const player = CJ.player;
 
-            const distance = Math.hypot(
-                player.x - item.x,
-                player.y - item.y
+    CJ.collectibles.forEach(item => {
+
+        if (item.collected) return;
+
+        const distance = Math.hypot(
+            player.x - item.x,
+            player.y - item.y
+        );
+
+        if (distance > 0.85) return;
+
+        item.collected = true;
+
+        if (item.type === 'star') {
+
+            CJ.stars++;
+            CJ.score += 5;
+
+            addParticle(
+                item.x,
+                item.y,
+                '#ffe77a',
+                14
             );
 
-            if (distance > 0.85) return;
+            playTone(780, 0.12, 'sine');
 
-            item.collected = true;
+        } else {
 
-            if (item.type === 'star') {
-                CJ.stars++;
-                CJ.score += 100;
-                addParticle(item.x, item.y, '#ffe77a', 14);
-                playTone(780, 0.12, 'sine');
+            CJ.crystals++;
+            CJ.score += 10;
 
-            } else {
-                CJ.crystals++;
-                CJ.score += 250;
-                addParticle(item.x, item.y, '#c58bff', 18);
-                playTone(980, 0.18, 'triangle');
-            }
+            addParticle(
+                item.x,
+                item.y,
+                '#c58bff',
+                18
+            );
 
-            updateHUD();
-        });
-    }
+            playTone(980, 0.18, 'triangle');
+
+        }
+
+        updateHUD();
+
+    });
+}
 
 
 function updatePlayer(delta) {
@@ -20207,6 +20264,36 @@ function updatePlayer(delta) {
     const player = CJ.player;
 
     if (!player) return;
+    // SHOW DOUBLE JUMP TIP NEAR FIRST RAIN CLOUD
+
+    if (!CJ.rainTipShown) {
+
+        const approachingRain = CJ.platforms.some(
+            platform =>
+                platform.type === 'rain' &&
+                platform.y > player.y &&
+                platform.y - player.y <= 8
+        );
+
+        if (approachingRain) {
+
+            CJ.rainTipShown = true;
+            CJ.rainTipTimer = 6;
+
+        }
+
+    }
+
+    // UPDATE RAIN TIP TIMER
+
+    if (CJ.rainTipTimer > 0) {
+
+        CJ.rainTipTimer = Math.max(
+            0,
+            CJ.rainTipTimer - delta
+        );
+
+    }    
 
     const wasGrounded = CJ.grounded;
 
@@ -20320,8 +20407,6 @@ function updatePlayer(delta) {
                     if (platform.type === 'rain') {
 
                         platform.used = true;
-
-                        CJ.airJumpUsed = false;
 
                         loseHeart('RAIN CLOUD');
 
@@ -21420,29 +21505,81 @@ function drawCloudShape(x, y, width, height, type, wobble) {
         ctx.restore();
     }
 
-    function render() {
-        if (!CJ.ctx) return;
+function render() {
 
-        const ctx = CJ.ctx;
+    if (!CJ.ctx) return;
 
-        ctx.clearRect(0, 0, CJ.width, CJ.height);
+    const ctx = CJ.ctx;
 
-        drawBackground();
+    ctx.clearRect(0, 0, CJ.width, CJ.height);
 
-        CJ.platforms.forEach(drawPlatform);
-        CJ.collectibles.forEach(drawCollectible);
+    drawBackground();
 
-        drawParticles();
-        drawAstronaut();
-        drawWeather();
-        
-        if (CJ.phase === 2 && Math.floor(CJ.elapsed * 0.8) % 9 === 0) {
-            const flash = 0.035 + Math.random() * 0.025;
+    CJ.platforms.forEach(drawPlatform);
+    CJ.collectibles.forEach(drawCollectible);
 
-            ctx.fillStyle = `rgba(210,230,255,${flash})`;
-            ctx.fillRect(0, 0, CJ.width, CJ.height);
-        }
+    drawParticles();
+    drawAstronaut();
+    drawWeather();
+
+    // RAIN DOUBLE JUMP TIP
+
+    if (CJ.rainTipTimer > 0) {
+
+        const alpha = Math.min(
+            1,
+            CJ.rainTipTimer,
+            (6 - CJ.rainTipTimer) / 0.7
+        );
+
+        ctx.save();
+
+        ctx.globalAlpha = Math.max(0, alpha);
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        ctx.shadowColor = '#55eaff';
+        ctx.shadowBlur = 18;
+
+        ctx.fillStyle = '#69efff';
+
+        ctx.font = 'bold 25px Arial';
+
+        ctx.fillText(
+            'DOUBLE JUMP!',
+            CJ.width / 2,
+            CJ.height * 0.34
+        );
+
+        ctx.shadowBlur = 8;
+
+        ctx.fillStyle = '#ffffff';
+
+        ctx.font = 'bold 15px Arial';
+
+        ctx.fillText(
+            'Jump twice to cross the rain cloud!',
+            CJ.width / 2,
+            CJ.height * 0.34 + 32
+        );
+
+        ctx.restore();
     }
+
+    // LIGHTNING FLASH
+
+    if (
+        CJ.phase === 2 &&
+        Math.floor(CJ.elapsed * 0.8) % 9 === 0
+    ) {
+
+        const flash = 0.035 + Math.random() * 0.025;
+
+        ctx.fillStyle = `rgba(210,230,255,${flash})`;
+        ctx.fillRect(0, 0, CJ.width, CJ.height);
+    }
+}
 
     function gameLoop(timestamp) {
         if (!CJ.running || CJ.paused || CJ.ended) return;
