@@ -19048,61 +19048,67 @@ window.startStarCatcherRound = async function() {
 (() => {
     'use strict';
 
-    const CJ = {
-        canvas: null,
-        ctx: null,
-        width: 0,
-        height: 0,
-        dpr: 1,
+const CJ = {
+    canvas: null,
+    ctx: null,
+    width: 0,
+    height: 0,
+    dpr: 1,
 
-        running: false,
-        paused: false,
-        starting: false,
-        ended: false,
-        soundEnabled: true,
+    running: false,
+    paused: false,
+    starting: false,
+    ended: false,
+    soundEnabled: true,
 
-        animationId: null,
-        countdownTimer: null,
-        lastFrame: 0,
-        countdownToken: 0,
+    animationId: null,
+    countdownTimer: null,
+    lastFrame: 0,
+    countdownToken: 0,
 
-        duration: 90,
-        timeLeft: 90,
-        elapsed: 0,
-        score: 0,
-        hearts: 3,
-        stars: 0,
-        crystals: 0,
+    duration: 90,
+    timeLeft: 90,
+    elapsed: 0,
+    score: 0,
+    hearts: 3,
+    stars: 0,
+    crystals: 0,
 
-        cameraY: 0,
-        cameraTargetY: 0,
-        lastPlatformY: 0,
+    cameraY: 0,
+    cameraTargetY: 0,
+    lastPlatformY: 0,
 
-        player: null,
-        platforms: [],
-        collectibles: [],
-        particles: [],
-        weather: [],
-        backgroundStars: [],
+    player: null,
+    platforms: [],
+    collectibles: [],
+    particles: [],
+    weather: [],
+    backgroundStars: [],
 
-        pointerDown: false,
-        pointerX: 0,
-        targetX: 0,
-        chargeStart: 0,
-        jumpCharge: 0,
-        grounded: false,
-        invulnerable: 0,
+    pointerDown: false,
+    controlsReady: false,
+    pointerX: 0,
+    targetX: 0,
+    chargeStart: 0,
+    jumpCharge: 0,
+    grounded: false,
+    airJumpUsed: false,
+    invulnerable: 0,
 
-        lastSafePlatform: null,
-        lastPlatformTouch: null,
+    lastSafePlatform: null,
+    lastPlatformTouch: null,
 
-        audioContext: null,
-        soundReady: false,
+    audioContext: null,
+    soundReady: false,
 
-        phase: 0,
-        frame: 0
-    };
+    rainSource: null,
+    rainGain: null,
+    rainFilter: null,
+    thunderTimer: 0,
 
+    phase: 0,
+    frame: 0
+};
     const $ = id => document.getElementById(id);
 
     const clamp = (value, min, max) =>
@@ -19198,172 +19204,229 @@ window.startStarCatcherRound = async function() {
         }
     }
 
-    function createPlatform(type, x, y) {
-        const platform = {
-            x,
-            y,
-            width: type === 'gold' ? 2.6 : random(2.2, 2.8),
-            type,
-            touched: false,
-            used: false,
-            wobble: random(0, Math.PI * 2)
-        };
+function createPlatform(type, x, y) {
 
-        CJ.platforms.push(platform);
+    const platform = {
 
-        if (type === 'normal' || type === 'ice') {
-            CJ.lastSafePlatform = platform;
-        }
+        type: type,
 
-        return platform;
-    }
+        x: x,
 
-    function randomPlatformType() {
-        const phase = getPhase();
-        const value = Math.random();
+        y: y,
 
-        if (phase === 0) {
-            return value < 0.12 ? 'gold' : 'normal';
-        }
+        width: type === 'ice' ? 2.1 : 2.3,
 
-        if (phase === 1) {
-            if (value < 0.12) return 'gold';
-            if (value < 0.23) return 'rain';
-            return 'normal';
-        }
+        height: 0.35,
 
-        if (phase === 2) {
-            if (value < 0.12) return 'gold';
-            if (value < 0.38) return 'rain';
-            return 'normal';
-        }
+        used: false,
 
-        if (phase === 3) {
-            if (value < 0.12) return 'gold';
-            if (value < 0.35) return 'ice';
-            if (value < 0.48) return 'rain';
-            return 'normal';
-        }
+        touched: false,
 
-        if (value < 0.14) return 'gold';
-        if (value < 0.38) return 'rain';
-        if (value < 0.55) return 'ice';
+        wobble: random(0, Math.PI * 2)
 
-        return 'normal';
-    }
+    };
 
-    function createCollectible(type, x, y) {
-        CJ.collectibles.push({
-            type,
-            x,
-            y,
-            rotation: random(0, Math.PI * 2),
-            collected: false,
-            pulse: random(0, Math.PI * 2)
-        });
-    }
-function extendWorld() {
-    let safetyCounter = 0;
+    CJ.platforms.push(platform);
 
-    while (
-        CJ.lastPlatformY < CJ.cameraTargetY + 25 &&
-        safetyCounter < 30
-    ) {
-        safetyCounter++;
+    return platform;
 
-        const previousY = CJ.lastPlatformY;
-        const difficulty = Math.min(CJ.elapsed / 90, 1);
-
-        // Keep jumps reachable
-        const gap = random(
-            2.35 + difficulty * 0.1,
-            2.75 + difficulty * 0.2
-        );
-
-        // Keep the next cloud close enough horizontally
-        const previousPlatform =
-            CJ.platforms.length > 0
-                ? CJ.platforms[CJ.platforms.length - 1]
-                : null;
-
-        const previousX = previousPlatform
-            ? previousPlatform.x
-            : 0;
-
-        const x = clamp(
-            previousX + random(-2.2, 2.2),
-            -4.0,
-            4.0
-        );
-
-        const y = previousY + gap;
-        const type = randomPlatformType();
-
-        createPlatform(type, x, y);
-
-        if (Math.random() < 0.82) {
-            createCollectible(
-                Math.random() < 0.76 ? 'star' : 'crystal',
-                x + random(-0.45, 0.45),
-                y + random(1.0, 1.5)
-            );
-        }
-
-        CJ.lastPlatformY = y;
-    }
 }
 
-    function resetWorld() {
-        CJ.platforms = [];
-        CJ.collectibles = [];
-        CJ.particles = [];
 
-        CJ.cameraY = 0;
-        CJ.cameraTargetY = 0;
-        CJ.lastPlatformY = 0;
+function randomPlatformType() {
 
-        CJ.player = {
-            x: 0,
-            y: 1.05,
-            vx: 0,
-            vy: 0,
-            width: 0.85,
-            height: 1.35,
-            rotation: 0,
-            jet: 0
-        };
+    const roll = Math.random();
 
-        CJ.targetX = 0;
-        CJ.pointerX = 0;
-        CJ.grounded = true;
-        CJ.invulnerable = 0;
+    if (CJ.phase === 0) {
 
-        const first = createPlatform('normal', 0, 0);
+        return roll < 0.12
+            ? 'gold'
+            : 'normal';
 
-        CJ.lastSafePlatform = first;
-        CJ.lastPlatformTouch = first;
+    }
 
-        for (let i = 1; i <= 12; i++) {
-            const y = i * 2.9;
-            const x = random(-3.5, 3.5);
+    if (CJ.phase === 1) {
 
-            createPlatform(
-                i === 5 ? 'gold' : 'normal',
-                x,
-                y
+        if (roll < 0.12) return 'gold';
+        if (roll < 0.16) return 'rain';
+
+        return 'normal';
+
+    }
+
+    if (CJ.phase === 2) {
+
+        if (roll < 0.12) return 'gold';
+        if (roll < 0.20) return 'rain';
+
+        return 'normal';
+
+    }
+
+    if (CJ.phase === 3) {
+
+        if (roll < 0.12) return 'gold';
+        if (roll < 0.30) return 'ice';
+        if (roll < 0.38) return 'rain';
+
+        return 'normal';
+
+    }
+
+    if (CJ.phase === 4) {
+
+        if (roll < 0.14) return 'gold';
+        if (roll < 0.31) return 'ice';
+        if (roll < 0.39) return 'rain';
+
+        return 'normal';
+
+    }
+
+    return 'normal';
+}
+
+
+function extendWorld() {
+
+    const worldViewHeight =
+        CJ.height / worldScale();
+
+    while (
+        CJ.lastPlatformY <
+        CJ.cameraY + worldViewHeight + 20
+    ) {
+
+        const previousPlatform =
+            CJ.platforms[CJ.platforms.length - 1];
+
+        const gap = random(2.1, 2.4);
+
+        CJ.lastPlatformY += gap;
+
+        let x = previousPlatform
+            ? previousPlatform.x + random(-0.9, 0.9)
+            : random(-2, 2);
+
+        x = clamp(x, -4, 4);
+
+        let type = randomPlatformType();
+
+        // Keep the route fair after a rain cloud.
+
+        if (
+            previousPlatform &&
+            previousPlatform.type === 'rain'
+        ) {
+            type = 'normal';
+        }
+
+        const platform = createPlatform(
+            type,
+            x,
+            CJ.lastPlatformY
+        );
+
+        // Add collectibles occasionally.
+
+        if (Math.random() < 0.32) {
+
+            const collectibleType =
+                Math.random() < 0.5
+                    ? 'star'
+                    : 'crystal';
+
+            createCollectible(
+                collectibleType,
+                x + random(-0.35, 0.35),
+                CJ.lastPlatformY + random(0.8, 1.5)
             );
 
-            if (i % 2 === 0) {
-                createCollectible(
-                    i % 4 === 0 ? 'crystal' : 'star',
-                    x,
-                    y + 1.15
-                );
-            }
-
-            CJ.lastPlatformY = y;
         }
+
     }
+
+}
+
+function resetWorld() {
+
+    CJ.platforms = [];
+    CJ.collectibles = [];
+    CJ.particles = [];
+
+    CJ.cameraY = 0;
+    CJ.cameraTargetY = 0;
+    CJ.lastPlatformY = 0;
+
+    CJ.player = {
+        x: 0,
+        y: 1.1,
+        vx: 0,
+        vy: 0,
+        width: 0.8,
+        height: 1.2,
+        rotation: 0,
+        jet: 0
+    };
+
+    CJ.targetX = 0;
+    CJ.pointerX = 0;
+
+    CJ.grounded = true;
+    CJ.airJumpUsed = false;
+    CJ.jumpCharge = 0;
+    CJ.pointerDown = false;
+    CJ.invulnerable = 0;
+
+    CJ.lastPlatformTouch = null;
+    CJ.lastSafePlatform = null;
+
+    const firstPlatform = createPlatform(
+        'normal',
+        0,
+        0
+    );
+
+    CJ.lastPlatformTouch = firstPlatform;
+    CJ.lastSafePlatform = firstPlatform;
+
+    let previousX = 0;
+
+    for (let i = 1; i <= 12; i++) {
+
+        const y = i * 2.2;
+
+        const x = clamp(
+            previousX + random(-0.85, 0.85),
+            -3.5,
+            3.5
+        );
+
+        createPlatform(
+            i === 5 ? 'gold' : 'normal',
+            x,
+            y
+        );
+
+        if (i % 2 === 0) {
+
+            createCollectible(
+                Math.random() < 0.5
+                    ? 'star'
+                    : 'crystal',
+                x + random(-0.3, 0.3),
+                y + random(0.8, 1.4)
+            );
+
+        }
+
+        previousX = x;
+
+        CJ.lastPlatformY = y;
+
+    }
+
+}
 
     function addParticle(x, y, color, amount = 8) {
         for (let i = 0; i < amount; i++) {
@@ -19379,6 +19442,31 @@ function extendWorld() {
             });
         }
     }
+
+function createCollectible(type, x, y) {
+
+    const collectible = {
+
+        type: type,
+
+        x: x,
+
+        y: y,
+
+        collected: false,
+
+        rotation: 0,
+
+        pulse: random(0, Math.PI * 2)
+
+    };
+
+    CJ.collectibles.push(collectible);
+
+    return collectible;
+
+}    
+
 
 function initializeAudio() {
     if (CJ.audioContext) {
@@ -19467,6 +19555,289 @@ function initializeAudio() {
         }
     }
 
+function startRainSound() {
+
+    if (
+        !CJ.soundEnabled ||
+        !CJ.audioContext ||
+        CJ.rainSource
+    ) {
+        return;
+    }
+
+    try {
+
+        const audio = CJ.audioContext;
+
+        const bufferSize = audio.sampleRate * 3;
+
+        const noiseBuffer = audio.createBuffer(
+            1,
+            bufferSize,
+            audio.sampleRate
+        );
+
+        const channelData =
+            noiseBuffer.getChannelData(0);
+
+        for (let i = 0; i < bufferSize; i++) {
+            channelData[i] =
+                Math.random() * 2 - 1;
+        }
+
+        const source = audio.createBufferSource();
+        source.buffer = noiseBuffer;
+        source.loop = true;
+
+        const filter = audio.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 1100;
+
+        const gain = audio.createGain();
+
+        gain.gain.setValueAtTime(
+            0.0001,
+            audio.currentTime
+        );
+
+        gain.gain.linearRampToValueAtTime(
+            0.055,
+            audio.currentTime + 1.2
+        );
+
+        source.connect(filter);
+        filter.connect(gain);
+        gain.connect(audio.destination);
+
+        source.start();
+
+        CJ.rainSource = source;
+        CJ.rainFilter = filter;
+        CJ.rainGain = gain;
+
+    } catch (error) {
+
+        console.warn(
+            'Cloud Jumper rain sound failed:',
+            error
+        );
+
+    }
+}
+
+function stopRainSound() {
+
+    const source = CJ.rainSource;
+    const filter = CJ.rainFilter;
+    const gain = CJ.rainGain;
+    const audio = CJ.audioContext;
+
+    if (!source) {
+        return;
+    }
+
+    // Clear references immediately to prevent duplicate stops.
+
+    CJ.rainSource = null;
+    CJ.rainFilter = null;
+    CJ.rainGain = null;
+
+    try {
+
+        if (gain && audio) {
+
+            gain.gain.cancelScheduledValues(
+                audio.currentTime
+            );
+
+            gain.gain.setTargetAtTime(
+                0.0001,
+                audio.currentTime,
+                0.18
+            );
+
+        }
+
+        source.onended = () => {
+
+            try {
+                source.disconnect();
+                filter?.disconnect();
+                gain?.disconnect();
+            } catch (error) {
+                // Audio cleanup is optional.
+            }
+
+        };
+
+        source.stop(
+            audio ? audio.currentTime + 0.8 : undefined
+        );
+
+    } catch (error) {
+
+        try {
+            source.disconnect();
+            filter?.disconnect();
+            gain?.disconnect();
+        } catch (cleanupError) {
+            // Audio cleanup is optional.
+        }
+
+    }
+}
+
+function playThunder() {
+
+    if (!CJ.soundEnabled) {
+        return;
+    }
+
+    initializeAudio();
+
+    if (!CJ.audioContext) {
+        return;
+    }
+
+    try {
+
+        const audio = CJ.audioContext;
+
+        if (audio.state === 'suspended') {
+            audio.resume();
+        }
+
+        const duration = 2.8;
+        const bufferSize = Math.floor(
+            audio.sampleRate * duration
+        );
+
+        const buffer = audio.createBuffer(
+            1,
+            bufferSize,
+            audio.sampleRate
+        );
+
+        const data = buffer.getChannelData(0);
+
+        for (let i = 0; i < bufferSize; i++) {
+
+            const fade =
+                Math.pow(1 - i / bufferSize, 1.8);
+
+            data[i] =
+                (Math.random() * 2 - 1) * fade;
+
+        }
+
+        const source = audio.createBufferSource();
+        source.buffer = buffer;
+
+        const filter = audio.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 180;
+
+        const gain = audio.createGain();
+
+        gain.gain.setValueAtTime(
+            0.0001,
+            audio.currentTime
+        );
+
+        gain.gain.linearRampToValueAtTime(
+            0.16,
+            audio.currentTime + 0.18
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.0001,
+            audio.currentTime + duration
+        );
+
+        source.connect(filter);
+        filter.connect(gain);
+        gain.connect(audio.destination);
+
+        source.start();
+        source.stop(
+            audio.currentTime + duration
+        );
+
+        // Short lightning flash.
+
+        CJ.lightningFlash = 0.22;
+
+        source.onended = () => {
+
+            source.disconnect();
+            filter.disconnect();
+            gain.disconnect();
+
+        };
+
+    } catch (error) {
+
+        console.warn(
+            'Cloud Jumper thunder sound failed:',
+            error
+        );
+
+    }
+}
+
+function updateWeatherAudio(delta) {
+
+    const isRainPhase =
+        CJ.phase === 2 ||
+        CJ.phase === 4;
+
+    if (!CJ.soundEnabled || !isRainPhase) {
+
+        stopRainSound();
+
+        CJ.thunderTimer = 0;
+
+        return;
+    }
+
+    if (!CJ.audioContext) {
+        return;
+    }
+
+    if (
+        CJ.audioContext.state === 'suspended'
+    ) {
+        return;
+    }
+
+    // Start continuous rain ambience.
+
+    if (!CJ.rainSource) {
+        startRainSound();
+    }
+
+    // Thunder interval.
+
+    if (!CJ.thunderTimer || CJ.thunderTimer <= 0) {
+
+        CJ.thunderTimer =
+            11 + Math.random() * 8;
+
+        return;
+    }
+
+    CJ.thunderTimer -= delta;
+
+    if (CJ.thunderTimer <= 0) {
+
+        playThunder();
+
+        CJ.thunderTimer =
+            12 + Math.random() * 9;
+
+    }
+}
+
     function getPointerWorldX(event) {
         const rect = CJ.canvas.getBoundingClientRect();
 
@@ -19479,172 +19850,324 @@ function initializeAudio() {
         );
     }
 
-    function setupControls() {
-        if (CJ.canvas.dataset.controlsReady === 'true') {
+
+function setupControls() {
+
+    const canvas = CJ.canvas;
+
+    if (!canvas || CJ.controlsReady) {
+        return;
+    }
+
+    CJ.controlsReady = true;
+
+    canvas.style.touchAction = 'none';
+
+    canvas.addEventListener('pointerdown', event => {
+
+        if (
+            !CJ.running ||
+            CJ.paused ||
+            CJ.ended ||
+            CJ.pointerDown
+        ) {
             return;
         }
 
-        CJ.canvas.dataset.controlsReady = 'true';
+        if (
+            !CJ.grounded &&
+            CJ.airJumpUsed
+        ) {
+            return;
+        }
 
-        CJ.canvas.addEventListener('pointerdown', event => {
-            if (!CJ.running || CJ.paused || CJ.ended) return;
+        event.preventDefault();
+
+        initializeAudio();
+
+        if (
+            CJ.audioContext &&
+            CJ.audioContext.state === 'suspended'
+        ) {
+
+            CJ.audioContext.resume().catch(error => {
+
+                console.warn(
+                    'Cloud Jumper audio resume failed:',
+                    error
+                );
+
+            });
+
+        }
+
+        CJ.pointerDown = true;
+
+        CJ.pointerX = getPointerWorldX(event);
+
+        CJ.targetX = CJ.pointerX;
+
+        CJ.chargeStart = performance.now();
+
+        try {
+
+            canvas.setPointerCapture(event.pointerId);
+
+        } catch (error) {
+
+            // Pointer capture is optional.
+
+        }
+
+    });
+
+    canvas.addEventListener('pointermove', event => {
+
+        if (!CJ.pointerDown) {
+            return;
+        }
+
+        event.preventDefault();
+
+        CJ.pointerX = getPointerWorldX(event);
+
+        CJ.targetX = CJ.pointerX;
+
+    });
+
+    function releasePointer() {
+
+        if (!CJ.pointerDown) {
+            return;
+        }
+
+        CJ.pointerDown = false;
+
+        const heldTime =
+            performance.now() - CJ.chargeStart;
+
+        if (CJ.grounded) {
+
+            CJ.jumpCharge = clamp(
+                heldTime / 500,
+                0,
+                1.1
+            );
+
+        } else {
+
+            CJ.jumpCharge = 0;
+
+        }
+
+        jumpPlayer();
+
+    }
+
+    canvas.addEventListener(
+        'pointerup',
+        releasePointer
+    );
+
+    canvas.addEventListener(
+        'pointercancel',
+        releasePointer
+    );
+
+    window.addEventListener('keydown', event => {
+
+        if (
+            !CJ.running ||
+            CJ.paused ||
+            CJ.ended
+        ) {
+            return;
+        }
+
+        if (
+            event.code === 'Space' &&
+            !event.repeat &&
+            !CJ.pointerDown &&
+            (CJ.grounded || !CJ.airJumpUsed)
+        ) {
 
             event.preventDefault();
 
             initializeAudio();
 
-            if (
-                CJ.audioContext &&
-                CJ.audioContext.state === 'suspended'
-            ) {
-                CJ.audioContext.resume();
-            }
-
             CJ.pointerDown = true;
-            CJ.pointerX = getPointerWorldX(event);
-            CJ.targetX = CJ.pointerX;
+
             CJ.chargeStart = performance.now();
 
-            try {
-                CJ.canvas.setPointerCapture(event.pointerId);
-            } catch (error) {
-                // Pointer capture is optional.
-            }
-        });
+        }
 
-        CJ.canvas.addEventListener('pointermove', event => {
-            if (!CJ.pointerDown || !CJ.running || CJ.paused) {
-                return;
-            }
+        if (
+            event.code === 'ArrowLeft' ||
+            event.code === 'KeyA'
+        ) {
 
-            event.preventDefault();
+            CJ.targetX = -4;
 
-            CJ.pointerX = getPointerWorldX(event);
-            CJ.targetX = CJ.pointerX;
-        });
+        }
 
-        const releasePointer = event => {
-            if (!CJ.pointerDown) return;
+        if (
+            event.code === 'ArrowRight' ||
+            event.code === 'KeyD'
+        ) {
 
-            CJ.pointerDown = false;
+            CJ.targetX = 4;
 
-            if (!CJ.running || CJ.paused || CJ.ended) {
-                return;
-            }
+        }
 
-            if (event && Number.isFinite(event.clientX)) {
-                CJ.targetX = getPointerWorldX(event);
-            }
+    });
 
-            const held = Math.max(
-                0,
-                (performance.now() - CJ.chargeStart) / 1000
-            );
+    window.addEventListener('keyup', event => {
 
-            CJ.jumpCharge = clamp(held, 0, 1.1);
+        if (event.code === 'Space') {
+            releasePointer();
+        }
 
-            if (CJ.grounded) {
-                jumpPlayer();
-            }
-        };
+    });
 
-        CJ.canvas.addEventListener('pointerup', releasePointer);
-        CJ.canvas.addEventListener('pointercancel', releasePointer);
-
-        window.addEventListener('keydown', event => {
-            if (!CJ.running || CJ.paused) return;
-
-            if (event.key === 'ArrowLeft' || event.key === 'a') {
-                CJ.targetX = clamp(CJ.targetX - 1.1, -5.2, 5.2);
-            }
-
-            if (event.key === 'ArrowRight' || event.key === 'd') {
-                CJ.targetX = clamp(CJ.targetX + 1.1, -5.2, 5.2);
-            }
-
-            if (
-                event.code === 'Space' &&
-                CJ.grounded &&
-                !event.repeat
-            ) {
-                CJ.chargeStart = performance.now();
-                CJ.pointerDown = true;
-            }
-        });
-
-        window.addEventListener('keyup', event => {
-            if (event.code === 'Space' && CJ.pointerDown) {
-                releasePointer(null);
-            }
-        });
-    }
-
-function jumpPlayer() {
-    if (!CJ.player || !CJ.grounded) return;
-
-    const charge = clamp(CJ.jumpCharge, 0, 1.1);
-
-    CJ.player.vy = 12.2 + charge * 2.2;
-
-    CJ.player.vx +=
-        (CJ.targetX - CJ.player.x) * 0.45;
-
-    CJ.player.vx = clamp(CJ.player.vx, -7, 7);
-
-    CJ.player.jet = 1;
-    CJ.grounded = false;
-
-    addParticle(
-        CJ.player.x,
-        CJ.player.y - 0.65,
-        '#69eaff',
-        12
-    );
-
-    playTone(420 + charge * 180, 0.16, 'triangle');
-
-    CJ.jumpCharge = 0;
 }
 
-    function loseHeart(reason) {
-        if (CJ.invulnerable > 0 || CJ.ended) return;
+function jumpPlayer() {
 
-        CJ.hearts--;
-        CJ.invulnerable = 1.7;
+    if (!CJ.player) {
+        return;
+    }
 
-        updateHUD();
+    // NORMAL JUMP
+
+    if (CJ.grounded) {
+
+        const charge = clamp(
+            CJ.jumpCharge,
+            0,
+            1.1
+        );
+
+        CJ.player.vy = 10.2 + charge * 0.5;
+
+        CJ.player.vx +=
+            (CJ.targetX - CJ.player.x) * 0.45;
+
+        CJ.player.vx = clamp(
+            CJ.player.vx,
+            -7,
+            7
+        );
+
+        CJ.player.jet = 1;
+
+        CJ.grounded = false;
+
+        CJ.airJumpUsed = false;
 
         addParticle(
             CJ.player.x,
             CJ.player.y,
-            '#ff6b9f',
-            22
+            '#55eaff',
+            10
         );
 
-        playTone(150, 0.3, 'sawtooth');
+        playTone(520, 0.13, 'sine');
 
-        if (CJ.hearts <= 0) {
-            finishGame(false, reason);
-            return;
-        }
+        CJ.jumpCharge = 0;
 
-        const safe = CJ.lastSafePlatform;
-
-        if (safe) {
-            CJ.player.x = safe.x;
-            CJ.player.y = safe.y + 1.1;
-            CJ.player.vx = 0;
-            CJ.player.vy = 0;
-
-            CJ.cameraTargetY = Math.max(
-                CJ.cameraTargetY,
-                safe.y - 2
-            );
-
-            CJ.grounded = true;
-            CJ.lastPlatformTouch = safe;
-        }
+        return;
     }
+
+    // SMALL SECOND JUMP
+
+    if (CJ.airJumpUsed) {
+        return;
+    }
+
+    CJ.airJumpUsed = true;
+
+    // A controlled boost, not a full powerful jump.
+
+    CJ.player.vy = Math.max(
+        CJ.player.vy,
+        0
+    ) + 3.2;
+
+    CJ.player.vx +=
+        (CJ.targetX - CJ.player.x) * 0.18;
+
+    CJ.player.vx = clamp(
+        CJ.player.vx,
+        -7,
+        7
+    );
+
+    CJ.player.jet = 1;
+
+    CJ.jumpCharge = 0;
+
+    addParticle(
+        CJ.player.x,
+        CJ.player.y,
+        '#b9f7ff',
+        12
+    );
+
+    playTone(650, 0.15, 'triangle');
+}
+
+function loseHeart(reason) {
+
+    if (CJ.invulnerable > 0 || CJ.ended) {
+        return;
+    }
+
+    CJ.hearts--;
+    CJ.invulnerable = 1.7;
+
+    updateHUD();
+
+    addParticle(
+        CJ.player.x,
+        CJ.player.y,
+        '#ff6b9f',
+        22
+    );
+
+    playTone(150, 0.3, 'sawtooth');
+
+    if (CJ.hearts <= 0) {
+        finishGame(false, reason);
+        return;
+    }
+
+    const safe = CJ.lastSafePlatform;
+
+    if (safe) {
+
+        CJ.player.x = safe.x;
+        CJ.player.y = safe.y + 1.1;
+
+        CJ.player.vx = 0;
+        CJ.player.vy = 0;
+
+        CJ.targetX = safe.x;
+
+        CJ.cameraTargetY = Math.max(
+            CJ.cameraTargetY,
+            safe.y - 2
+        );
+
+        CJ.grounded = true;
+        CJ.lastPlatformTouch = safe;
+
+        // RESET JUMP STATE
+
+        CJ.airJumpUsed = false;
+        CJ.jumpCharge = 0;
+        CJ.pointerDown = false;
+    }
+}
 
     function collectItems() {
         const player = CJ.player;
@@ -19680,6 +20203,7 @@ function jumpPlayer() {
 
 
 function updatePlayer(delta) {
+
     const player = CJ.player;
 
     if (!player) return;
@@ -19712,10 +20236,15 @@ function updatePlayer(delta) {
         0.32
     );
 
-    player.jet = Math.max(0, player.jet - delta * 3);
+    player.jet = Math.max(
+        0,
+        player.jet - delta * 3
+    );
 
     // KEEP PLAYER ON CURRENT CLOUD
+
     if (CJ.grounded && CJ.lastPlatformTouch) {
+
         const platform = CJ.lastPlatformTouch;
         const platformTop = platform.y + 0.18;
 
@@ -19723,9 +20252,11 @@ function updatePlayer(delta) {
             Math.abs(player.x - platform.x);
 
         const withinPlatform =
-            horizontalDistance < platform.width * 0.48 + 0.28;
+            horizontalDistance <
+            platform.width * 0.48 + 0.28;
 
         if (withinPlatform) {
+
             player.y =
                 platformTop + player.height * 0.48;
 
@@ -19733,12 +20264,16 @@ function updatePlayer(delta) {
             CJ.grounded = true;
 
         } else {
+
             CJ.grounded = false;
+
         }
     }
 
     // AIR MOVEMENT AND LANDING
+
     if (!CJ.grounded) {
+
         const previousBottom =
             player.y - player.height * 0.48;
 
@@ -19746,7 +20281,9 @@ function updatePlayer(delta) {
         player.y += player.vy * delta;
 
         if (player.vy <= 0) {
+
             for (const platform of CJ.platforms) {
+
                 if (
                     platform.used &&
                     platform.type !== 'ice'
@@ -19758,7 +20295,8 @@ function updatePlayer(delta) {
                     Math.abs(player.x - platform.x);
 
                 const withinPlatform =
-                    horizontalDistance < platform.width * 0.48 + 0.28;
+                    horizontalDistance <
+                    platform.width * 0.48 + 0.28;
 
                 const platformTop = platform.y + 0.18;
 
@@ -19770,24 +20308,35 @@ function updatePlayer(delta) {
                     currentBottom <= platformTop + 0.08;
 
                 if (withinPlatform && crossedPlatform) {
+
                     player.y =
                         platformTop + player.height * 0.48;
 
                     player.vy = 0;
                     CJ.grounded = true;
 
+                    // RAIN CLOUD
+
                     if (platform.type === 'rain') {
+
                         platform.used = true;
+
+                        CJ.airJumpUsed = false;
+
                         loseHeart('RAIN CLOUD');
+
                         return;
                     }
+
+                    // GOLD CLOUD: 100 POINTS
 
                     if (
                         platform.type === 'gold' &&
                         !platform.touched
                     ) {
+
                         platform.touched = true;
-                        CJ.score += 300;
+                        CJ.score += 100;
 
                         addParticle(
                             platform.x,
@@ -19796,24 +20345,39 @@ function updatePlayer(delta) {
                             22
                         );
 
-                        playTone(900, 0.2, 'triangle');
+                        playTone(
+                            900,
+                            0.2,
+                            'triangle'
+                        );
                     }
 
+                    // ICE AND NORMAL CLOUDS
+
                     if (platform.type === 'ice') {
+
                         player.vx *= 1.12;
+
                     } else {
+
                         player.vx *= 0.72;
+
                     }
 
                     platform.used = true;
+
                     CJ.lastPlatformTouch = platform;
 
                     if (
                         platform.type === 'normal' ||
                         platform.type === 'ice'
                     ) {
+
                         CJ.lastSafePlatform = platform;
+
                     }
+
+                    CJ.airJumpUsed = false;
 
                     break;
                 }
@@ -19821,7 +20385,10 @@ function updatePlayer(delta) {
         }
     }
 
+    // LANDING PARTICLES
+
     if (CJ.grounded && !wasGrounded) {
+
         addParticle(
             player.x,
             player.y - 0.6,
@@ -19830,87 +20397,128 @@ function updatePlayer(delta) {
         );
     }
 
-    // Give the player more time before counting a fall
+    // FALL DETECTION
+
     if (player.y < CJ.cameraY - 14) {
+
         loseHeart('FELL FROM THE SKY');
+
         return;
     }
 
+    // SIDE BOUNDARIES
+
     if (player.x <= -5.3 || player.x >= 5.3) {
+
         player.vx *= -0.25;
+
     }
 
+    // INVULNERABILITY TIMER
+
     if (CJ.invulnerable > 0) {
+
         CJ.invulnerable -= delta;
+
     }
 }
 
-    function updateWorld(delta) {
-        CJ.elapsed += delta;
-        CJ.timeLeft = Math.max(0, CJ.duration - CJ.elapsed);
+function updateWorld(delta) {
 
-        CJ.phase = getPhase();
+    CJ.elapsed += delta;
 
-        updatePlayer(delta);
+    CJ.timeLeft = Math.max(
+        0,
+        CJ.duration - CJ.elapsed
+    );
 
-        if (CJ.ended) return;
+    CJ.phase = getPhase();
 
-        CJ.cameraTargetY = Math.max(
-            CJ.cameraTargetY,
-            CJ.player.y - 3.2
-        );
+    // RAIN AND THUNDER AUDIO
 
-        CJ.cameraY +=
-            (CJ.cameraTargetY - CJ.cameraY) *
-            Math.min(1, delta * 3.5);
+    updateWeatherAudio(delta);
 
-        extendWorld();
-        collectItems();
+    updatePlayer(delta);
 
-        CJ.particles.forEach(particle => {
-            particle.x += particle.vx * delta;
-            particle.y += particle.vy * delta;
-            particle.vy -= 3.5 * delta;
-            particle.life -= delta;
+    if (CJ.ended) return;
+
+    CJ.cameraTargetY = Math.max(
+        CJ.cameraTargetY,
+        CJ.player.y - 3.2
+    );
+
+    CJ.cameraY +=
+        (CJ.cameraTargetY - CJ.cameraY) *
+        Math.min(1, delta * 3.5);
+
+    extendWorld();
+
+    collectItems();
+
+    CJ.particles.forEach(particle => {
+
+        particle.x += particle.vx * delta;
+        particle.y += particle.vy * delta;
+
+        particle.vy -= 3.5 * delta;
+
+        particle.life -= delta;
+
+    });
+
+    CJ.particles = CJ.particles.filter(
+        particle => particle.life > 0
+    );
+
+    CJ.platforms = CJ.platforms.filter(
+        platform => platform.y > CJ.cameraY - 15
+    );
+
+    CJ.collectibles = CJ.collectibles.filter(
+        item => item.y > CJ.cameraY - 14 &&
+            !item.collected
+    );
+
+    if (
+        CJ.phase === 2 ||
+        CJ.phase === 3 ||
+        CJ.phase === 4
+    ) {
+
+        CJ.weather.forEach(drop => {
+
+            drop.y += drop.speed * delta *
+                (CJ.phase === 3 ? 0.7 : 1.8);
+
+            drop.x -= delta * 0.12;
+
+            if (drop.y > 1.15) {
+
+                drop.y = -0.1;
+
+                drop.x = Math.random() * 1.2 - 0.1;
+
+            }
+
+            if (drop.x < -0.1) {
+
+                drop.x = 1.1;
+
+            }
+
         });
 
-        CJ.particles = CJ.particles.filter(
-            particle => particle.life > 0
-        );
-
-        CJ.platforms = CJ.platforms.filter(
-            platform => platform.y > CJ.cameraY - 15
-        );
-
-        CJ.collectibles = CJ.collectibles.filter(
-            item => item.y > CJ.cameraY - 14 &&
-                !item.collected
-        );
-
-        if (CJ.phase === 2 || CJ.phase === 3 || CJ.phase === 4) {
-            CJ.weather.forEach(drop => {
-                drop.y += drop.speed * delta *
-                    (CJ.phase === 3 ? 0.7 : 1.8);
-
-                drop.x -= delta * 0.12;
-
-                if (drop.y > 1.15) {
-                    drop.y = -0.1;
-                    drop.x = Math.random() * 1.2 - 0.1;
-                }
-
-                if (drop.x < -0.1) {
-                    drop.x = 1.1;
-                }
-            });
-        }
-
-        updateHUD();
-
-        if (CJ.timeLeft <= 0) {
-            finishGame(true, 'THE SKY IS YOURS!');
-        }
     }
+
+    updateHUD();
+
+    if (CJ.timeLeft <= 0) {
+
+        finishGame(true, 'THE SKY IS YOURS!');
+
+    }
+
+}
 
     function drawBackground() {
         const ctx = CJ.ctx;
@@ -20007,145 +20615,324 @@ function updatePlayer(delta) {
         }
     }
 
-    function drawCloudShape(x, y, width, height, type, wobble) {
-        const ctx = CJ.ctx;
-        const scale = worldScale();
+function drawCloudShape(x, y, width, height, type, wobble) {
 
-        const w = width * scale;
-        const h = height * scale;
+    const ctx = CJ.ctx;
+    const scale = worldScale();
 
-        ctx.save();
-        ctx.translate(x, y);
+    const w = width * scale;
+    const h = height * scale;
 
-        const pulse = Math.sin(
-            CJ.elapsed * 2 + wobble
-        ) * 0.025;
+    ctx.save();
+    ctx.translate(x, y);
 
-        ctx.scale(1 + pulse, 1);
+    const pulse = Math.sin(
+        CJ.elapsed * 2 + wobble
+    ) * 0.025;
 
-        const gradient = ctx.createLinearGradient(
-            0, -h, 0, h * 0.65
+    ctx.scale(1 + pulse, 1);
+
+    // DISTINCT CRYSTAL ICE PLATFORM
+
+    if (type === 'ice') {
+
+        const iceGradient = ctx.createLinearGradient(
+            0,
+            -h * 0.65,
+            0,
+            h * 0.55
         );
 
-        if (type === 'rain') {
-            gradient.addColorStop(0, '#a2b9d9');
-            gradient.addColorStop(0.42, '#617da8');
-            gradient.addColorStop(1, '#334b78');
+        iceGradient.addColorStop(0, '#e8ffff');
+        iceGradient.addColorStop(0.3, '#65edff');
+        iceGradient.addColorStop(0.7, '#159fdc');
+        iceGradient.addColorStop(1, '#07558f');
 
-        } else if (type === 'gold') {
-            gradient.addColorStop(0, '#fff5bb');
-            gradient.addColorStop(0.42, '#ffc95d');
-            gradient.addColorStop(1, '#d97828');
+        ctx.shadowColor = 'rgba(0,225,255,0.85)';
+        ctx.shadowBlur = 20;
 
-        } else if (type === 'ice') {
-            gradient.addColorStop(0, '#ffffff');
-            gradient.addColorStop(0.45, '#9df4ff');
-            gradient.addColorStop(1, '#4a9fce');
-
-        } else {
-            gradient.addColorStop(0, '#ffffff');
-            gradient.addColorStop(0.43, '#c7e9ff');
-            gradient.addColorStop(1, '#769edb');
-        }
-
-        ctx.shadowColor =
-            type === 'gold'
-                ? 'rgba(255,195,65,0.7)'
-                : type === 'rain'
-                    ? 'rgba(65,105,180,0.35)'
-                    : 'rgba(92,205,255,0.4)';
-
-        ctx.shadowBlur = type === 'gold' ? 20 : 12;
+        // Main crystal platform
 
         ctx.beginPath();
 
-        ctx.moveTo(-w * 0.48, h * 0.2);
-
-        ctx.bezierCurveTo(
-            -w * 0.59, h * 0.12,
-            -w * 0.56, -h * 0.26,
-            -w * 0.3, -h * 0.28
-        );
-
-        ctx.bezierCurveTo(
-            -w * 0.27, -h * 0.78,
-            w * 0.12, -h * 0.83,
-            w * 0.2, -h * 0.35
-        );
-
-        ctx.bezierCurveTo(
-            w * 0.47, -h * 0.58,
-            w * 0.62, -h * 0.15,
-            w * 0.48, h * 0.1
-        );
-
-        ctx.bezierCurveTo(
-            w * 0.61, h * 0.48,
-            w * 0.32, h * 0.48,
-            0, h * 0.38
-        );
-
-        ctx.bezierCurveTo(
-            -w * 0.34, h * 0.52,
-            -w * 0.59, h * 0.42,
-            -w * 0.48, h * 0.2
-        );
+        ctx.moveTo(-w * 0.52, h * 0.08);
+        ctx.lineTo(-w * 0.39, -h * 0.24);
+        ctx.lineTo(-w * 0.19, -h * 0.38);
+        ctx.lineTo(-w * 0.04, -h * 0.27);
+        ctx.lineTo(w * 0.13, -h * 0.43);
+        ctx.lineTo(w * 0.34, -h * 0.25);
+        ctx.lineTo(w * 0.51, h * 0.04);
+        ctx.lineTo(w * 0.42, h * 0.35);
+        ctx.lineTo(w * 0.17, h * 0.46);
+        ctx.lineTo(-w * 0.22, h * 0.43);
+        ctx.lineTo(-w * 0.47, h * 0.3);
 
         ctx.closePath();
-        ctx.fillStyle = gradient;
+
+        ctx.fillStyle = iceGradient;
         ctx.fill();
 
         ctx.shadowBlur = 0;
 
-        ctx.strokeStyle = 'rgba(255,255,255,0.42)';
-        ctx.lineWidth = Math.max(1, scale * 0.035);
+        ctx.strokeStyle = '#c9fbff';
+        ctx.lineWidth = Math.max(1.5, scale * 0.045);
         ctx.stroke();
 
-        ctx.beginPath();
-        ctx.ellipse(
-            -w * 0.12,
-            -h * 0.23,
-            w * 0.18,
-            h * 0.09,
-            -0.2,
-            0,
-            Math.PI * 2
-        );
+        // Bright icy top surface
 
-        ctx.fillStyle = 'rgba(255,255,255,0.42)';
+        ctx.beginPath();
+
+        ctx.moveTo(-w * 0.39, -h * 0.24);
+        ctx.lineTo(-w * 0.19, -h * 0.38);
+        ctx.lineTo(-w * 0.04, -h * 0.27);
+        ctx.lineTo(w * 0.13, -h * 0.43);
+        ctx.lineTo(w * 0.34, -h * 0.25);
+        ctx.lineTo(w * 0.42, h * 0.02);
+        ctx.lineTo(-w * 0.42, h * 0.02);
+
+        ctx.closePath();
+
+        ctx.fillStyle = 'rgba(225,255,255,0.48)';
         ctx.fill();
 
-        if (type === 'rain') {
-            ctx.fillStyle = 'rgba(170,220,255,0.85)';
+        // Crystal shards
 
-            for (let i = -2; i <= 2; i++) {
-                ctx.beginPath();
-                ctx.ellipse(
-                    i * w * 0.13,
-                    h * 0.72,
-                    scale * 0.025,
-                    scale * 0.12,
-                    0.15,
-                    0,
-                    Math.PI * 2
-                );
-                ctx.fill();
-            }
-        }
+        ctx.fillStyle = '#baffff';
 
-        if (type === 'ice') {
-            ctx.strokeStyle = 'rgba(255,255,255,0.85)';
-            ctx.lineWidth = Math.max(1, scale * 0.045);
+        ctx.beginPath();
+        ctx.moveTo(-w * 0.3, -h * 0.22);
+        ctx.lineTo(-w * 0.22, -h * 0.78);
+        ctx.lineTo(-w * 0.08, -h * 0.28);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(w * 0.17, -h * 0.28);
+        ctx.lineTo(w * 0.29, -h * 0.72);
+        ctx.lineTo(w * 0.35, -h * 0.2);
+        ctx.closePath();
+        ctx.fill();
+
+        // Crystal highlights
+
+        ctx.strokeStyle = 'rgba(255,255,255,0.95)';
+        ctx.lineWidth = Math.max(1, scale * 0.035);
+
+        ctx.beginPath();
+
+        ctx.moveTo(-w * 0.35, h * 0.08);
+        ctx.lineTo(-w * 0.15, -h * 0.12);
+        ctx.lineTo(w * 0.02, h * 0.02);
+        ctx.lineTo(w * 0.22, -h * 0.13);
+        ctx.lineTo(w * 0.38, h * 0.08);
+
+        ctx.stroke();
+
+        // Small snowflake symbol
+
+        const snowX = 0;
+        const snowY = h * 0.2;
+        const snowSize = h * 0.16;
+
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = Math.max(1.5, scale * 0.045);
+        ctx.lineCap = 'round';
+
+        ctx.beginPath();
+
+        ctx.moveTo(snowX - snowSize, snowY);
+        ctx.lineTo(snowX + snowSize, snowY);
+
+        ctx.moveTo(snowX, snowY - snowSize);
+        ctx.lineTo(snowX, snowY + snowSize);
+
+        ctx.moveTo(
+            snowX - snowSize * 0.7,
+            snowY - snowSize * 0.7
+        );
+
+        ctx.lineTo(
+            snowX + snowSize * 0.7,
+            snowY + snowSize * 0.7
+        );
+
+        ctx.moveTo(
+            snowX + snowSize * 0.7,
+            snowY - snowSize * 0.7
+        );
+
+        ctx.lineTo(
+            snowX - snowSize * 0.7,
+            snowY + snowSize * 0.7
+        );
+
+        ctx.stroke();
+
+        ctx.restore();
+        return;
+    }
+
+    // OTHER CLOUD TYPES
+
+    const gradient = ctx.createLinearGradient(
+        0,
+        -h,
+        0,
+        h * 0.65
+    );
+
+    if (type === 'rain') {
+
+        gradient.addColorStop(0, '#a2b9d9');
+        gradient.addColorStop(0.42, '#617da8');
+        gradient.addColorStop(1, '#334b78');
+
+    } else if (type === 'gold') {
+
+        gradient.addColorStop(0, '#fff5bb');
+        gradient.addColorStop(0.42, '#ffc95d');
+        gradient.addColorStop(1, '#d97828');
+
+    } else {
+
+        gradient.addColorStop(0, '#ffffff');
+        gradient.addColorStop(0.43, '#c7e9ff');
+        gradient.addColorStop(1, '#769edb');
+
+    }
+
+    ctx.shadowColor =
+        type === 'gold'
+            ? 'rgba(255,195,65,0.7)'
+            : type === 'rain'
+                ? 'rgba(65,105,180,0.35)'
+                : 'rgba(92,205,255,0.4)';
+
+    ctx.shadowBlur = type === 'gold' ? 20 : 12;
+
+    ctx.beginPath();
+
+    ctx.moveTo(-w * 0.48, h * 0.2);
+
+    ctx.bezierCurveTo(
+        -w * 0.59, h * 0.12,
+        -w * 0.56, -h * 0.26,
+        -w * 0.3, -h * 0.28
+    );
+
+    ctx.bezierCurveTo(
+        -w * 0.27, -h * 0.78,
+        w * 0.12, -h * 0.83,
+        w * 0.2, -h * 0.35
+    );
+
+    ctx.bezierCurveTo(
+        w * 0.47, -h * 0.58,
+        w * 0.62, -h * 0.15,
+        w * 0.48, h * 0.1
+    );
+
+    ctx.bezierCurveTo(
+        w * 0.61, h * 0.48,
+        w * 0.32, h * 0.48,
+        0, h * 0.38
+    );
+
+    ctx.bezierCurveTo(
+        -w * 0.34, h * 0.52,
+        -w * 0.59, h * 0.42,
+        -w * 0.48, h * 0.2
+    );
+
+    ctx.closePath();
+
+    ctx.fillStyle = gradient;
+    ctx.fill();
+
+    ctx.shadowBlur = 0;
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.42)';
+    ctx.lineWidth = Math.max(1, scale * 0.035);
+    ctx.stroke();
+
+    // CLOUD HIGHLIGHT
+
+    ctx.beginPath();
+
+    ctx.ellipse(
+        -w * 0.12,
+        -h * 0.23,
+        w * 0.18,
+        h * 0.09,
+        -0.2,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.fillStyle = 'rgba(255,255,255,0.42)';
+    ctx.fill();
+
+    // RAIN CLOUD DROPS
+
+    if (type === 'rain') {
+
+        ctx.fillStyle = 'rgba(170,220,255,0.85)';
+
+        for (let i = -2; i <= 2; i++) {
 
             ctx.beginPath();
-            ctx.moveTo(-w * 0.28, h * 0.05);
-            ctx.lineTo(-w * 0.08, -h * 0.08);
-            ctx.lineTo(w * 0.1, h * 0.02);
-            ctx.stroke();
+
+            ctx.ellipse(
+                i * w * 0.13,
+                h * 0.72,
+                scale * 0.025,
+                scale * 0.12,
+                0.15,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fill();
         }
+    }
+
+    // GOLD CLOUD REWARD LABEL
+
+    if (type === 'gold') {
+
+        ctx.save();
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        ctx.font =
+            `bold ${Math.max(10, scale * 0.27)}px Arial`;
+
+        ctx.shadowColor = 'rgba(120,65,0,0.85)';
+        ctx.shadowBlur = 5;
+
+        ctx.lineWidth = Math.max(2, scale * 0.055);
+        ctx.strokeStyle = 'rgba(140,75,0,0.75)';
+
+        ctx.strokeText(
+            '+100 ⭐',
+            0,
+            h * 0.13
+        );
+
+        ctx.fillStyle = '#fffdf0';
+
+        ctx.fillText(
+            '+100 ⭐',
+            0,
+            h * 0.13
+        );
 
         ctx.restore();
     }
+
+    ctx.restore();
+}
 
     function drawPlatform(platform) {
         const x = worldToScreenX(platform.x);
@@ -20703,28 +21490,43 @@ function updatePlayer(delta) {
         showElement('cloud-jumper-result-overlay', true);
     }
 
-    function finishGame(success, reason) {
-        if (CJ.ended) return;
+function finishGame(success, reason) {
 
-        CJ.ended = true;
-        CJ.running = false;
-        CJ.paused = false;
+    if (CJ.ended) return;
 
-        if (CJ.animationId) {
-            cancelAnimationFrame(CJ.animationId);
-            CJ.animationId = null;
-        }
+    CJ.ended = true;
+    CJ.running = false;
+    CJ.paused = false;
 
-        if (CJ.countdownTimer) {
-            clearTimeout(CJ.countdownTimer);
-            CJ.countdownTimer = null;
-        }
+    // STOP WEATHER AUDIO
 
-        showElement('cloud-jumper-countdown', false);
-        showElement('cloud-jumper-pause-overlay', false);
+    stopRainSound();
 
-        showResult(success, reason);
+    CJ.thunderTimer = 0;
+
+    if (CJ.animationId) {
+
+        cancelAnimationFrame(CJ.animationId);
+
+        CJ.animationId = null;
+
     }
+
+    if (CJ.countdownTimer) {
+
+        clearTimeout(CJ.countdownTimer);
+
+        CJ.countdownTimer = null;
+
+    }
+
+    showElement('cloud-jumper-countdown', false);
+
+    showElement('cloud-jumper-pause-overlay', false);
+
+    showResult(success, reason);
+
+}
 
     function runCountdown(token) {
         let count = 3;
@@ -20922,51 +21724,105 @@ function updatePlayer(delta) {
         }
     };
 
-    window.toggleCloudJumperSound = function() {
-        CJ.soundEnabled = !CJ.soundEnabled;
+window.toggleCloudJumperSound = function() {
 
-        const button = $('cloud-jumper-sound-btn');
+    CJ.soundEnabled = !CJ.soundEnabled;
 
-        if (button) {
-            button.textContent =
-                CJ.soundEnabled ? '🔊' : '🔇';
-        }
+    const button = $('cloud-jumper-sound-btn');
 
-        if (CJ.soundEnabled) {
-            playTone(620, 0.12);
-        }
-    };
+    if (button) {
 
-    window.exitCloudJumperGame = function() {
-        CJ.running = false;
-        CJ.paused = false;
-        CJ.ended = true;
-        CJ.starting = false;
+        button.textContent =
+            CJ.soundEnabled ? '🔊' : '🔇';
 
-        CJ.countdownToken++;
+    }
 
-        if (CJ.animationId) {
-            cancelAnimationFrame(CJ.animationId);
-            CJ.animationId = null;
-        }
+    if (!CJ.soundEnabled) {
 
-        if (CJ.countdownTimer) {
-            clearTimeout(CJ.countdownTimer);
-            CJ.countdownTimer = null;
-        }
+        stopRainSound();
 
-        CJ.pointerDown = false;
+        CJ.thunderTimer = 0;
 
-        showElement('cloud-jumper-countdown', false);
-        showElement('cloud-jumper-pause-overlay', false);
-        showElement('cloud-jumper-result-overlay', false);
+        return;
+    }
 
-        const arcadeTab = $('tab-arcade');
+    initializeAudio();
 
-        if (arcadeTab) {
-            arcadeTab.click();
-        }
-    };
+    if (
+        CJ.audioContext &&
+        CJ.audioContext.state === 'suspended'
+    ) {
+
+        CJ.audioContext.resume().catch(error => {
+
+            console.warn(
+                'Cloud Jumper audio resume failed:',
+                error
+            );
+
+        });
+
+    }
+
+    playTone(620, 0.12);
+
+    if (CJ.phase === 2 || CJ.phase === 4) {
+
+        startRainSound();
+
+        CJ.thunderTimer = 3;
+
+    }
+
+};
+
+window.exitCloudJumperGame = function() {
+
+    CJ.running = false;
+    CJ.paused = false;
+    CJ.ended = true;
+    CJ.starting = false;
+
+    CJ.countdownToken++;
+
+    if (CJ.animationId) {
+
+        cancelAnimationFrame(CJ.animationId);
+
+        CJ.animationId = null;
+
+    }
+
+    if (CJ.countdownTimer) {
+
+        clearTimeout(CJ.countdownTimer);
+
+        CJ.countdownTimer = null;
+
+    }
+
+    // STOP WEATHER AUDIO
+
+    stopRainSound();
+
+    CJ.thunderTimer = 0;
+
+    // RESET INPUT STATE
+
+    CJ.pointerDown = false;
+    CJ.jumpCharge = 0;
+
+    showElement('cloud-jumper-countdown', false);
+    showElement('cloud-jumper-pause-overlay', false);
+    showElement('cloud-jumper-result-overlay', false);
+
+    const arcadeTab = $('tab-arcade');
+
+    if (arcadeTab) {
+        arcadeTab.click();
+    }
+
+};
 
     window.addEventListener('resize', resize);
 
