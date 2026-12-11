@@ -20528,6 +20528,7 @@ function updatePlayer(delta) {
     }
 }
 
+
 function updateWorld(delta) {
 
     CJ.elapsed += delta;
@@ -20547,14 +20548,20 @@ function updateWorld(delta) {
 
     if (CJ.ended) return;
 
-    CJ.cameraTargetY = Math.max(
-        CJ.cameraTargetY,
-        CJ.player.y - 3.2
-    );
+    // CAMERA FOLLOWS PLAYER UP AND DOWN
+
+    const falling =
+        !CJ.grounded &&
+        CJ.player.vy < 0;
+
+    const cameraOffset = falling ? 2.2 : 3.2;
+
+    CJ.cameraTargetY =
+        CJ.player.y - cameraOffset;
 
     CJ.cameraY +=
         (CJ.cameraTargetY - CJ.cameraY) *
-        Math.min(1, delta * 3.5);
+        Math.min(1, delta * (falling ? 5 : 3.5));
 
     extendWorld();
 
@@ -20624,6 +20631,7 @@ function updateWorld(delta) {
     }
 
 }
+
 
     function drawBackground() {
         const ctx = CJ.ctx;
