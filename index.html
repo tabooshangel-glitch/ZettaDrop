@@ -20155,11 +20155,10 @@ function jumpPlayer() {
 
 function loseHeart(reason) {
 
-    if (CJ.invulnerable > 0 || CJ.ended) {
-        return;
-    }
+    if (CJ.invulnerable > 0 || CJ.ended) return;
 
     CJ.hearts--;
+
     CJ.invulnerable = 1.7;
 
     updateHUD();
@@ -20174,7 +20173,9 @@ function loseHeart(reason) {
     playTone(150, 0.3, 'sawtooth');
 
     if (CJ.hearts <= 0) {
+
         finishGame(false, reason);
+
         return;
     }
 
@@ -20182,28 +20183,47 @@ function loseHeart(reason) {
 
     if (safe) {
 
+        // RESTORE SAFE PLATFORM
+
+        if (!CJ.platforms.includes(safe)) {
+
+            CJ.platforms.push(safe);
+
+        }
+
+        // RESTORE PLAYER POSITION
+
         CJ.player.x = safe.x;
-        CJ.player.y = safe.y + 1.1;
+
+        CJ.player.y =
+            safe.y + 1.1;
 
         CJ.player.vx = 0;
         CJ.player.vy = 0;
 
         CJ.targetX = safe.x;
 
-        CJ.cameraTargetY = Math.max(
-            CJ.cameraTargetY,
-            safe.y - 2
-        );
+        // RESTORE CAMERA POSITION
+
+        CJ.cameraY = safe.y - 2;
+
+        CJ.cameraTargetY = safe.y - 2;
+
+        // RESTORE PLAYER STATE
 
         CJ.grounded = true;
-        CJ.lastPlatformTouch = safe;
 
-        // RESET JUMP STATE
+        CJ.lastPlatformTouch = safe;
+        CJ.lastSafePlatform = safe;
 
         CJ.airJumpUsed = false;
+
         CJ.jumpCharge = 0;
+
         CJ.pointerDown = false;
+
     }
+
 }
 
 function collectItems() {
