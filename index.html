@@ -20502,14 +20502,18 @@ function updatePlayer(delta) {
         );
     }
 
-    // FALL DETECTION
+// FALL DETECTION
 
-    if (player.y < CJ.cameraY - 14) {
+const safeFallLimit = CJ.lastSafePlatform
+    ? CJ.lastSafePlatform.y - 16
+    : CJ.cameraY - 14;
 
-        loseHeart('FELL FROM THE SKY');
+if (player.y < safeFallLimit) {
 
-        return;
-    }
+    loseHeart('FELL FROM THE SKY');
+
+    return;
+}
 
     // SIDE BOUNDARIES
 
@@ -20527,6 +20531,7 @@ function updatePlayer(delta) {
 
     }
 }
+
 
 
 function updateWorld(delta) {
@@ -20548,20 +20553,29 @@ function updateWorld(delta) {
 
     if (CJ.ended) return;
 
-    // CAMERA FOLLOWS PLAYER UP AND DOWN
+    // NORMAL CAMERA MOVEMENT + FALL FOLLOW
 
-    const falling =
+    const playerBelowView =
         !CJ.grounded &&
-        CJ.player.vy < 0;
+        CJ.player.y < CJ.cameraY + 1.5;
 
-    const cameraOffset = falling ? 2.2 : 3.2;
+    if (playerBelowView) {
 
-    CJ.cameraTargetY =
-        CJ.player.y - cameraOffset;
+        CJ.cameraTargetY =
+            CJ.player.y - 3.2;
+
+    } else {
+
+        CJ.cameraTargetY = Math.max(
+            CJ.cameraTargetY,
+            CJ.player.y - 3.2
+        );
+
+    }
 
     CJ.cameraY +=
         (CJ.cameraTargetY - CJ.cameraY) *
-        Math.min(1, delta * (falling ? 5 : 3.5));
+        Math.min(1, delta * 3.5);
 
     extendWorld();
 
@@ -20631,6 +20645,7 @@ function updateWorld(delta) {
     }
 
 }
+
 
 
     function drawBackground() {
