@@ -247,7 +247,14 @@
                 </div>
 
                 <div id="spin-timer-display" class="timer-display" style="display:none; margin: 15px 0;">⏳ Cooldown Active</div>
-                <button id="spin-launch-btn" class="action-btn ref-btn" style="margin-top: 25px;" onclick="startCosmicSpin()">Spin Planet Wheel</button>
+
+                <button id="spin-launch-btn" class="action-btn ref-btn cosmic-energy-capsule" style="margin-top: 25px;" onclick="startCosmicSpin()">
+                    <span class="capsule-saturn">🪐</span>
+                    <span class="capsule-label">Spin Planet Wheel</span>
+                    <span class="capsule-energy-core"></span>
+                    <span class="capsule-engine"></span>
+                    <span class="capsule-orbit"></span>
+                </button>
             </div>
         </div>
 
@@ -1543,6 +1550,9 @@ function updateSpinButton() {
     const btn = document.getElementById('spin-launch-btn');
     if (!btn) return;
 
+    const label = btn.querySelector('.capsule-label');
+    if (!label) return;
+
     if (spinRemainingSeconds > 0) {
         btn.classList.add('disabled-btn');
 
@@ -1557,13 +1567,210 @@ function updateSpinButton() {
             timeLabel = `${h}س ${m}د ${s}ث`;
         }
 
-        btn.innerText = `⏳ ${timeLabel}`;
+        label.innerText = `⏳ ${timeLabel}`;
     } else {
         btn.classList.remove('disabled-btn');
-        btn.innerText = currentLang === 'en'
+        label.innerText = currentLang === 'en'
             ? "Spin Planet Wheel"
             : "لفّ عجلة الكوكب";
     }
+}
+
+
+// ===== COSMIC SPIN ENERGY EFFECTS =====
+
+let cosmicSpinAudioContext = null;
+
+function playCosmicActivationSound() {
+    try {
+        const AudioContextClass =
+            window.AudioContext || window.webkitAudioContext;
+
+        if (!AudioContextClass) return;
+
+        if (!cosmicSpinAudioContext) {
+            cosmicSpinAudioContext = new AudioContextClass();
+        }
+
+        if (cosmicSpinAudioContext.state === 'suspended') {
+            cosmicSpinAudioContext.resume();
+        }
+
+        const ctx = cosmicSpinAudioContext;
+        const oscillator = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        oscillator.type = 'sawtooth';
+        oscillator.frequency.setValueAtTime(420, ctx.currentTime);
+        oscillator.frequency.exponentialRampToValueAtTime(
+            1100,
+            ctx.currentTime + 0.18
+        );
+
+        gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(
+            0.12,
+            ctx.currentTime + 0.025
+        );
+        gain.gain.exponentialRampToValueAtTime(
+            0.0001,
+            ctx.currentTime + 0.3
+        );
+
+        oscillator.connect(gain);
+        gain.connect(ctx.destination);
+
+        oscillator.start();
+        oscillator.stop(ctx.currentTime + 0.32);
+
+    } catch (error) {
+        console.warn('Cosmic audio unavailable:', error);
+    }
+}
+
+// ===== COSMIC WHEEL SPIN AND WIN SOUNDS =====
+
+let cosmicSpinOscillator = null;
+let cosmicSpinGain = null;
+
+function startCosmicWheelSound() {
+    try {
+        const ctx = cosmicSpinAudioContext;
+        if (!ctx) return;
+
+        stopCosmicWheelSound();
+
+        cosmicSpinOscillator = ctx.createOscillator();
+        cosmicSpinGain = ctx.createGain();
+
+        cosmicSpinOscillator.type = 'triangle';
+
+        cosmicSpinOscillator.frequency.setValueAtTime(
+            120,
+            ctx.currentTime
+        );
+
+        cosmicSpinOscillator.frequency.exponentialRampToValueAtTime(
+            520,
+            ctx.currentTime + 3.5
+        );
+
+        cosmicSpinGain.gain.setValueAtTime(
+            0.0001,
+            ctx.currentTime
+        );
+
+        cosmicSpinGain.gain.linearRampToValueAtTime(
+            0.055,
+            ctx.currentTime + 0.25
+        );
+
+        cosmicSpinGain.gain.setValueAtTime(
+            0.055,
+            ctx.currentTime + 3.3
+        );
+
+        cosmicSpinGain.gain.exponentialRampToValueAtTime(
+            0.0001,
+            ctx.currentTime + 4
+        );
+
+        cosmicSpinOscillator.connect(cosmicSpinGain);
+        cosmicSpinGain.connect(ctx.destination);
+
+        cosmicSpinOscillator.start();
+        cosmicSpinOscillator.stop(ctx.currentTime + 4);
+
+    } catch (error) {
+        console.warn('Wheel sound unavailable:', error);
+    }
+}
+
+function stopCosmicWheelSound() {
+    if (cosmicSpinOscillator) {
+        try {
+            cosmicSpinOscillator.stop();
+        } catch (error) {}
+
+        cosmicSpinOscillator = null;
+        cosmicSpinGain = null;
+    }
+}
+
+function playCosmicWinSound() {
+    try {
+        const ctx = cosmicSpinAudioContext;
+        if (!ctx) return;
+
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+
+        notes.forEach((frequency, index) => {
+            const oscillator = ctx.createOscillator();
+            const gain = ctx.createGain();
+
+            const startTime = ctx.currentTime + index * 0.12;
+
+            oscillator.type = 'sine';
+            oscillator.frequency.value = frequency;
+
+            gain.gain.setValueAtTime(0.0001, startTime);
+            gain.gain.exponentialRampToValueAtTime(
+                0.12,
+                startTime + 0.035
+            );
+            gain.gain.exponentialRampToValueAtTime(
+                0.0001,
+                startTime + 0.42
+            );
+
+            oscillator.connect(gain);
+            gain.connect(ctx.destination);
+
+            oscillator.start(startTime);
+            oscillator.stop(startTime + 0.45);
+        });
+
+    } catch (error) {
+        console.warn('Win sound unavailable:', error);
+    }
+}
+
+function triggerCosmicCapsuleEffect() {
+    const btn = document.getElementById('spin-launch-btn');
+
+    if (!btn) return;
+
+    btn.classList.remove('cosmic-activating');
+    void btn.offsetWidth;
+    btn.classList.add('cosmic-activating');
+
+    playCosmicActivationSound();
+
+    const oldEffects = btn.querySelector('.cosmic-particles');
+    if (oldEffects) oldEffects.remove();
+
+    const particles = document.createElement('span');
+    particles.className = 'cosmic-particles';
+    particles.setAttribute('aria-hidden', 'true');
+
+    for (let i = 0; i < 12; i++) {
+        const particle = document.createElement('i');
+        particle.className = 'cosmic-particle';
+        particle.style.setProperty('--particle-angle', `${i * 30}deg`);
+        particle.style.setProperty('--particle-delay', `${(i % 4) * 25}ms`);
+        particles.appendChild(particle);
+    }
+
+    btn.appendChild(particles);
+    const smoke = document.createElement('span');
+    smoke.className = 'cosmic-smoke';
+    smoke.setAttribute('aria-hidden', 'true');
+    btn.appendChild(smoke);
+    setTimeout(() => {
+        btn.classList.remove('cosmic-activating');
+        particles.remove();
+        smoke.remove();
+    }, 1000);
 }
 
 function startSpinCooldown(seconds) {
@@ -1720,12 +1927,16 @@ async function startCosmicSpin() {
     const btn = document.getElementById('spin-launch-btn');
     const planet = document.getElementById('saturn-planet');
 
+    if (!btn || !planet) return;
+
     if (btn.classList.contains('disabled-btn')) return;
 
     if (!tg || !tg.initData) {
         alert('Please open ZettaDrop from Telegram.');
         return;
     }
+
+    triggerCosmicCapsuleEffect();
 
     btn.classList.add('disabled-btn');
 
@@ -1768,18 +1979,34 @@ async function startCosmicSpin() {
 
         startSpinCooldown(result.next_spin_in || 43200);
 
-        // Reset the wheel without showing a reverse animation
         planet.style.transition = 'none';
         planet.style.transform = 'rotate(0deg)';
         void planet.offsetWidth;
 
-        // Rotate to the server-selected reward
-        planet.style.transition = 'transform 4s cubic-bezier(0.25, 0.1, 0.1, 1)';
+        startCosmicWheelSound();
 
         const degrees = 1800 - (luckyIndex * 72);
+        planet.style.transition = 'transform 4s cubic-bezier(0.25, 0.1, 0.1, 1)';
         planet.style.transform = `rotate(${degrees}deg)`;
 
         await new Promise(resolve => setTimeout(resolve, 4200));
+
+        stopCosmicWheelSound();
+        playCosmicWinSound();
+
+        const saturnContainer = document.querySelector(
+            '#spin-page .saturn-container'
+        );
+
+        if (saturnContainer) {
+            saturnContainer.classList.remove('cosmic-win-flash');
+            void saturnContainer.offsetWidth;
+            saturnContainer.classList.add('cosmic-win-flash');
+
+            setTimeout(() => {
+                saturnContainer.classList.remove('cosmic-win-flash');
+            }, 1200);
+        }
 
         alert(
             currentLang === 'en'
@@ -1790,13 +2017,15 @@ async function startCosmicSpin() {
         await fetchUserData();
 
     } catch (error) {
+        stopCosmicWheelSound();
         console.error('Spin error:', error);
         alert('Connection error. Please try again.');
-} finally {
-    if (spinRemainingSeconds <= 0) {
-        btn.classList.remove('disabled-btn');
+
+    } finally {
+        if (spinRemainingSeconds <= 0) {
+            btn.classList.remove('disabled-btn');
+        }
     }
-}
 }
 
 async function sendRewardToken(platform, type, isDouble, customPoints = 0) {
