@@ -5257,3 +5257,306 @@ h2 {
     background: transparent;
     overflow: visible;
 }
+
+
+
+/* =========================================
+   COSMIC SPIN - THREE.JS PORTAL DESIGN
+   ========================================= */
+
+/* COSMIC SPIN HEADING */
+
+#spin-page .cosmic-spin-heading {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 90%;
+    z-index: 35;
+    color: #b8f7ff;
+    font-size: clamp(15px, 4vw, 20px);
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: 1.4px;
+    text-align: center;
+    text-shadow:
+        0 0 5px #ffffff,
+        0 0 12px #35dcff,
+        0 0 24px #8b42ff;
+    pointer-events: none;
+}
+
+/* GLASS PRIZE BUBBLES */
+
+#spin-page #saturn-planet .cosmic-prize-labels {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+}
+
+#spin-page #saturn-planet .cosmic-prize {
+    position: absolute;
+    width: clamp(47px, 12vw, 64px);
+    height: clamp(47px, 12vw, 64px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border-radius: 50%;
+
+    color: #ffffff;
+    font-size: clamp(10px, 2.8vw, 13px);
+    font-weight: 900;
+    letter-spacing: -0.3px;
+    white-space: nowrap;
+
+    background:
+        radial-gradient(
+            circle at 30% 22%,
+            rgba(255,255,255,0.75) 0%,
+            rgba(255,255,255,0.22) 12%,
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 68% 78%,
+            var(--orb-color-soft),
+            transparent 65%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.20),
+            rgba(255,255,255,0.025) 55%,
+            var(--orb-color-soft)
+        );
+
+    border: 1px solid var(--orb-color);
+
+    box-shadow:
+        inset 3px 4px 9px rgba(255,255,255,0.32),
+        inset -4px -5px 12px rgba(0,0,0,0.24),
+        0 0 9px var(--orb-color),
+        0 0 20px var(--orb-color-soft);
+
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+
+    animation: cosmicOrbFloat 3.8s ease-in-out infinite;
+}
+
+/* INDIVIDUAL ORB COLORS AND POSITIONS */
+
+#spin-page #saturn-planet .cosmic-prize.p1 {
+    --orb-color: rgba(66,234,255,0.95);
+    --orb-color-soft: rgba(66,234,255,0.25);
+
+    top: 8%;
+    left: 7%;
+    animation-delay: 0s;
+}
+
+#spin-page #saturn-planet .cosmic-prize.p2 {
+    --orb-color: rgba(66,255,210,0.95);
+    --orb-color-soft: rgba(66,255,210,0.23);
+
+    top: 5%;
+    right: 7%;
+    animation-delay: -0.8s;
+}
+
+#spin-page #saturn-planet .cosmic-prize.p3 {
+    --orb-color: rgba(255,85,220,0.95);
+    --orb-color-soft: rgba(255,85,220,0.25);
+
+    bottom: 8%;
+    left: 5%;
+    animation-delay: -1.5s;
+}
+
+#spin-page #saturn-planet .cosmic-prize.p4 {
+    --orb-color: rgba(156,101,255,0.95);
+    --orb-color-soft: rgba(156,101,255,0.26);
+
+    bottom: 5%;
+    right: 7%;
+    animation-delay: -2.2s;
+}
+
+#spin-page #saturn-planet .cosmic-prize.p5 {
+    --orb-color: rgba(255,200,74,0.98);
+    --orb-color-soft: rgba(255,200,74,0.25);
+
+    bottom: -5%;
+    left: 50%;
+    transform: translateX(-50%);
+    animation-delay: -2.9s;
+}
+
+/* FLOATING ANIMATION */
+
+@keyframes cosmicOrbFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -9px;
+    }
+}
+
+/* THREE.JS COSMIC PORTAL BUTTON */
+
+#spin-page #spin-launch-btn.cosmic-portal-button {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 178px;
+    height: 178px;
+    max-width: 55vw;
+    max-height: 55vw;
+
+    margin: 24px auto 12px;
+    padding: 0;
+
+    border: none;
+    outline: none;
+    border-radius: 50%;
+
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    appearance: none;
+}
+
+/* THREE.JS CANVAS */
+
+#spin-page #cosmic-portal-canvas {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    z-index: 1;
+    pointer-events: none;
+    background: transparent;
+}
+
+/* PORTAL LABEL */
+
+#spin-page .cosmic-portal-label {
+    position: absolute;
+    z-index: 2;
+
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    white-space: nowrap;
+
+    text-shadow:
+        0 0 5px #ffffff,
+        0 0 12px #43eaff,
+        0 0 20px #9d54ff;
+
+    pointer-events: none;
+}
+
+/* PORTAL INTERACTION */
+
+#spin-page #spin-launch-btn.cosmic-portal-button:active {
+    transform: scale(0.96);
+}
+
+#spin-page #spin-launch-btn.cosmic-portal-button.disabled-btn {
+    opacity: 0.55;
+    cursor: not-allowed;
+    filter: saturate(0.65);
+}
+
+/* ===== PREMIUM COSMIC SPIN BACKGROUND ===== */
+
+#spin-page {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    box-sizing: border-box;
+
+    background:
+        radial-gradient(
+            ellipse at 15% 20%,
+            rgba(0, 190, 255, 0.22),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 85% 30%,
+            rgba(145, 35, 255, 0.25),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 50% 85%,
+            rgba(65, 20, 150, 0.22),
+            transparent 48%
+        ),
+        linear-gradient(
+            145deg,
+            #08051b 0%,
+            #100629 48%,
+            #030817 100%
+        );
+}
+
+#spin-page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(#ffffff 1px, transparent 1.5px),
+        radial-gradient(#75eaff 1px, transparent 1.5px),
+        radial-gradient(#c18aff 1px, transparent 1.5px);
+
+    background-size:
+        83px 91px,
+        137px 149px,
+        193px 181px;
+
+    background-position:
+        0 0,
+        35px 55px,
+        90px 25px;
+
+    opacity: 0.65;
+}
+
+/* COSMIC SPIN DESCRIPTION */
+
+#spin-page #spin-desc {
+    color: #ffe6a3 !important;
+    font-size: 13px !important;
+    font-style: italic !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.4px;
+
+    margin-bottom: 48px !important;
+
+    text-shadow:
+        0 0 5px rgba(255, 220, 130, 0.9),
+        0 0 12px rgba(160, 70, 255, 0.8),
+        0 0 22px rgba(0, 220, 255, 0.55);
+}
