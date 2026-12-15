@@ -2403,16 +2403,9 @@ function createCosmicPrizeScene() {
         // Five equally spaced bubbles around the moon.
         // Original reward order is preserved for server indexes.
 
-        const orbitRadius = 2.2;
+       const orbitRadius = 1.85;
 
-        const prizeAngles = [
-            90,
-            18,
-            -54,
-            -126,
-            162
-        ];
-
+       const prizeAngles = [ 72,0,-72,-144,144];
         const prizes = [
             {
                 text: '5',
@@ -2655,6 +2648,36 @@ function createCosmicPrizeScene() {
 
             innerRim.position.z = 0.12;
             orbGroup.add(innerRim);
+            // PRIZE NUMBER
+
+            const textTexture = createPrizeTextTexture(
+                prize.text,
+                prize.color
+            );
+
+            const textSprite = new THREE.Sprite(
+                new THREE.SpriteMaterial({
+                    map: textTexture,
+                    transparent: true,
+                    depthWrite: false,
+                    depthTest: false
+                })
+            );
+
+            textSprite.scale.set(
+                index === 4 ? 0.52 : 0.46,
+                0.25,
+                1
+            );
+
+            textSprite.position.set(
+                0,
+                0,
+                0.23
+            );
+
+            textSprite.renderOrder = 10;
+            orbGroup.add(textSprite);
 
             prizeObjects.push({
                 group: orbGroup,
