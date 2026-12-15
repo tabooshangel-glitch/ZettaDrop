@@ -253,10 +253,6 @@
         <canvas id="cosmic-ufo-canvas"></canvas>
     </div>
 
-    <div class="cosmic-spin-heading">
-        Spin the cosmic wheel
-    </div>
-
 </div>
 
 <div id="spin-timer-display"
@@ -265,22 +261,26 @@
     ⏳ Cooldown Active
 </div>
 
-            <button
-                id="spin-launch-btn"
-                class="cosmic-portal-button"
-                type="button"
-                aria-label="Spin Planet Wheel"
-                onclick="startCosmicSpin()"
-            >
-                <canvas
-                    id="cosmic-portal-canvas"
-                    aria-hidden="true"
-                ></canvas>
+<button
+    id="spin-launch-btn"
+    class="cosmic-crystal-button"
+    type="button"
+    aria-label="Spin Now"
+    onclick="startCosmicSpin()"
+>
+    <canvas
+        id="cosmic-portal-canvas"
+        aria-hidden="true"
+        style="display:none;"
+    ></canvas>
 
-                <span class="cosmic-portal-label">
-                    SPIN NOW
-                </span>
-            </button>
+    <span class="cosmic-crystal-label">
+        SPIN NOW
+    </span>
+
+    <span class="crystal-spark crystal-spark-left"></span>
+    <span class="crystal-spark crystal-spark-right"></span>
+</button>
         </div>
     </div>
 
@@ -1572,11 +1572,12 @@ async function verifyChannel(type) {
 let spinCooldownInterval = null;
 let spinRemainingSeconds = 0;
 
+
 function updateSpinButton() {
     const btn = document.getElementById('spin-launch-btn');
     if (!btn) return;
 
-    const label = btn.querySelector('.capsule-label');
+    const label = btn.querySelector('.cosmic-crystal-label');
     if (!label) return;
 
     if (spinRemainingSeconds > 0) {
@@ -1597,10 +1598,11 @@ function updateSpinButton() {
     } else {
         btn.classList.remove('disabled-btn');
         label.innerText = currentLang === 'en'
-            ? "Spin Planet Wheel"
-            : "لفّ عجلة الكوكب";
+        ? 'SPIN NOW'
+        : 'لفّ عجلة القمر' ;
     }
 }
+
 
 
 // ===== COSMIC SPIN ENERGY EFFECTS =====
@@ -2303,6 +2305,7 @@ if (document.readyState === 'loading') {
 
 
 
+
 function createCosmicPrizeScene() {
 
     const stage = document.getElementById('saturn-planet');
@@ -2335,6 +2338,8 @@ function createCosmicPrizeScene() {
 
         const scene = new THREE.Scene();
 
+        // MATCH THE MOON CAMERA
+
         const camera = new THREE.PerspectiveCamera(
             38,
             aspect,
@@ -2342,7 +2347,7 @@ function createCosmicPrizeScene() {
             100
         );
 
-        camera.position.set(0, 0, 7);
+        camera.position.set(0, 0, 5.4);
         camera.lookAt(0, 0, 0);
 
         const renderer = new THREE.WebGLRenderer({
@@ -2363,12 +2368,12 @@ function createCosmicPrizeScene() {
         // LIGHTING
 
         scene.add(
-            new THREE.AmbientLight(0xffffff, 1.5)
+            new THREE.AmbientLight(0xffffff, 1.7)
         );
 
         const mainLight = new THREE.PointLight(
             0xffffff,
-            3.5,
+            3.2,
             12
         );
 
@@ -2377,67 +2382,88 @@ function createCosmicPrizeScene() {
 
         const cyanLight = new THREE.PointLight(
             0x35eaff,
-            2.5,
+            1.8,
             10
         );
 
-        cyanLight.position.set(-3, 0, 3);
+        cyanLight.position.set(-3, 1, 3);
         scene.add(cyanLight);
 
         const purpleLight = new THREE.PointLight(
             0xa34aff,
-            2.5,
+            1.5,
             10
         );
 
         purpleLight.position.set(3, -2, 3);
         scene.add(purpleLight);
 
-        // PRIZE CONFIGURATION
+        // CIRCULAR PRIZE CONFIGURATION
+
+        // Five equally spaced bubbles around the moon.
+        // Original reward order is preserved for server indexes.
+
+        const orbitRadius = 1.28;
+
+        const prizeAngles = [
+            90,
+            18,
+            -54,
+            -126,
+            162
+        ];
 
         const prizes = [
             {
-                text: '5 Pts',
+                text: '5',
                 color: 0x42eaff,
-                position: [-1.18, 0.92, 0.25],
                 phase: 0
             },
             {
-                text: '10 Pts',
+                text: '10',
                 color: 0x42ffd2,
-                position: [1.18, 0.92, 0.15],
                 phase: 1.2
             },
             {
-                text: '15 Pts',
+                text: '15',
                 color: 0xff55dc,
-                position: [-1.22, -0.82, 0.2],
                 phase: 2.1
             },
             {
-                text: '50 Pts',
+                text: '50',
                 color: 0x9c65ff,
-                position: [1.22, -0.82, 0.3],
                 phase: 3.2
             },
             {
-                text: '100 Pts',
+                text: '100',
                 color: 0xffc84a,
-                position: [0, -1.28, 0.25],
                 phase: 4.3
             }
         ];
 
+        prizes.forEach((prize, index) => {
+
+            const angle =
+                prizeAngles[index] * Math.PI / 180;
+
+            prize.position = [
+                Math.cos(angle) * orbitRadius,
+                Math.sin(angle) * orbitRadius,
+                1.25
+            ];
+
+        });
+
         const prizeObjects = [];
 
-        // NEON TEXT TEXTURE
+        // LARGE, CLEAR PRIZE TEXT
 
         function createPrizeTextTexture(text, color) {
 
             const textCanvas = document.createElement('canvas');
 
-            textCanvas.width = 512;
-            textCanvas.height = 256;
+            textCanvas.width = 1024;
+            textCanvas.height = 512;
 
             const context = textCanvas.getContext('2d');
 
@@ -2451,42 +2477,42 @@ function createCosmicPrizeScene() {
             context.textAlign = 'center';
             context.textBaseline = 'middle';
 
-            context.font = 'italic 900 104px Arial';
+            context.font = 'italic 900 150px Arial';
 
-            context.shadowColor = '#' +
-                color.toString(16).padStart(6, '0');
+            const colorHex =
+                '#' + color.toString(16).padStart(6, '0');
 
-            context.shadowBlur = 24;
+            context.shadowColor = colorHex;
+            context.shadowBlur = 32;
 
             context.fillStyle = '#ffffff';
 
             context.fillText(
                 text,
-                256,
-                128
+                512,
+                256
             );
 
-            context.shadowBlur = 10;
-
-            context.strokeStyle = '#' +
-                color.toString(16).padStart(6, '0');
-
-            context.lineWidth = 5;
+            context.shadowBlur = 12;
+            context.strokeStyle = colorHex;
+            context.lineWidth = 6;
 
             context.strokeText(
                 text,
-                256,
-                128
+                512,
+                256
             );
 
-            const texture = new THREE.CanvasTexture(textCanvas);
+            const texture = new THREE.CanvasTexture(
+                textCanvas
+            );
 
             texture.encoding = THREE.sRGBEncoding;
 
             return texture;
         }
 
-        // CREATE GLASS PRIZE ORBS
+        // CREATE LARGER LUXURY GLASS PRIZE ORBS
 
         prizes.forEach((prize, index) => {
 
@@ -2500,67 +2526,110 @@ function createCosmicPrizeScene() {
 
             scene.add(orbGroup);
 
-            // GLASS SPHERE
+            // OUTER GLASS SPHERE
 
             const glass = new THREE.Mesh(
                 new THREE.SphereGeometry(
-                    0.235,
-                    64,
-                    64
+                    0.32,
+                    72,
+                    72
                 ),
                 new THREE.MeshPhysicalMaterial({
                     color: prize.color,
-                    metalness: 0.08,
-                    roughness: 0.08,
-                    transmission: 0.82,
-                    thickness: 0.9,
-                    ior: 1.35,
+                    metalness: 0.04,
+                    roughness: 0.07,
+                    transmission: 0.72,
+                    thickness: 1.1,
+                    ior: 1.38,
                     clearcoat: 1,
-                    clearcoatRoughness: 0.04,
+                    clearcoatRoughness: 0.025,
                     transparent: true,
-                    opacity: 0.95
+                    opacity: 0.96
                 })
             );
 
             orbGroup.add(glass);
 
-            // INNER COLORED DEPTH
+            // INNER COLORED CRYSTAL GLOW
 
             const innerGlow = new THREE.Mesh(
                 new THREE.SphereGeometry(
-                    0.19,
+                    0.255,
+                    56,
+                    56
+                ),
+                new THREE.MeshBasicMaterial({
+                    color: prize.color,
+                    transparent: true,
+                    opacity: 0.19,
+                    depthWrite: false
+                })
+            );
+
+            orbGroup.add(innerGlow);
+
+            // SOFT OUTER LIGHT
+
+            const outerGlow = new THREE.Mesh(
+                new THREE.SphereGeometry(
+                    0.35,
                     48,
                     48
                 ),
                 new THREE.MeshBasicMaterial({
                     color: prize.color,
                     transparent: true,
-                    opacity: 0.16
+                    opacity: 0.075,
+                    side: THREE.BackSide,
+                    depthWrite: false
                 })
             );
 
-            orbGroup.add(innerGlow);
+            outerGlow.renderOrder = 2;
+            orbGroup.add(outerGlow);
 
-            // NEON GLASS RIM
+            // CRYSTAL RIM
 
             const rim = new THREE.Mesh(
                 new THREE.TorusGeometry(
-                    0.225,
-                    0.009,
-                    12,
-                    96
+                    0.305,
+                    0.012,
+                    16,
+                    120
                 ),
                 new THREE.MeshBasicMaterial({
                     color: prize.color,
                     transparent: true,
-                    opacity: 0.85
+                    opacity: 0.95,
+                    depthWrite: false
                 })
             );
 
-            rim.rotation.x = 0.25;
+            rim.rotation.x = 0.12;
+            rim.renderOrder = 3;
             orbGroup.add(rim);
 
-            // TEXT
+            // SECOND INNER REFLECTION RIM
+
+            const innerRim = new THREE.Mesh(
+                new THREE.TorusGeometry(
+                    0.275,
+                    0.004,
+                    10,
+                    100
+                ),
+                new THREE.MeshBasicMaterial({
+                    color: 0xffffff,
+                    transparent: true,
+                    opacity: 0.55,
+                    depthWrite: false
+                })
+            );
+
+            innerRim.renderOrder = 4;
+            orbGroup.add(innerRim);
+
+            // LARGE PRIZE LABEL
 
             const textTexture = createPrizeTextTexture(
                 prize.text,
@@ -2570,46 +2639,86 @@ function createCosmicPrizeScene() {
             const textMaterial = new THREE.SpriteMaterial({
                 map: textTexture,
                 transparent: true,
-                depthTest: false
+                depthTest: false,
+                depthWrite: false
             });
 
             const textSprite = new THREE.Sprite(textMaterial);
 
             textSprite.scale.set(
-                index === 4 ? 0.72 : 0.62,
-                0.31,
+                index === 4 ? 0.91 : 0.79,
+                0.43,
                 1
             );
 
-            textSprite.position.z = 0.29;
-            textSprite.renderOrder = 10;
+            textSprite.position.set(
+                0,
+                0,
+                0.38
+            );
+
+            textSprite.renderOrder = 20;
 
             orbGroup.add(textSprite);
 
-            // SMALL GLASS HIGHLIGHT
+            // TOP GLASS REFLECTION
 
             const highlight = new THREE.Mesh(
                 new THREE.SphereGeometry(
-                    0.045,
-                    24,
-                    24
+                    0.052,
+                    32,
+                    32
                 ),
                 new THREE.MeshBasicMaterial({
                     color: 0xffffff,
                     transparent: true,
-                    opacity: 0.85
+                    opacity: 0.95,
+                    depthWrite: false
                 })
             );
 
-            highlight.position.set(-0.085, 0.12, 0.17);
+            highlight.position.set(
+                -0.105,
+                0.17,
+                0.22
+            );
 
+            highlight.renderOrder = 5;
             orbGroup.add(highlight);
+
+            // SECONDARY SMALL REFLECTION
+
+            const smallHighlight = new THREE.Mesh(
+                new THREE.SphereGeometry(
+                    0.018,
+                    16,
+                    16
+                ),
+                new THREE.MeshBasicMaterial({
+                    color: 0xffffff,
+                    transparent: true,
+                    opacity: 0.8,
+                    depthWrite: false
+                })
+            );
+
+            smallHighlight.position.set(
+                0.13,
+                -0.13,
+                0.24
+            );
+
+            smallHighlight.renderOrder = 5;
+            orbGroup.add(smallHighlight);
 
             prizeObjects.push({
                 group: orbGroup,
                 rim: rim,
+                innerRim: innerRim,
                 phase: prize.phase,
+                baseX: prize.position[0],
                 baseY: prize.position[1],
+                baseZ: prize.position[2],
                 index: index
             });
 
@@ -2628,22 +2737,29 @@ function createCosmicPrizeScene() {
 
             prizeObjects.forEach((item) => {
 
-                const phase = time * 1.15 + item.phase;
+                const phase =
+                    time * 1.05 + item.phase;
+
+                // PRESERVE THE CIRCULAR ARRANGEMENT
+
+                item.group.position.x = item.baseX;
 
                 item.group.position.y =
-                    item.baseY + Math.sin(phase) * 0.075;
+                    item.baseY + Math.sin(phase) * 0.025;
 
-                item.group.position.x +=
-                    Math.sin(phase * 0.45) * 0.00035;
+                item.group.position.z = item.baseZ;
 
                 item.group.rotation.y =
-                    Math.sin(phase * 0.7) * 0.12;
+                    Math.sin(phase * 0.7) * 0.08;
 
                 item.group.rotation.x =
-                    Math.cos(phase * 0.6) * 0.09;
+                    Math.cos(phase * 0.6) * 0.055;
 
                 item.rim.rotation.z =
-                    time * 0.22 + item.phase;
+                    time * 0.16 + item.phase;
+
+                item.innerRim.rotation.z =
+                    -time * 0.12 + item.phase;
 
             });
 
@@ -2688,7 +2804,7 @@ function createCosmicPrizeScene() {
 
         animateCosmicPrizes();
 
-        console.log('3D cosmic prize orbs initialized.');
+        console.log('3D circular cosmic prize orbs initialized.');
 
     } catch (error) {
 
@@ -2699,6 +2815,7 @@ function createCosmicPrizeScene() {
 
     }
 }
+
 
 
 // INITIALIZE COSMIC PRIZES
@@ -2719,6 +2836,7 @@ if (document.readyState === 'loading') {
 
 
 
+
 function createCosmicSaturnScene() {
 
     const stage = document.getElementById(
@@ -2730,7 +2848,7 @@ function createCosmicSaturnScene() {
     );
 
     if (!stage || !canvas || !window.THREE) {
-        console.warn('Cosmic Saturn: Three.js or canvas unavailable.');
+        console.warn('Cosmic Moon: Three.js or canvas unavailable.');
         return;
     }
 
@@ -2752,7 +2870,7 @@ function createCosmicSaturnScene() {
             100
         );
 
-        cosmicSaturnCamera.position.set(0, 0, 6.5);
+        cosmicSaturnCamera.position.set(0, 0, 5.4);
         cosmicSaturnCamera.lookAt(0, 0, 0);
 
         cosmicSaturnRenderer = new THREE.WebGLRenderer({
@@ -2773,266 +2891,346 @@ function createCosmicSaturnScene() {
 
         cosmicSaturnRenderer.setClearColor(0x000000, 0);
 
-        // LIGHTING
+        // MOON LIGHTING
 
         cosmicSaturnScene.add(
-            new THREE.AmbientLight(0x9b83d9, 1.1)
+            new THREE.AmbientLight(0xffffff, 1.25)
         );
 
-        const cyanLight = new THREE.DirectionalLight(
-            0x8beaff,
-            2.2
+        const moonMainLight = new THREE.DirectionalLight(
+            0xffffff,
+            2.4
         );
 
-        cyanLight.position.set(-4, 5, 6);
-        cosmicSaturnScene.add(cyanLight);
+        moonMainLight.position.set(-4, 5, 7);
+        cosmicSaturnScene.add(moonMainLight);
 
-        const pinkLight = new THREE.PointLight(
-            0xff55d9,
-            1.8,
-            12
-        );
-
-        pinkLight.position.set(4, -2, 3);
-        cosmicSaturnScene.add(pinkLight);
-
-        const violetLight = new THREE.PointLight(
-            0x783bff,
+        const moonSilverLight = new THREE.PointLight(
+            0xc8eaff,
             1.5,
             12
         );
 
-        violetLight.position.set(-3, -3, -2);
-        cosmicSaturnScene.add(violetLight);
+        moonSilverLight.position.set(4, 1, 3);
+        cosmicSaturnScene.add(moonSilverLight);
 
-        // PLANET ASSEMBLY
+        const moonVioletLight = new THREE.PointLight(
+            0x947cff,
+            0.45,
+            12
+        );
+
+        moonVioletLight.position.set(-3, -3, -2);
+        cosmicSaturnScene.add(moonVioletLight);
+
+        // MOON ASSEMBLY
 
         cosmicSaturnPlanet = new THREE.Group();
         cosmicSaturnScene.add(cosmicSaturnPlanet);
 
+        // PROCEDURAL LUNAR SURFACE TEXTURE
 
-        // RING GROUP
+        function createCosmicMoonTexture() {
 
-        const ringGroup = new THREE.Group();
+            const textureCanvas = document.createElement('canvas');
 
-        ringGroup.rotation.x = 1.16;
-        ringGroup.rotation.z = -0.22;
+            textureCanvas.width = 2048;
+            textureCanvas.height = 1024;
 
-        cosmicSaturnPlanet.add(ringGroup);
+            const ctx = textureCanvas.getContext('2d');
 
-        // SATURN RING LAYERS
+            const image = ctx.createImageData(
+                textureCanvas.width,
+                textureCanvas.height
+            );
 
-        const ringLayers = [
-            {
-                inner: 1.13,
-                outer: 1.34,
-                color: 0x9d63ff,
-                opacity: 0.92
-            },
-            {
-                inner: 1.35,
-                outer: 1.53,
-                color: 0x54eaff,
-                opacity: 0.88
-            },
-            {
-                inner: 1.54,
-                outer: 1.72,
-                color: 0xd879ff,
-                opacity: 0.91
-            },
-            {
-                inner: 1.73,
-                outer: 1.88,
-                color: 0x8b5cff,
-                opacity: 0.95
+            // WHITE PEARL BASE WITH SUBTLE SURFACE NOISE
+
+            for (
+                let i = 0;
+                i < image.data.length;
+                i += 4
+            ) {
+
+                const noise = Math.random() * 13 - 6;
+
+                image.data[i] = 239 + noise;
+                image.data[i + 1] = 240 + noise;
+                image.data[i + 2] = 237 + noise;
+                image.data[i + 3] = 255;
+
             }
-        ];
 
-        ringLayers.forEach(layer => {
+            ctx.putImageData(image, 0, 0);
 
-            const material = new THREE.MeshStandardMaterial({
-                color: layer.color,
-                metalness: 0.78,
-                roughness: 0.32,
-                side: THREE.DoubleSide,
-                transparent: true,
-                opacity: layer.opacity,
-                depthTest: true,
-                depthWrite: false
-            });
+            // SOFT LUNAR TERRAIN
 
-            // BACK HALF OF THE RING
+            for (let i = 0; i < 180; i++) {
 
-            const backGeometry = new THREE.RingGeometry(
-                layer.inner,
-                layer.outer,
-                192,
-                1,
-                Math.PI,
-                Math.PI
+                const x = Math.random() * 2048;
+                const y = Math.random() * 1024;
+
+                const radius = 12 + Math.random() * 95;
+
+                const gradient = ctx.createRadialGradient(
+                    x,
+                    y,
+                    0,
+                    x,
+                    y,
+                    radius
+                );
+
+                gradient.addColorStop(
+                    0,
+                    'rgba(255,255,255,0.16)'
+                );
+
+                gradient.addColorStop(
+                    0.65,
+                    'rgba(205,207,207,0.08)'
+                );
+
+                gradient.addColorStop(
+                    1,
+                    'rgba(255,255,255,0)'
+                );
+
+                ctx.fillStyle = gradient;
+
+                ctx.beginPath();
+
+                ctx.arc(
+                    x,
+                    y,
+                    radius,
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.fill();
+
+            }
+
+            // LUNAR CRATERS
+
+            for (let i = 0; i < 240; i++) {
+
+                const x = Math.random() * 2048;
+                const y = Math.random() * 1024;
+
+                const radius = 5 + Math.random() * 42;
+
+                const craterGradient = ctx.createRadialGradient(
+                    x - radius * 0.22,
+                    y - radius * 0.25,
+                    radius * 0.08,
+                    x,
+                    y,
+                    radius
+                );
+
+                craterGradient.addColorStop(
+                    0,
+                    'rgba(255,255,255,0.95)'
+                );
+
+                craterGradient.addColorStop(
+                    0.48,
+                    'rgba(232,233,231,0.85)'
+                );
+
+                craterGradient.addColorStop(
+                    0.76,
+                    'rgba(190,193,195,0.65)'
+                );
+
+                craterGradient.addColorStop(
+                    0.91,
+                    'rgba(255,255,255,0.95)'
+                );
+
+                craterGradient.addColorStop(
+                    1,
+                    'rgba(215,217,216,0.25)'
+                );
+
+                ctx.fillStyle = craterGradient;
+
+                ctx.beginPath();
+
+                ctx.ellipse(
+                    x,
+                    y,
+                    radius,
+                    radius * (0.72 + Math.random() * 0.28),
+                    Math.random() * Math.PI,
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.fill();
+
+                // CRATER INNER SHADOW
+
+                ctx.strokeStyle =
+                    'rgba(145,150,153,0.23)';
+
+                ctx.lineWidth = Math.max(
+                    1,
+                    radius * 0.07
+                );
+
+                ctx.beginPath();
+
+                ctx.arc(
+                    x,
+                    y,
+                    radius * 0.68,
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.stroke();
+
+                // BRIGHT CRATER EDGE
+
+                ctx.strokeStyle =
+                    'rgba(255,255,255,0.65)';
+
+                ctx.lineWidth = Math.max(
+                    1,
+                    radius * 0.055
+                );
+
+                ctx.beginPath();
+
+                ctx.arc(
+                    x - radius * 0.08,
+                    y - radius * 0.08,
+                    radius * 0.84,
+                    Math.PI * 1.05,
+                    Math.PI * 1.85
+                );
+
+                ctx.stroke();
+
+            }
+
+            // SMALL LUNAR DETAILS
+
+            for (let i = 0; i < 1800; i++) {
+
+                const x = Math.random() * 2048;
+                const y = Math.random() * 1024;
+
+                const radius = 0.5 + Math.random() * 2;
+
+                ctx.fillStyle =
+                    Math.random() > 0.5
+                        ? 'rgba(255,255,255,0.55)'
+                        : 'rgba(155,160,162,0.20)';
+
+                ctx.beginPath();
+
+                ctx.arc(
+                    x,
+                    y,
+                    radius,
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.fill();
+
+            }
+
+            const texture = new THREE.CanvasTexture(
+                textureCanvas
             );
 
-            const backRing = new THREE.Mesh(
-                backGeometry,
-                material
-            );
+            texture.encoding = THREE.sRGBEncoding;
+            texture.anisotropy =
+                cosmicSaturnRenderer.capabilities.getMaxAnisotropy();
 
-            backRing.renderOrder = 1;
-            ringGroup.add(backRing);
+            return texture;
 
-            // FRONT HALF OF THE RING
+        }
 
-            const frontGeometry = new THREE.RingGeometry(
-                layer.inner,
-                layer.outer,
-                192,
-                1,
-                0,
-                Math.PI
-            );
+        // MOON SPHERE
 
-            const frontRing = new THREE.Mesh(
-                frontGeometry,
-                material
-            );
+        const moonTexture = createCosmicMoonTexture();
 
-            frontRing.renderOrder = 3;
-            ringGroup.add(frontRing);
+        const moonGeometry = new THREE.SphereGeometry(
+            1.62,
+            128,
+            128
+        );
 
+        const moonMaterial = new THREE.MeshStandardMaterial({
+            map: moonTexture,
+            color: 0xffffff,
+            metalness: 0.015,
+            roughness: 0.96
         });
 
-        // OUTER RING HIGHLIGHT
+        const moonSphere = new THREE.Mesh(
+            moonGeometry,
+            moonMaterial
+        );
 
-        const outerRingMaterial = new THREE.MeshBasicMaterial({
-            color: 0x65eaff,
-            depthTest: true,
-            depthWrite: false
-        });
+        moonSphere.renderOrder = 2;
+        cosmicSaturnPlanet.add(moonSphere);
 
-        // OUTER BACK HALF
+        // SUBTLE WHITE ATMOSPHERE
 
-        const outerBackRing = new THREE.Mesh(
-            new THREE.TorusGeometry(
-                1.88,
-                0.018,
-                8,
+        const moonAtmosphere = new THREE.Mesh(
+            new THREE.SphereGeometry(
+                1.69,
                 96,
-                Math.PI
+                96
             ),
-            outerRingMaterial
-        );
-
-        outerBackRing.renderOrder = 1;
-        ringGroup.add(outerBackRing);
-
-        // OUTER FRONT HALF
-
-        const outerFrontRing = new THREE.Mesh(
-            new THREE.TorusGeometry(
-                1.88,
-                0.018,
-                8,
-                96,
-                Math.PI
-            ),
-            outerRingMaterial
-        );
-
-        outerFrontRing.rotation.z = Math.PI;
-        outerFrontRing.renderOrder = 3;
-        ringGroup.add(outerFrontRing);
-
-        // INNER RING HIGHLIGHT
-
-        const innerRingMaterial = new THREE.MeshBasicMaterial({
-            color: 0xe7a0ff,
-            depthTest: true,
-            depthWrite: false
-        });
-
-        // INNER BACK HALF
-
-        const innerBackRing = new THREE.Mesh(
-            new THREE.TorusGeometry(
-                1.34,
-                0.012,
-                8,
-                96,
-                Math.PI
-            ),
-            innerRingMaterial
-        );
-
-        innerBackRing.renderOrder = 1;
-        ringGroup.add(innerBackRing);
-
-        // INNER FRONT HALF
-
-        const innerFrontRing = new THREE.Mesh(
-            new THREE.TorusGeometry(
-                1.34,
-                0.012,
-                8,
-                96,
-                Math.PI
-            ),
-            innerRingMaterial
-        );
-
-        innerFrontRing.rotation.z = Math.PI;
-        innerFrontRing.renderOrder = 3;
-        ringGroup.add(innerFrontRing);
-
-        // SATURN SPHERE
-
-        const saturnTexture = createCosmicSaturnTexture();
-
-        const planetGeometry = new THREE.SphereGeometry(
-            1.08,
-            96,
-            96
-        );
-
-        const planetMaterial = new THREE.MeshStandardMaterial({
-            map: saturnTexture,
-            metalness: 0.28,
-            roughness: 0.58
-        });
-
-        const planetSphere = new THREE.Mesh(
-            planetGeometry,
-            planetMaterial
-        );
-
-        planetSphere.renderOrder = 2;
-        cosmicSaturnPlanet.add(planetSphere);
-
-        // ATMOSPHERE
-
-        const atmosphere = new THREE.Mesh(
-            new THREE.SphereGeometry(1.13, 64, 64),
             new THREE.MeshBasicMaterial({
-                color: 0x9e55ff,
+                color: 0xeaf8ff,
                 transparent: true,
-                opacity: 0.13,
+                opacity: 0.105,
                 side: THREE.BackSide,
                 depthWrite: false
             })
         );
 
-        atmosphere.renderOrder = 3;
-        cosmicSaturnPlanet.add(atmosphere);
+        moonAtmosphere.renderOrder = 3;
+        cosmicSaturnPlanet.add(moonAtmosphere);
+
+        // SOFT CYAN OUTER HALO
+
+        const moonHalo = new THREE.Mesh(
+            new THREE.SphereGeometry(
+                1.78,
+                64,
+                64
+            ),
+            new THREE.MeshBasicMaterial({
+                color: 0x8ceaff,
+                transparent: true,
+                opacity: 0.045,
+                side: THREE.BackSide,
+                depthWrite: false
+            })
+        );
+
+        moonHalo.renderOrder = 4;
+        cosmicSaturnPlanet.add(moonHalo);
 
         // BACKGROUND STARS
 
         const starPositions = [];
 
-        for (let i = 0; i < 100; i++) {
+        for (let i = 0; i < 120; i++) {
 
             starPositions.push(
-                (Math.random() - 0.5) * 5.5,
-                (Math.random() - 0.5) * 5.5,
+                (Math.random() - 0.5) * 6,
+                (Math.random() - 0.5) * 6,
                 -1 - Math.random() * 2
             );
 
@@ -3049,10 +3247,10 @@ function createCosmicSaturnScene() {
         );
 
         const starMaterial = new THREE.PointsMaterial({
-            color: 0xb8eaff,
-            size: 0.025,
+            color: 0xdaf5ff,
+            size: 0.026,
             transparent: true,
-            opacity: 0.8
+            opacity: 0.85
         });
 
         const stars = new THREE.Points(
@@ -3089,7 +3287,7 @@ function createCosmicSaturnScene() {
             resizeCosmicSaturn
         );
 
-        // ANIMATION
+        // MOON ANIMATION
 
         function animateCosmicSaturn() {
 
@@ -3098,7 +3296,7 @@ function createCosmicSaturnScene() {
                     animateCosmicSaturn
                 );
 
-            planetSphere.rotation.y += 0.0015;
+            moonSphere.rotation.y += 0.0007;
 
             cosmicSaturnRenderer.render(
                 cosmicSaturnScene,
@@ -3109,12 +3307,12 @@ function createCosmicSaturnScene() {
 
         animateCosmicSaturn();
 
-        console.log('3D Cosmic Saturn initialized.');
+        console.log('3D Cosmic Moon initialized.');
 
     } catch (error) {
 
         console.error(
-            'Cosmic Saturn initialization failed:',
+            'Cosmic Moon initialization failed:',
             error
         );
 
@@ -3151,6 +3349,7 @@ let cosmicUfoRenderer = null;
 let cosmicUfoCraft = null;
 let cosmicUfoAnimationId = null;
 
+
 function createCosmicUfoScene() {
 
     const canvas = document.getElementById(
@@ -3178,7 +3377,7 @@ function createCosmicUfoScene() {
 
         const height = Math.max(
             container.clientHeight,
-            85
+            130
         );
 
         cosmicUfoScene = new THREE.Scene();
@@ -3268,7 +3467,7 @@ function createCosmicUfoScene() {
 
         cosmicUfoCraft.add(body);
 
-        
+
         // GLASS COCKPIT DOME
 
         const dome = new THREE.Mesh(
@@ -3299,6 +3498,7 @@ function createCosmicUfoScene() {
 
         cosmicUfoCraft.add(dome);
 
+
         // TOP COCKPIT HIGHLIGHT
 
         const cockpitLight = new THREE.Mesh(
@@ -3319,6 +3519,7 @@ function createCosmicUfoScene() {
         );
 
         cosmicUfoCraft.add(cockpitLight);
+
 
         // GLOWING PERIMETER LIGHTS
 
@@ -3357,6 +3558,7 @@ function createCosmicUfoScene() {
             ufoLights.push(light);
         }
 
+
         // CENTRAL ENGINE
 
         const engine = new THREE.Mesh(
@@ -3379,12 +3581,13 @@ function createCosmicUfoScene() {
 
         cosmicUfoCraft.add(engine);
 
-        // ENERGY BEAM
+
+        // EXISTING ENERGY BEAM
 
         const beam = new THREE.Mesh(
             new THREE.ConeGeometry(
-                0.48,
-                1.25,
+                0.38,
+                2.8,
                 32,
                 1,
                 true
@@ -3392,15 +3595,16 @@ function createCosmicUfoScene() {
             new THREE.MeshBasicMaterial({
                 color: 0x32dfff,
                 transparent: true,
-                opacity: 0.16,
+                opacity: 0.13,
                 side: THREE.DoubleSide,
                 depthWrite: false
             })
         );
 
-        beam.position.y = -0.95;
+        beam.position.y = -1.65;
 
         cosmicUfoCraft.add(beam);
+
 
         // ENGINE GLOW
 
@@ -3423,6 +3627,7 @@ function createCosmicUfoScene() {
 
         cosmicUfoCraft.add(engineGlow);
 
+
         // ANIMATION
 
         const clock = new THREE.Clock();
@@ -3443,13 +3648,13 @@ function createCosmicUfoScene() {
                 Math.sin(time * 0.8) * 0.025;
 
             cosmicUfoCraft.position.y =
-                Math.sin(time * 2) * 0.045;
+                0.45 + Math.sin(time * 2) * 0.045;
 
             engineGlow.material.opacity =
                 0.4 + Math.sin(time * 5) * 0.2;
 
             beam.material.opacity =
-                0.12 + Math.sin(time * 4) * 0.06;
+                0.10 + Math.sin(time * 4) * 0.04;
 
             ufoLights.forEach((light, index) => {
 
@@ -3488,7 +3693,7 @@ function createCosmicUfoScene() {
 
             const newHeight = Math.max(
                 container.clientHeight,
-                85
+                130
             );
 
             cosmicUfoCamera.aspect =
@@ -3504,6 +3709,7 @@ function createCosmicUfoScene() {
         }
 
         resizeCosmicUfo();
+
 
         // OBSERVE CONTAINER SIZE CHANGES
 
@@ -3539,6 +3745,7 @@ function createCosmicUfoScene() {
 
     }
 }
+
 
 
 
@@ -4243,6 +4450,7 @@ startSpinCooldown(
 
 
 
+
 async function startCosmicSpin() {
 
     const btn = document.getElementById(
@@ -4271,16 +4479,39 @@ async function startCosmicSpin() {
             ? portalCanvas.__cosmicPortalState
             : null;
 
-    // ACTIVATE THREE.JS PORTAL
-
-    if (portalState) {
-        portalState.activate();
-    }
-
-    btn.setAttribute('aria-busy', 'true');
-    btn.classList.add('disabled-btn');
-
     try {
+
+        // INITIALIZE AUDIO
+
+        try {
+            const AudioContextClass =
+                window.AudioContext || window.webkitAudioContext;
+
+            if (AudioContextClass && !cosmicSpinAudioContext) {
+                cosmicSpinAudioContext = new AudioContextClass();
+            }
+
+            if (
+                cosmicSpinAudioContext &&
+                cosmicSpinAudioContext.state === 'suspended'
+            ) {
+                await cosmicSpinAudioContext.resume();
+            }
+        } catch (audioError) {
+            console.warn(
+                'Cosmic audio initialization failed:',
+                audioError
+            );
+        }
+
+        // ACTIVATE THREE.JS PORTAL
+
+        if (portalState) {
+            portalState.activate();
+        }
+
+        btn.setAttribute('aria-busy', 'true');
+        btn.classList.add('disabled-btn');
 
         const response = await fetch(
             `${BACKEND_URL}/api/spin`,
@@ -4344,7 +4575,7 @@ async function startCosmicSpin() {
             result.next_spin_in || 43200
         );
 
-        // RESET PLANET ROTATION
+        // RESET PLANET ROTATION BEFORE SPIN
 
         planet.style.transition = 'none';
         planet.style.transform = 'rotate(0deg)';
@@ -4410,6 +4641,17 @@ async function startCosmicSpin() {
                 : `🎉 مبروك! ربحت ${finalGift} نقطة!`
         );
 
+        // RETURN MOON AND PRIZES TO ORIGINAL POSITION
+
+        planet.style.transition =
+            'transform 900ms ease-out';
+
+        planet.style.transform = 'rotate(0deg)';
+
+        await new Promise(resolve => {
+            setTimeout(resolve, 950);
+        });
+
         await fetchUserData();
 
     } catch (error) {
@@ -4421,11 +4663,20 @@ async function startCosmicSpin() {
             error
         );
 
+        // RESTORE ORIGINAL POSITION AFTER ERROR
+
+        planet.style.transition =
+            'transform 700ms ease-out';
+
+        planet.style.transform = 'rotate(0deg)';
+
         alert(
             'Connection error. Please try again.'
         );
 
     } finally {
+
+        stopCosmicWheelSound();
 
         // RESTORE PORTAL NORMAL SPEED
 
@@ -4437,11 +4688,13 @@ async function startCosmicSpin() {
 
         if (spinRemainingSeconds <= 0) {
             btn.classList.remove('disabled-btn');
+            updateSpinButton();
         }
 
     }
 
 }
+
 
 
 

@@ -4709,169 +4709,27 @@ h2 {
 }
 
 /* ==========================================
-   COSMIC 3D UFO POINTER
+   COSMIC SPIN - UFO POINTER
 ========================================== */
 
 #spin-page #cosmic-ufo-pointer {
     position: absolute;
-    top: -24px;
+    top: -8px;
     left: 50%;
-    width: 100px;
-    height: 76px;
+    width: 115px;
+    height: 130px;
     transform: translateX(-50%);
-    z-index: 20;
+    z-index: 30;
     pointer-events: none;
-    filter: drop-shadow(0 0 12px rgba(0, 220, 255, 0.55));
+    overflow: visible;
 }
 
-/* UFO SHADOW */
-
-#spin-page .ufo-shadow {
-    position: absolute;
-    width: 58px;
-    height: 15px;
-    left: 21px;
-    top: 48px;
-    border-radius: 50%;
-    background: rgba(0, 220, 255, 0.2);
-    filter: blur(9px);
+#spin-page #cosmic-ufo-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: transparent;
 }
-
-/* ENERGY BEAM */
-
-#spin-page .ufo-beam {
-    position: absolute;
-    left: 31px;
-    top: 39px;
-    width: 38px;
-    height: 31px;
-    background: linear-gradient(
-        to bottom,
-        rgba(0, 235, 255, 0.38),
-        rgba(125, 55, 255, 0.12),
-        transparent
-    );
-    clip-path: polygon(25% 0, 75% 0, 100% 100%, 0 100%);
-    filter: blur(3px);
-}
-
-/* GLASS DOME */
-
-#spin-page .ufo-dome {
-    position: absolute;
-    left: 32px;
-    top: 8px;
-    width: 36px;
-    height: 28px;
-    border-radius: 50% 50% 12% 12%;
-    background: linear-gradient(
-        135deg,
-        #d9ffff 0%,
-        #55dfff 25%,
-        #674bdb 65%,
-        #24154f 100%
-    );
-    border: 1px solid rgba(180, 250, 255, 0.9);
-    box-shadow:
-        inset 5px 3px 8px rgba(255, 255, 255, 0.65),
-        0 0 12px rgba(0, 220, 255, 0.65);
-    z-index: 3;
-}
-
-/* METALLIC UFO BODY */
-
-#spin-page .ufo-body {
-    position: absolute;
-    left: 5px;
-    top: 27px;
-    width: 90px;
-    height: 29px;
-    border-radius: 50%;
-    background: linear-gradient(
-        180deg,
-        #e7faff 0%,
-        #8a9dbb 18%,
-        #313c68 48%,
-        #111a3b 75%,
-        #8b4dff 100%
-    );
-    border: 1px solid #8deeff;
-    box-shadow:
-        inset 0 4px 7px rgba(255, 255, 255, 0.65),
-        inset 0 -5px 8px rgba(0, 0, 0, 0.65),
-        0 0 12px rgba(0, 215, 255, 0.65),
-        0 0 22px rgba(145, 60, 255, 0.35);
-    z-index: 4;
-}
-
-/* METALLIC TOP REFLECTION */
-
-#spin-page .ufo-top-highlight {
-    position: absolute;
-    left: 19px;
-    top: 3px;
-    width: 50px;
-    height: 5px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.85);
-    filter: blur(2px);
-}
-
-/* NEON LIGHTS */
-
-#spin-page .ufo-light {
-    position: absolute;
-    top: 16px;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #8fffff;
-    box-shadow:
-        0 0 5px #fff,
-        0 0 10px #00eaff,
-        0 0 15px #00bfff;
-    z-index: 5;
-}
-
-#spin-page .ufo-light-1 {
-    left: 13px;
-}
-
-#spin-page .ufo-light-2 {
-    left: 29px;
-}
-
-#spin-page .ufo-light-3 {
-    left: 45px;
-}
-
-#spin-page .ufo-light-4 {
-    left: 61px;
-}
-
-#spin-page .ufo-light-5 {
-    left: 77px;
-}
-
-/* ENGINE */
-
-#spin-page .ufo-engine {
-    position: absolute;
-    left: 35px;
-    top: 51px;
-    width: 30px;
-    height: 7px;
-    border-radius: 50%;
-    background: #00eaff;
-    box-shadow:
-        0 0 8px #00eaff,
-        0 0 17px #8b4dff;
-    z-index: 2;
-}
-
-/* ==========================================
-   COSMIC 3D ENERGY CAPSULE
-========================================== */
 
 
 /* =================================
@@ -5234,32 +5092,6 @@ h2 {
 }
 
 
-/* =================================
-   PREMIUM UFO POSITION
-================================= */
-
-#spin-page #cosmic-ufo-pointer {
-    position: absolute;
-    width: 140px;
-    height: 105px;
-    top: -82px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 30;
-    pointer-events: none;
-    overflow: visible;
-}
-
-#spin-page #cosmic-ufo-canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-    background: transparent;
-    overflow: visible;
-}
-
-
-
 /* =========================================
    COSMIC SPIN - THREE.JS PORTAL DESIGN
    ========================================= */
@@ -5405,87 +5237,6 @@ h2 {
     }
 }
 
-/* THREE.JS COSMIC PORTAL BUTTON */
-
-#spin-page #spin-launch-btn.cosmic-portal-button {
-    position: relative;
-    isolation: isolate;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 178px;
-    height: 178px;
-    max-width: 55vw;
-    max-height: 55vw;
-
-    margin: 24px auto 12px;
-    padding: 0;
-
-    border: none;
-    outline: none;
-    border-radius: 50%;
-
-    background: transparent;
-    box-shadow: none;
-    overflow: visible;
-
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    appearance: none;
-}
-
-/* THREE.JS CANVAS */
-
-#spin-page #cosmic-portal-canvas {
-    position: absolute;
-    inset: 0;
-
-    display: block;
-    width: 100%;
-    height: 100%;
-
-    z-index: 1;
-    pointer-events: none;
-    background: transparent;
-}
-
-/* PORTAL LABEL */
-
-#spin-page .cosmic-portal-label {
-    position: absolute;
-    z-index: 2;
-
-    left: 50%;
-    bottom: 12px;
-    transform: translateX(-50%);
-
-    color: #ffffff;
-    font-size: 12px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    white-space: nowrap;
-
-    text-shadow:
-        0 0 5px #ffffff,
-        0 0 12px #43eaff,
-        0 0 20px #9d54ff;
-
-    pointer-events: none;
-}
-
-/* PORTAL INTERACTION */
-
-#spin-page #spin-launch-btn.cosmic-portal-button:active {
-    transform: scale(0.96);
-}
-
-#spin-page #spin-launch-btn.cosmic-portal-button.disabled-btn {
-    opacity: 0.55;
-    cursor: not-allowed;
-    filter: saturate(0.65);
-}
 
 /* ===== PREMIUM COSMIC SPIN BACKGROUND ===== */
 
@@ -5559,4 +5310,178 @@ h2 {
         0 0 5px rgba(255, 220, 130, 0.9),
         0 0 12px rgba(160, 70, 255, 0.8),
         0 0 22px rgba(0, 220, 255, 0.55);
+}
+
+
+/* ==========================================
+   PREMIUM COSMIC CRYSTAL SPIN BUTTON
+========================================== */
+
+#spin-page #spin-launch-btn.cosmic-crystal-button {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 245px;
+    height: 76px;
+    max-width: 82vw;
+
+    margin: 24px auto 18px;
+    padding: 0;
+
+    border: 1px solid rgba(160, 245, 255, 0.95);
+    border-radius: 17px;
+
+    background:
+        linear-gradient(
+            125deg,
+            rgba(0, 238, 255, 0.32),
+            rgba(85, 45, 190, 0.72) 48%,
+            rgba(0, 190, 255, 0.38)
+        );
+
+    box-shadow:
+        inset 0 2px 2px rgba(255,255,255,0.8),
+        inset 0 -8px 18px rgba(0,0,0,0.35),
+        0 0 12px rgba(0,220,255,0.65),
+        0 0 30px rgba(130,65,255,0.48);
+
+    overflow: hidden;
+    cursor: pointer;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+        transform 0.2s ease,
+        filter 0.2s ease,
+        opacity 0.2s ease;
+}
+
+/* CRYSTAL FACETS */
+
+#spin-page #spin-launch-btn.cosmic-crystal-button::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    z-index: 0;
+
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 13px;
+
+    background:
+        linear-gradient(
+            115deg,
+            rgba(255,255,255,0.42),
+            transparent 25%,
+            rgba(0,220,255,0.13) 48%,
+            transparent 72%,
+            rgba(255,255,255,0.22)
+        ),
+        linear-gradient(
+            35deg,
+            transparent 35%,
+            rgba(165,100,255,0.35) 50%,
+            transparent 68%
+        );
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        94% 100%,
+        6% 100%
+    );
+
+    pointer-events: none;
+}
+
+/* GLASS REFLECTION */
+
+#spin-page #spin-launch-btn.cosmic-crystal-button::after {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 12%;
+    width: 76%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffffff,
+        #7df5ff,
+        transparent
+    );
+
+    box-shadow: 0 0 12px #6cefff;
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+/* SPIN TEXT */
+
+#spin-page .cosmic-crystal-label {
+    position: relative;
+    z-index: 2;
+
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 1000;
+    letter-spacing: 4px;
+
+    text-shadow:
+        0 0 5px #ffffff,
+        0 0 12px #38eaff,
+        0 0 24px #9d52ff;
+
+    pointer-events: none;
+}
+
+/* CRYSTAL SPARKLES */
+
+#spin-page .crystal-spark {
+    position: absolute;
+    z-index: 2;
+
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 0 5px #ffffff,
+        0 0 12px #42eaff,
+        0 0 20px #a85cff;
+
+    pointer-events: none;
+}
+
+#spin-page .crystal-spark-left {
+    top: 17px;
+    left: 20px;
+}
+
+#spin-page .crystal-spark-right {
+    right: 20px;
+    bottom: 17px;
+}
+
+/* INTERACTION */
+
+#spin-page #spin-launch-btn.cosmic-crystal-button:active {
+    transform: scale(0.96);
+}
+
+/* COOLDOWN */
+
+#spin-page #spin-launch-btn.cosmic-crystal-button.disabled-btn {
+    opacity: 0.48;
+    filter: saturate(0.45) grayscale(0.25);
+    cursor: not-allowed;
+    box-shadow:
+        inset 0 2px 5px rgba(255,255,255,0.2),
+        0 0 8px rgba(80,150,190,0.2);
 }
