@@ -2405,7 +2405,7 @@ function createCosmicPrizeScene() {
 
        const orbitRadius = 1.85;
 
-       const prizeAngles = [ 72,0,-72,-144,144];
+       const prizeAngles = [ 145, 35, -37, -109, -181];
         const prizes = [
             {
                 text: '5',
@@ -2470,7 +2470,7 @@ function createCosmicPrizeScene() {
             context.textAlign = 'center';
             context.textBaseline = 'middle';
 
-            context.font = 'italic 900 150px Arial';
+            context.font = 'italic 900 240px Arial';
 
             const colorHex =
                 '#' + color.toString(16).padStart(6, '0');
@@ -2665,8 +2665,8 @@ function createCosmicPrizeScene() {
             );
 
             textSprite.scale.set(
-                index === 4 ? 0.52 : 0.46,
-                0.25,
+                0.7,
+                0.35,
                 1
             );
 
