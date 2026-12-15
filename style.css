@@ -4714,7 +4714,7 @@ h2 {
 
 #spin-page #cosmic-ufo-pointer {
     position: absolute;
-    top: -38px;
+    top: -48px;
     left: 50%;
     width: 115px;
     height: 130px;
@@ -5128,6 +5128,14 @@ h2 {
     pointer-events: none;
 }
 
+#spin-page #saturn-planet {
+    overflow: visible !important;
+}
+
+#spin-page #saturn-planet .cosmic-prize-labels {
+    overflow: visible !important;
+}
+
 #spin-page #saturn-planet .cosmic-prize {
     position: absolute;
     width: clamp(47px, 12vw, 64px);
@@ -5219,7 +5227,7 @@ h2 {
     --orb-color: rgba(255,200,74,0.98);
     --orb-color-soft: rgba(255,200,74,0.25);
 
-    bottom: -5%;
+    bottom: 3%;
     left: 50%;
     transform: translateX(-50%);
     animation-delay: -2.9s;

@@ -2440,8 +2440,12 @@ function createCosmicPrizeScene() {
                 prizeAngles[index] * Math.PI / 180;
 
             prize.position = [
-                Math.cos(angle) * orbitRadius,
-                Math.sin(angle) * orbitRadius,
+                Math.cos(angle) * orbitRadius +
+                    (index === 4 ? 0.18 : 0),
+
+                Math.sin(angle) * orbitRadius -
+                    (index === 4 ? 0.20 : 0),
+
                 1.25
             ];
 
