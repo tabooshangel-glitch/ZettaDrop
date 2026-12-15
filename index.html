@@ -2347,7 +2347,7 @@ function createCosmicPrizeScene() {
             100
         );
 
-        camera.position.set(0, 0, 5.4);
+        camera.position.set(0, 0, 7.2);
         camera.lookAt(0, 0, 0);
 
         const renderer = new THREE.WebGLRenderer({
@@ -2403,7 +2403,7 @@ function createCosmicPrizeScene() {
         // Five equally spaced bubbles around the moon.
         // Original reward order is preserved for server indexes.
 
-        const orbitRadius = 1.28;
+        const orbitRadius = 2.2;
 
         const prizeAngles = [
             90,
@@ -2530,7 +2530,7 @@ function createCosmicPrizeScene() {
 
             const glass = new THREE.Mesh(
                 new THREE.SphereGeometry(
-                    0.32,
+                    0.20,
                     72,
                     72
                 ),
@@ -2554,7 +2554,7 @@ function createCosmicPrizeScene() {
 
             const innerGlow = new THREE.Mesh(
                 new THREE.SphereGeometry(
-                    0.255,
+                    0.16,
                     56,
                     56
                 ),
@@ -2568,98 +2568,6 @@ function createCosmicPrizeScene() {
 
             orbGroup.add(innerGlow);
 
-            // SOFT OUTER LIGHT
-
-            const outerGlow = new THREE.Mesh(
-                new THREE.SphereGeometry(
-                    0.35,
-                    48,
-                    48
-                ),
-                new THREE.MeshBasicMaterial({
-                    color: prize.color,
-                    transparent: true,
-                    opacity: 0.075,
-                    side: THREE.BackSide,
-                    depthWrite: false
-                })
-            );
-
-            outerGlow.renderOrder = 2;
-            orbGroup.add(outerGlow);
-
-            // CRYSTAL RIM
-
-            const rim = new THREE.Mesh(
-                new THREE.TorusGeometry(
-                    0.305,
-                    0.012,
-                    16,
-                    120
-                ),
-                new THREE.MeshBasicMaterial({
-                    color: prize.color,
-                    transparent: true,
-                    opacity: 0.95,
-                    depthWrite: false
-                })
-            );
-
-            rim.rotation.x = 0.12;
-            rim.renderOrder = 3;
-            orbGroup.add(rim);
-
-            // SECOND INNER REFLECTION RIM
-
-            const innerRim = new THREE.Mesh(
-                new THREE.TorusGeometry(
-                    0.275,
-                    0.004,
-                    10,
-                    100
-                ),
-                new THREE.MeshBasicMaterial({
-                    color: 0xffffff,
-                    transparent: true,
-                    opacity: 0.55,
-                    depthWrite: false
-                })
-            );
-
-            innerRim.renderOrder = 4;
-            orbGroup.add(innerRim);
-
-            // LARGE PRIZE LABEL
-
-            const textTexture = createPrizeTextTexture(
-                prize.text,
-                prize.color
-            );
-
-            const textMaterial = new THREE.SpriteMaterial({
-                map: textTexture,
-                transparent: true,
-                depthTest: false,
-                depthWrite: false
-            });
-
-            const textSprite = new THREE.Sprite(textMaterial);
-
-            textSprite.scale.set(
-                index === 4 ? 0.91 : 0.79,
-                0.43,
-                1
-            );
-
-            textSprite.position.set(
-                0,
-                0,
-                0.38
-            );
-
-            textSprite.renderOrder = 20;
-
-            orbGroup.add(textSprite);
 
             // TOP GLASS REFLECTION
 
@@ -2870,7 +2778,7 @@ function createCosmicSaturnScene() {
             100
         );
 
-        cosmicSaturnCamera.position.set(0, 0, 5.4);
+        cosmicSaturnCamera.position.set(0, 0, 6.8);
         cosmicSaturnCamera.lookAt(0, 0, 0);
 
         cosmicSaturnRenderer = new THREE.WebGLRenderer({
@@ -2894,12 +2802,12 @@ function createCosmicSaturnScene() {
         // MOON LIGHTING
 
         cosmicSaturnScene.add(
-            new THREE.AmbientLight(0xffffff, 1.25)
+            new THREE.AmbientLight(0xffffff, 0.45)
         );
 
         const moonMainLight = new THREE.DirectionalLight(
             0xffffff,
-            2.4
+            1.1
         );
 
         moonMainLight.position.set(-4, 5, 7);
@@ -2907,7 +2815,7 @@ function createCosmicSaturnScene() {
 
         const moonSilverLight = new THREE.PointLight(
             0xc8eaff,
-            1.5,
+            0.45,
             12
         );
 
@@ -2916,7 +2824,7 @@ function createCosmicSaturnScene() {
 
         const moonVioletLight = new THREE.PointLight(
             0x947cff,
-            0.45,
+            0.18,
             12
         );
 
@@ -2954,9 +2862,9 @@ function createCosmicSaturnScene() {
 
                 const noise = Math.random() * 13 - 6;
 
-                image.data[i] = 239 + noise;
-                image.data[i + 1] = 240 + noise;
-                image.data[i + 2] = 237 + noise;
+                image.data[i] = 205 + noise;
+                image.data[i + 1] = 210 + noise;
+                image.data[i + 2] = 216 + noise;
                 image.data[i + 3] = 255;
 
             }
@@ -3350,6 +3258,7 @@ let cosmicUfoCraft = null;
 let cosmicUfoAnimationId = null;
 
 
+
 function createCosmicUfoScene() {
 
     const canvas = document.getElementById(
@@ -3587,7 +3496,7 @@ function createCosmicUfoScene() {
         const beam = new THREE.Mesh(
             new THREE.ConeGeometry(
                 0.38,
-                2.8,
+                2.3,
                 32,
                 1,
                 true
@@ -3601,7 +3510,7 @@ function createCosmicUfoScene() {
             })
         );
 
-        beam.position.y = -1.65;
+        beam.position.y = -1.4;
 
         cosmicUfoCraft.add(beam);
 
@@ -3745,7 +3654,6 @@ function createCosmicUfoScene() {
 
     }
 }
-
 
 
 
