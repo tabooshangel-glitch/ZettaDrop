@@ -2405,7 +2405,8 @@ function createCosmicPrizeScene() {
 
        const orbitRadius = 1.85;
 
-       const prizeAngles = [ 145, 35, -37, -109, -181];
+       const prizeAngles = [90, 18, -54, -126, 162];
+
         const prizes = [
             {
                 text: '5',
@@ -2440,12 +2441,8 @@ function createCosmicPrizeScene() {
                 prizeAngles[index] * Math.PI / 180;
 
             prize.position = [
-                Math.cos(angle) * orbitRadius +
-                    (index === 4 ? 0.18 : 0),
-
-                Math.sin(angle) * orbitRadius -
-                    (index === 4 ? 0.20 : 0),
-
+                Math.cos(angle) * orbitRadius,
+                Math.sin(angle) * orbitRadius,
                 1.25
             ];
 
