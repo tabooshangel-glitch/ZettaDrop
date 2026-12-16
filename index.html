@@ -2809,6 +2809,7 @@ if (document.readyState === 'loading') {
 
 
 
+
 function createCosmicSaturnScene() {
 
     const stage = document.getElementById(
@@ -2863,23 +2864,23 @@ function createCosmicSaturnScene() {
 
         cosmicSaturnRenderer.setClearColor(0x000000, 0);
 
-        // MOON LIGHTING
+        // CINEMATIC MOON LIGHTING
 
         cosmicSaturnScene.add(
-            new THREE.AmbientLight(0xffffff, 0.45)
+            new THREE.AmbientLight(0xcbd9ed, 0.48)
         );
 
         const moonMainLight = new THREE.DirectionalLight(
             0xffffff,
-            1.1
+            1.35
         );
 
         moonMainLight.position.set(-4, 5, 7);
         cosmicSaturnScene.add(moonMainLight);
 
         const moonSilverLight = new THREE.PointLight(
-            0xc8eaff,
-            0.45,
+            0xb9dcff,
+            0.38,
             12
         );
 
@@ -2888,7 +2889,7 @@ function createCosmicSaturnScene() {
 
         const moonVioletLight = new THREE.PointLight(
             0x947cff,
-            0.18,
+            0.20,
             12
         );
 
@@ -2900,7 +2901,7 @@ function createCosmicSaturnScene() {
         cosmicSaturnPlanet = new THREE.Group();
         cosmicSaturnScene.add(cosmicSaturnPlanet);
 
-        // PROCEDURAL LUNAR SURFACE TEXTURE
+        // PROCEDURAL REALISTIC LUNAR TEXTURES
 
         function createCosmicMoonTexture() {
 
@@ -2911,12 +2912,19 @@ function createCosmicSaturnScene() {
 
             const ctx = textureCanvas.getContext('2d');
 
+            const bumpCanvas = document.createElement('canvas');
+
+            bumpCanvas.width = 2048;
+            bumpCanvas.height = 1024;
+
+            const bumpCtx = bumpCanvas.getContext('2d');
+
             const image = ctx.createImageData(
                 textureCanvas.width,
                 textureCanvas.height
             );
 
-            // WHITE PEARL BASE WITH SUBTLE SURFACE NOISE
+            // NATURAL SILVER-GRAY LUNAR BASE
 
             for (
                 let i = 0;
@@ -2924,118 +2932,74 @@ function createCosmicSaturnScene() {
                 i += 4
             ) {
 
-                const noise = Math.random() * 13 - 6;
+                const noise = Math.random() * 18 - 9;
 
-                image.data[i] = 205 + noise;
-                image.data[i + 1] = 210 + noise;
-                image.data[i + 2] = 216 + noise;
+                image.data[i] = 155 + noise;
+                image.data[i + 1] = 161 + noise;
+                image.data[i + 2] = 170 + noise;
                 image.data[i + 3] = 255;
 
             }
 
             ctx.putImageData(image, 0, 0);
 
-            // SOFT LUNAR TERRAIN
+            // BASE HEIGHT MAP
 
-            for (let i = 0; i < 180; i++) {
+            bumpCtx.fillStyle = 'rgb(128,128,128)';
+            bumpCtx.fillRect(
+                0,
+                0,
+                bumpCanvas.width,
+                bumpCanvas.height
+            );
+
+            // LUNAR MARIA AND TERRAIN REGIONS
+
+            for (let i = 0; i < 95; i++) {
 
                 const x = Math.random() * 2048;
                 const y = Math.random() * 1024;
 
-                const radius = 12 + Math.random() * 95;
+                const radius = 35 + Math.random() * 150;
 
                 const gradient = ctx.createRadialGradient(
                     x,
                     y,
-                    0,
-                    x,
-                    y,
-                    radius
-                );
-
-                gradient.addColorStop(
-                    0,
-                    'rgba(255,255,255,0.16)'
-                );
-
-                gradient.addColorStop(
-                    0.65,
-                    'rgba(205,207,207,0.08)'
-                );
-
-                gradient.addColorStop(
-                    1,
-                    'rgba(255,255,255,0)'
-                );
-
-                ctx.fillStyle = gradient;
-
-                ctx.beginPath();
-
-                ctx.arc(
-                    x,
-                    y,
-                    radius,
-                    0,
-                    Math.PI * 2
-                );
-
-                ctx.fill();
-
-            }
-
-            // LUNAR CRATERS
-
-            for (let i = 0; i < 240; i++) {
-
-                const x = Math.random() * 2048;
-                const y = Math.random() * 1024;
-
-                const radius = 5 + Math.random() * 42;
-
-                const craterGradient = ctx.createRadialGradient(
-                    x - radius * 0.22,
-                    y - radius * 0.25,
                     radius * 0.08,
                     x,
                     y,
                     radius
                 );
 
-                craterGradient.addColorStop(
+                gradient.addColorStop(
                     0,
-                    'rgba(255,255,255,0.95)'
+                    'rgba(65,72,83,0.19)'
                 );
 
-                craterGradient.addColorStop(
-                    0.48,
-                    'rgba(232,233,231,0.85)'
+                gradient.addColorStop(
+                    0.55,
+                    'rgba(105,113,125,0.13)'
                 );
 
-                craterGradient.addColorStop(
-                    0.76,
-                    'rgba(190,193,195,0.65)'
+                gradient.addColorStop(
+                    0.85,
+                    'rgba(130,137,147,0.07)'
                 );
 
-                craterGradient.addColorStop(
-                    0.91,
-                    'rgba(255,255,255,0.95)'
-                );
-
-                craterGradient.addColorStop(
+                gradient.addColorStop(
                     1,
-                    'rgba(215,217,216,0.25)'
+                    'rgba(150,155,165,0)'
                 );
 
-                ctx.fillStyle = craterGradient;
+                ctx.fillStyle = gradient;
 
                 ctx.beginPath();
 
                 ctx.ellipse(
                     x,
                     y,
-                    radius,
-                    radius * (0.72 + Math.random() * 0.28),
+                    radius * (0.8 + Math.random() * 0.4),
+                    radius * (0.65 + Math.random() * 0.35),
                     Math.random() * Math.PI,
                     0,
                     Math.PI * 2
@@ -3043,65 +3007,278 @@ function createCosmicSaturnScene() {
 
                 ctx.fill();
 
-                // CRATER INNER SHADOW
-
-                ctx.strokeStyle =
-                    'rgba(145,150,153,0.23)';
-
-                ctx.lineWidth = Math.max(
-                    1,
-                    radius * 0.07
-                );
-
-                ctx.beginPath();
-
-                ctx.arc(
-                    x,
-                    y,
-                    radius * 0.68,
-                    0,
-                    Math.PI * 2
-                );
-
-                ctx.stroke();
-
-                // BRIGHT CRATER EDGE
-
-                ctx.strokeStyle =
-                    'rgba(255,255,255,0.65)';
-
-                ctx.lineWidth = Math.max(
-                    1,
-                    radius * 0.055
-                );
-
-                ctx.beginPath();
-
-                ctx.arc(
-                    x - radius * 0.08,
-                    y - radius * 0.08,
-                    radius * 0.84,
-                    Math.PI * 1.05,
-                    Math.PI * 1.85
-                );
-
-                ctx.stroke();
-
             }
 
-            // SMALL LUNAR DETAILS
+            // CRATER DISTRIBUTION
 
-            for (let i = 0; i < 1800; i++) {
+            const craters = [];
+
+            for (let i = 0; i < 310; i++) {
 
                 const x = Math.random() * 2048;
                 const y = Math.random() * 1024;
 
-                const radius = 0.5 + Math.random() * 2;
+                const sizeRoll = Math.random();
 
-                ctx.fillStyle =
-                    Math.random() > 0.5
-                        ? 'rgba(255,255,255,0.55)'
-                        : 'rgba(155,160,162,0.20)';
+                let radius;
+
+                if (sizeRoll < 0.12) {
+                    radius = 25 + Math.random() * 32;
+                } else if (sizeRoll < 0.48) {
+                    radius = 11 + Math.random() * 18;
+                } else {
+                    radius = 3 + Math.random() * 10;
+                }
+
+                craters.push({
+                    x: x,
+                    y: y,
+                    radius: radius,
+                    rotation: Math.random() * Math.PI,
+                    depth: 0.65 + Math.random() * 0.35
+                });
+
+            }
+
+            // REALISTIC CRATER BOWLS AND RAISED RIMS
+
+            craters.forEach((crater) => {
+
+                const x = crater.x;
+                const y = crater.y;
+                const radius = crater.radius;
+
+                const craterWidth =
+                    radius * (0.82 + Math.random() * 0.30);
+
+                const craterHeight =
+                    radius * (0.68 + Math.random() * 0.30);
+
+                ctx.save();
+
+                ctx.translate(x, y);
+                ctx.rotate(crater.rotation);
+
+                // SOFT OUTER SHADOW
+
+                const outerShadow = ctx.createRadialGradient(
+                    0,
+                    0,
+                    radius * 0.48,
+                    0,
+                    0,
+                    radius * 1.25
+                );
+
+                outerShadow.addColorStop(
+                    0,
+                    'rgba(55,62,73,0.24)'
+                );
+
+                outerShadow.addColorStop(
+                    0.72,
+                    'rgba(75,83,95,0.13)'
+                );
+
+                outerShadow.addColorStop(
+                    1,
+                    'rgba(90,98,110,0)'
+                );
+
+                ctx.fillStyle = outerShadow;
+
+                ctx.beginPath();
+
+                ctx.ellipse(
+                    0,
+                    0,
+                    craterWidth * 1.25,
+                    craterHeight * 1.25,
+                    0,
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.fill();
+
+                // DARK INNER BOWL
+
+                const bowl = ctx.createRadialGradient(
+                    -radius * 0.16,
+                    -radius * 0.12,
+                    radius * 0.04,
+                    0,
+                    0,
+                    radius * 0.95
+                );
+
+                bowl.addColorStop(
+                    0,
+                    'rgba(72,79,91,0.76)'
+                );
+
+                bowl.addColorStop(
+                    0.48,
+                    'rgba(100,108,120,0.68)'
+                );
+
+                bowl.addColorStop(
+                    0.76,
+                    'rgba(128,136,147,0.53)'
+                );
+
+                bowl.addColorStop(
+                    0.91,
+                    'rgba(165,172,181,0.46)'
+                );
+
+                bowl.addColorStop(
+                    1,
+                    'rgba(190,196,204,0.12)'
+                );
+
+                ctx.fillStyle = bowl;
+
+                ctx.beginPath();
+
+                ctx.ellipse(
+                    0,
+                    0,
+                    craterWidth,
+                    craterHeight,
+                    0,
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.fill();
+
+                // BRIGHT LIGHT-FACING CRATER RIM
+
+                ctx.strokeStyle =
+                    'rgba(232,237,243,0.64)';
+
+                ctx.lineWidth = Math.max(
+                    1,
+                    radius * 0.12
+                );
+
+                ctx.beginPath();
+
+                ctx.ellipse(
+                    0,
+                    0,
+                    craterWidth * 0.92,
+                    craterHeight * 0.92,
+                    0,
+                    Math.PI * 1.08,
+                    Math.PI * 1.92
+                );
+
+                ctx.stroke();
+
+                // DARK OPPOSITE RIM
+
+                ctx.strokeStyle =
+                    'rgba(57,65,77,0.48)';
+
+                ctx.lineWidth = Math.max(
+                    1,
+                    radius * 0.10
+                );
+
+                ctx.beginPath();
+
+                ctx.ellipse(
+                    0,
+                    0,
+                    craterWidth * 0.92,
+                    craterHeight * 0.92,
+                    0,
+                    Math.PI * 0.08,
+                    Math.PI * 0.92
+                );
+
+                ctx.stroke();
+
+                ctx.restore();
+
+                // CRATER HEIGHT MAP
+
+                bumpCtx.save();
+
+                bumpCtx.translate(x, y);
+                bumpCtx.rotate(crater.rotation);
+
+                const heightGradient =
+                    bumpCtx.createRadialGradient(
+                        0,
+                        0,
+                        radius * 0.12,
+                        0,
+                        0,
+                        radius * 1.1
+                    );
+
+                heightGradient.addColorStop(
+                    0,
+                    'rgba(65,65,65,0.95)'
+                );
+
+                heightGradient.addColorStop(
+                    0.58,
+                    'rgba(92,92,92,0.90)'
+                );
+
+                heightGradient.addColorStop(
+                    0.78,
+                    'rgba(175,175,175,0.95)'
+                );
+
+                heightGradient.addColorStop(
+                    0.91,
+                    'rgba(220,220,220,0.95)'
+                );
+
+                heightGradient.addColorStop(
+                    1,
+                    'rgba(128,128,128,0)'
+                );
+
+                bumpCtx.fillStyle = heightGradient;
+
+                bumpCtx.beginPath();
+
+                bumpCtx.ellipse(
+                    0,
+                    0,
+                    craterWidth * 1.1,
+                    craterHeight * 1.1,
+                    0,
+                    0,
+                    Math.PI * 2
+                );
+
+                bumpCtx.fill();
+
+                bumpCtx.restore();
+
+            });
+
+            // MICRO CRATERS AND SURFACE GRAIN
+
+            for (let i = 0; i < 2600; i++) {
+
+                const x = Math.random() * 2048;
+                const y = Math.random() * 1024;
+
+                const radius = 0.5 + Math.random() * 2.5;
+
+                const dark = Math.random() > 0.48;
+
+                ctx.fillStyle = dark
+                    ? 'rgba(45,53,65,0.23)'
+                    : 'rgba(235,239,245,0.28)';
 
                 ctx.beginPath();
 
@@ -3117,33 +3294,81 @@ function createCosmicSaturnScene() {
 
             }
 
+            // FINE HEIGHT VARIATION
+
+            for (let i = 0; i < 1500; i++) {
+
+                const x = Math.random() * 2048;
+                const y = Math.random() * 1024;
+
+                const radius = 1 + Math.random() * 4;
+
+                bumpCtx.fillStyle =
+                    Math.random() > 0.5
+                        ? 'rgba(175,175,175,0.18)'
+                        : 'rgba(75,75,75,0.16)';
+
+                bumpCtx.beginPath();
+
+                bumpCtx.arc(
+                    x,
+                    y,
+                    radius,
+                    0,
+                    Math.PI * 2
+                );
+
+                bumpCtx.fill();
+
+            }
+
+            // COLOR TEXTURE
+
             const texture = new THREE.CanvasTexture(
                 textureCanvas
             );
 
             texture.encoding = THREE.sRGBEncoding;
+            texture.wrapS = THREE.RepeatWrapping;
+
             texture.anisotropy =
                 cosmicSaturnRenderer.capabilities.getMaxAnisotropy();
 
-            return texture;
+            // DEPTH TEXTURE
+
+            const bumpTexture = new THREE.CanvasTexture(
+                bumpCanvas
+            );
+
+            bumpTexture.wrapS = THREE.RepeatWrapping;
+
+            bumpTexture.anisotropy =
+                cosmicSaturnRenderer.capabilities.getMaxAnisotropy();
+
+            return {
+                color: texture,
+                bump: bumpTexture
+            };
 
         }
 
         // MOON SPHERE
 
-        const moonTexture = createCosmicMoonTexture();
+        const moonTextures = createCosmicMoonTexture();
 
         const moonGeometry = new THREE.SphereGeometry(
             1.62,
-            128,
-            128
+            160,
+            160
         );
 
         const moonMaterial = new THREE.MeshStandardMaterial({
-            map: moonTexture,
+            map: moonTextures.color,
+            bumpMap: moonTextures.bump,
+            bumpScale: 0.065,
             color: 0xffffff,
             metalness: 0.015,
-            roughness: 0.96
+            roughness: 0.97
         });
 
         const moonSphere = new THREE.Mesh(
@@ -3291,7 +3516,6 @@ function createCosmicSaturnScene() {
     }
 
 }
-
 
 
 // INITIALIZE WHEN THE PAGE IS READY
