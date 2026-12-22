@@ -185,13 +185,6 @@
                     </div>
                 </div>
 
-            </div>
-        </div>
-
-        <!-- 💎 التبويب الثاني (تكملة الشركات الثلاثة المتبقية) -->
-        <div id="tasks-page-extra" class="page">
-            <div class="platform-container" style="margin-top: 12px;">
-
                 <!-- 4. CleanAds Emerald Cosmic Portal -->
                 <div class="ad-block-card portal-card portal-cleanads border-cleanads">
 
@@ -5988,16 +5981,6 @@ function switchTab(pageId, element) {
 
     targetPage.classList.add('active');
 
-    if (pageId === 'tasks-page') {
-
-        const extraPage = document.getElementById(
-            'tasks-page-extra'
-        );
-
-        if (extraPage) {
-            extraPage.classList.add('active');
-        }
-    }
 
     element.classList.add('active');
 
@@ -6062,7 +6045,6 @@ function backToMissions() {
     });
 
     document.getElementById('tasks-page').classList.add('active');
-    document.getElementById('tasks-page-extra').classList.add('active');
 
     document.querySelectorAll('.nav-item').forEach(item => {
         item.classList.remove('active');

@@ -5593,6 +5593,10 @@ h2 {
     display: none;
 }
 
+.portal-card .reward-tip {
+    display: none;
+}
+
 .portal-card .reward-points-text {
     color: #65eaff;
     font-size: 21px;
