@@ -78,15 +78,15 @@ h2 {
 
 .border-adsgram { border-left: 4px solid #00f2fe; }
 .border-richads { border-left: 4px solid #b388ff; }
-.border-monetag { border-left: 4px solid #f1c40f; }
-.border-ton { border-left: 4px solid #0088cc; }
-.border-admaven { border-left: 4px solid #e67e22; }
-.border-hivepost { border-left: 4px solid #9b59b6; }
+.border-gigapub { border-left: 4px solid #f1c40f; }
+.border-cleanads { border-left: 4px solid #0088cc; }
+.border-tads { border-left: 4px solid #00d9ff; }
+.border-adloop { border-left: 4px solid #9b59b6; }
 
 .ad-block-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 .plat-name { font-size: 14px; font-weight: 800; color: #ffffff; }
 .plat-counter { font-size: 11px; font-weight: bold; background: rgba(255,255,255,0.06); padding: 2px 8px; border-radius: 8px; color: #a19bb0; }
-.ad-reward-info { background: rgba(0, 0, 0, 0.2); border-radius: 10px; padding: 10px; margin-bottom: 10px; }
+.ad-reward-info { background: rgba(70, 48, 48, 0.2); border-radius: 10px; padding: 10px; margin-bottom: 10px; }
 .next-ad-title { font-size: 10px; font-weight: 800; color: #b388ff; letter-spacing: 0.5px; margin-bottom: 2px; }
 .reward-points-text { font-size: 15px; font-weight: 800; color: #00ff88; }
 .reward-tip { font-size: 11px; color: #a19bb0; margin-top: 4px; line-height: 1.3; }
@@ -99,10 +99,10 @@ h2 {
 
 .adsgram-bg { background: linear-gradient(135deg, #00f2fe, #4facfe); color: #07020d; }
 .richads-bg { background: linear-gradient(135deg, #7928ca, #b388ff); }
-.monetag-bg { background: linear-gradient(135deg, #f39c12, #f1c40f); color: #07020d; }
-.ton-bg { background: linear-gradient(135deg, #0088cc, #00d2ff); }
-.admaven-bg { background: linear-gradient(135deg, #d35400, #e67e22); }
-.hivepost-bg { background: linear-gradient(135deg, #8e44ad, #9b59b6); }
+.gigapub-bg { background: linear-gradient(135deg, #f39c12, #f1c40f); color: #07020d; }
+.cleanads-bg { background: linear-gradient(135deg, #0088cc, #00d2ff); }
+.tads-bg { background: linear-gradient(135deg, #00bde9, #792cff); color: #ffffff; }
+.adloop-bg { background: linear-gradient(135deg, #8e44ad, #9b59b6); }
 .verify-bg { background: linear-gradient(135deg, #2ecc71, #27ae60); box-shadow: 0 4px 10px rgba(46,204,113,0.3); }
 
 .timer-display {
@@ -5492,4 +5492,665 @@ h2 {
     box-shadow:
         inset 0 2px 5px rgba(255,255,255,0.2),
         0 0 8px rgba(80,150,190,0.2);
+}
+
+/* =====================================
+   ADSGRAM COSMIC PORTAL
+===================================== */
+
+#tasks-page .platform-container,
+#tasks-page-extra .platform-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 12px;
+    padding: 12px 4px 25px;
+}
+
+.portal-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    box-sizing: border-box;
+    border-radius: 50%;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    text-align: center;
+    background: radial-gradient(
+        circle at 50% 45%,
+        rgba(0, 207, 255, 0.22),
+        rgba(3, 28, 52, 0.96) 68%,
+        #061321 100%
+    );
+    border: 2px solid rgba(0, 207, 255, 0.85);
+    box-shadow:
+        0 0 10px rgba(0, 207, 255, 0.8),
+        0 0 25px rgba(0, 207, 255, 0.35),
+        inset 0 0 18px rgba(0, 207, 255, 0.25);
+}
+
+.portal-card::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 207, 255, 0.55);
+    box-shadow: inset 0 0 12px rgba(0, 207, 255, 0.2);
+    pointer-events: none;
+}
+
+.portal-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.portal-logo {
+    width: 39px;
+    height: 39px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    font-weight: 900;
+    color: white;
+    background: linear-gradient(145deg, #00cfff, #0874c9);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow: 0 0 15px rgba(0, 207, 255, 0.7);
+}
+
+.portal-logo-adsgram span {
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.portal-card .plat-name {
+    font-size: 14px;
+    font-weight: 900;
+    color: #ffffff;
+    text-align: center;
+}
+
+.portal-card .ad-reward-info {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+}
+
+.portal-card .next-ad-title {
+    display: none;
+}
+
+.portal-card .reward-points-text {
+    color: #65eaff;
+    font-size: 21px;
+    font-weight: 900;
+    text-shadow: 0 0 10px rgba(0, 207, 255, 0.5);
+}
+
+.portal-card .plat-counter {
+    background: rgba(0, 207, 255, 0.13);
+    border: 1px solid rgba(0, 207, 255, 0.35);
+    color: #c8f5ff;
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+}
+
+.portal-watch-btn {
+    width: 85%;
+    padding: 9px 5px;
+    border-radius: 22px;
+    font-size: 12px;
+    box-shadow: 0 0 13px rgba(0, 207, 255, 0.45);
+}
+
+.portal-adsgram .adsgram-bg {
+    background: linear-gradient(135deg, #00cfff, #0874c9);
+    color: #ffffff;
+}
+
+.portal-decoration {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.portal-star {
+    color: #b8f5ff;
+    text-shadow: 0 0 10px #00cfff;
+    font-size: 20px;
+}
+
+.portal-star-one {
+    top: 13%;
+    left: 13%;
+}
+
+.portal-star-two {
+    bottom: 15%;
+    right: 12%;
+    font-size: 15px;
+}
+
+.portal-orbit {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    border: 2px solid rgba(160, 240, 255, 0.8);
+    box-shadow: 0 0 12px rgba(0, 207, 255, 0.65);
+    top: 9%;
+    right: 13%;
+    opacity: 0.8;
+}
+
+.portal-adsgram {
+    animation: adsgramPortalGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes adsgramPortalGlow {
+    from {
+        box-shadow:
+            0 0 10px rgba(0, 207, 255, 0.6),
+            0 0 20px rgba(0, 207, 255, 0.25),
+            inset 0 0 15px rgba(0, 207, 255, 0.2);
+    }
+
+    to {
+        box-shadow:
+            0 0 16px rgba(0, 207, 255, 0.9),
+            0 0 32px rgba(0, 207, 255, 0.45),
+            inset 0 0 22px rgba(0, 207, 255, 0.35);
+    }
+}
+
+/* =====================================
+   RICHADS PURPLE COSMIC PORTAL
+===================================== */
+
+.portal-richads {
+    background: radial-gradient(
+        circle at 50% 45%,
+        rgba(155, 53, 255, 0.25),
+        rgba(35, 12, 65, 0.96) 68%,
+        #10051f 100%
+    );
+
+    border-color: rgba(155, 53, 255, 0.9);
+
+    box-shadow:
+        0 0 10px rgba(155, 53, 255, 0.8),
+        0 0 25px rgba(155, 53, 255, 0.4),
+        inset 0 0 18px rgba(155, 53, 255, 0.25);
+}
+
+.portal-richads::before {
+    border-color: rgba(205, 155, 255, 0.6);
+    box-shadow: inset 0 0 12px rgba(155, 53, 255, 0.25);
+}
+
+.portal-logo-richads {
+    background: linear-gradient(145deg, #c77aff, #7928ca);
+    box-shadow: 0 0 15px rgba(155, 53, 255, 0.8);
+}
+
+.portal-richads .reward-points-text {
+    color: #d9aaff;
+    text-shadow: 0 0 10px rgba(155, 53, 255, 0.65);
+}
+
+.portal-richads .plat-counter {
+    background: rgba(155, 53, 255, 0.15);
+    border-color: rgba(190, 125, 255, 0.4);
+    color: #eedaff;
+}
+
+.portal-richads .portal-star {
+    color: #eedaff;
+    text-shadow: 0 0 10px #9b35ff;
+}
+
+.portal-richads .portal-orbit {
+    border-color: rgba(210, 165, 255, 0.85);
+    box-shadow: 0 0 12px rgba(155, 53, 255, 0.75);
+}
+
+.portal-richads .richads-bg {
+    background: linear-gradient(135deg, #9b35ff, #c77aff);
+    color: #ffffff;
+    box-shadow: 0 0 13px rgba(155, 53, 255, 0.55);
+}
+
+.portal-richads {
+    animation: richadsPortalGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes richadsPortalGlow {
+    from {
+        box-shadow:
+            0 0 10px rgba(155, 53, 255, 0.6),
+            0 0 20px rgba(155, 53, 255, 0.25),
+            inset 0 0 15px rgba(155, 53, 255, 0.2);
+    }
+
+    to {
+        box-shadow:
+            0 0 16px rgba(155, 53, 255, 0.9),
+            0 0 32px rgba(155, 53, 255, 0.45),
+            inset 0 0 22px rgba(155, 53, 255, 0.35);
+    }
+}
+
+/* =====================================
+   GIGAPUB GOLDEN COSMIC PORTAL
+===================================== */
+
+.portal-gigapub {
+    background: radial-gradient(
+        circle at 50% 45%,
+        rgba(255, 176, 0, 0.25),
+        rgba(65, 35, 5, 0.96) 68%,
+        #1c1003 100%
+    );
+
+    border-color: rgba(255, 176, 0, 0.9);
+
+    box-shadow:
+        0 0 10px rgba(255, 176, 0, 0.8),
+        0 0 25px rgba(255, 176, 0, 0.4),
+        inset 0 0 18px rgba(255, 176, 0, 0.25);
+}
+
+.portal-gigapub::before {
+    border-color: rgba(255, 215, 120, 0.6);
+    box-shadow: inset 0 0 12px rgba(255, 176, 0, 0.25);
+}
+
+.portal-logo-gigapub {
+    background: linear-gradient(145deg, #ffd45c, #e58a00);
+    color: #281400;
+    box-shadow: 0 0 15px rgba(255, 176, 0, 0.8);
+}
+
+.portal-gigapub .reward-points-text {
+    color: #ffd36b;
+    text-shadow: 0 0 10px rgba(255, 176, 0, 0.65);
+}
+
+.portal-gigapub .plat-counter {
+    background: rgba(255, 176, 0, 0.15);
+    border-color: rgba(255, 195, 75, 0.4);
+    color: #ffedc2;
+}
+
+.portal-gigapub .portal-star {
+    color: #fff0c2;
+    text-shadow: 0 0 10px #ffb000;
+}
+
+.portal-gigapub .portal-orbit {
+    border-color: rgba(255, 220, 145, 0.85);
+    box-shadow: 0 0 12px rgba(255, 176, 0, 0.75);
+}
+
+.portal-gigapub .gigapub-bg {
+    background: linear-gradient(135deg, #ffb000, #ff7b00);
+    color: #241300;
+    box-shadow: 0 0 13px rgba(255, 176, 0, 0.55);
+}
+
+.portal-gigapub .timer-display {
+    width: 85%;
+    box-sizing: border-box;
+    color: #ffdc83;
+    border-color: rgba(255, 176, 0, 0.4);
+    background: rgba(255, 176, 0, 0.12);
+}
+
+.portal-gigapub .verify-bg {
+    background: linear-gradient(135deg, #2ecc71, #159b50);
+    color: #ffffff;
+    box-shadow: 0 0 13px rgba(46, 204, 113, 0.45);
+}
+
+.portal-gigapub {
+    animation: gigapubPortalGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes gigapubPortalGlow {
+    from {
+        box-shadow:
+            0 0 10px rgba(255, 176, 0, 0.6),
+            0 0 20px rgba(255, 176, 0, 0.25),
+            inset 0 0 15px rgba(255, 176, 0, 0.2);
+    }
+
+    to {
+        box-shadow:
+            0 0 16px rgba(255, 176, 0, 0.9),
+            0 0 32px rgba(255, 176, 0, 0.45),
+            inset 0 0 22px rgba(255, 176, 0, 0.35);
+    }
+}
+
+/* =====================================
+   CLEANADS EMERALD COSMIC PORTAL
+===================================== */
+
+.portal-cleanads {
+    background: radial-gradient(
+        circle at 50% 45%,
+        rgba(0, 216, 120, 0.25),
+        rgba(5, 55, 35, 0.96) 68%,
+        #031b12 100%
+    );
+    border-color: rgba(0, 216, 120, 0.9);
+    box-shadow:
+        0 0 10px rgba(0, 216, 120, 0.8),
+        0 0 25px rgba(0, 216, 120, 0.4),
+        inset 0 0 18px rgba(0, 216, 120, 0.25);
+}
+
+.portal-cleanads::before {
+    border-color: rgba(130, 255, 195, 0.6);
+    box-shadow: inset 0 0 12px rgba(0, 216, 120, 0.25);
+}
+
+.portal-logo-cleanads {
+    background: linear-gradient(145deg, #55ffc0, #009e60);
+    color: #032719;
+    box-shadow: 0 0 15px rgba(0, 216, 120, 0.8);
+}
+
+.portal-cleanads .reward-points-text {
+    color: #78ffc3;
+    text-shadow: 0 0 10px rgba(0, 216, 120, 0.65);
+}
+
+.portal-cleanads .plat-counter {
+    background: rgba(0, 216, 120, 0.15);
+    border-color: rgba(90, 255, 180, 0.4);
+    color: #caffdf;
+}
+
+.portal-cleanads .portal-star {
+    color: #d4ffea;
+    text-shadow: 0 0 10px #00d878;
+}
+
+.portal-cleanads .portal-orbit {
+    border-color: rgba(140, 255, 200, 0.85);
+    box-shadow: 0 0 12px rgba(0, 216, 120, 0.75);
+}
+
+.portal-cleanads .cleanads-bg {
+    background: linear-gradient(135deg, #00d878, #00a85e);
+    color: #032719;
+    box-shadow: 0 0 13px rgba(0, 216, 120, 0.55);
+}
+
+.portal-cleanads {
+    animation: cleanadsPortalGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes cleanadsPortalGlow {
+    from {
+        box-shadow:
+            0 0 10px rgba(0, 216, 120, 0.6),
+            0 0 20px rgba(0, 216, 120, 0.25),
+            inset 0 0 15px rgba(0, 216, 120, 0.2);
+    }
+
+    to {
+        box-shadow:
+            0 0 16px rgba(0, 216, 120, 0.9),
+            0 0 32px rgba(0, 216, 120, 0.45),
+            inset 0 0 22px rgba(0, 216, 120, 0.35);
+    }
+}
+
+/* =====================================
+   TADS FUCHSIA COSMIC PORTAL
+===================================== */
+
+.portal-tads {
+    background: radial-gradient(
+        circle at 50% 45%,
+        rgba(255, 40, 125, 0.25),
+        rgba(65, 8, 35, 0.96) 68%,
+        #1c0310 100%
+    );
+    border-color: rgba(255, 40, 125, 0.9);
+    box-shadow:
+        0 0 10px rgba(255, 40, 125, 0.8),
+        0 0 25px rgba(255, 40, 125, 0.4),
+        inset 0 0 18px rgba(255, 40, 125, 0.25);
+}
+
+.portal-tads::before {
+    border-color: rgba(255, 160, 195, 0.6);
+    box-shadow: inset 0 0 12px rgba(255, 40, 125, 0.25);
+}
+
+.portal-logo-tads {
+    background: linear-gradient(145deg, #ff83b3, #e6005c);
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(255, 40, 125, 0.8);
+}
+
+.portal-tads .plat-name {
+    font-size: 12px;
+}
+
+.portal-tads .reward-points-text {
+    color: #ff9fc5;
+    text-shadow: 0 0 10px rgba(255, 40, 125, 0.65);
+}
+
+.portal-tads .plat-counter {
+    background: rgba(255, 40, 125, 0.15);
+    border-color: rgba(255, 130, 175, 0.4);
+    color: #ffe0ec;
+}
+
+.portal-tads .portal-star {
+    color: #ffe0ec;
+    text-shadow: 0 0 10px #ff287d;
+}
+
+.portal-tads .portal-orbit {
+    border-color: rgba(255, 160, 195, 0.85);
+    box-shadow: 0 0 12px rgba(255, 40, 125, 0.75);
+}
+
+.portal-tads .tads-bg {
+    background: linear-gradient(135deg, #ff287d, #d90058);
+    color: #ffffff;
+    box-shadow: 0 0 13px rgba(255, 40, 125, 0.55);
+}
+
+.portal-tads .timer-display {
+    width: 85%;
+    box-sizing: border-box;
+    color: #ffb4d0;
+    border-color: rgba(255, 40, 125, 0.4);
+    background: rgba(255, 40, 125, 0.12);
+    font-size: 10px;
+}
+
+.portal-tads {
+    animation: tadsPortalGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes tadsPortalGlow {
+    from {
+        box-shadow:
+            0 0 10px rgba(255, 40, 125, 0.6),
+            0 0 20px rgba(255, 40, 125, 0.25),
+            inset 0 0 15px rgba(255, 40, 125, 0.2);
+    }
+
+    to {
+        box-shadow:
+            0 0 16px rgba(255, 40, 125, 0.9),
+            0 0 32px rgba(255, 40, 125, 0.45),
+            inset 0 0 22px rgba(255, 40, 125, 0.35);
+    }
+}
+
+/* =====================================
+   ADLOOP FIERY RED COSMIC PORTAL
+===================================== */
+
+.portal-adloop {
+    background: radial-gradient(
+        circle at 50% 45%,
+        rgba(255, 57, 57, 0.25),
+        rgba(65, 10, 10, 0.96) 68%,
+        #1c0303 100%
+    );
+    border-color: rgba(255, 57, 57, 0.9);
+    box-shadow:
+        0 0 10px rgba(255, 57, 57, 0.8),
+        0 0 25px rgba(255, 57, 57, 0.4),
+        inset 0 0 18px rgba(255, 57, 57, 0.25);
+}
+
+.portal-adloop::before {
+    border-color: rgba(255, 160, 160, 0.6);
+    box-shadow: inset 0 0 12px rgba(255, 57, 57, 0.25);
+}
+
+.portal-logo-adloop {
+    background: linear-gradient(145deg, #ff8585, #d91f1f);
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(255, 57, 57, 0.8);
+}
+
+.portal-adloop .plat-name {
+    font-size: 12px;
+}
+
+.portal-adloop .reward-points-text {
+    color: #ffaaaa;
+    text-shadow: 0 0 10px rgba(255, 57, 57, 0.65);
+}
+
+.portal-adloop .plat-counter {
+    background: rgba(255, 57, 57, 0.15);
+    border-color: rgba(255, 130, 130, 0.4);
+    color: #ffe0e0;
+}
+
+.portal-adloop .portal-star {
+    color: #ffe0e0;
+    text-shadow: 0 0 10px #ff3939;
+}
+
+.portal-adloop .portal-orbit {
+    border-color: rgba(255, 160, 160, 0.85);
+    box-shadow: 0 0 12px rgba(255, 57, 57, 0.75);
+}
+
+.portal-adloop .adloop-bg {
+    background: linear-gradient(135deg, #ff3939, #d91f1f);
+    color: #ffffff;
+    box-shadow: 0 0 13px rgba(255, 57, 57, 0.55);
+}
+
+.portal-adloop .timer-display {
+    width: 85%;
+    box-sizing: border-box;
+    color: #ffb4b4;
+    border-color: rgba(255, 57, 57, 0.4);
+    background: rgba(255, 57, 57, 0.12);
+    font-size: 10px;
+}
+
+.portal-adloop {
+    animation: adloopPortalGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes adloopPortalGlow {
+    from {
+        box-shadow:
+            0 0 10px rgba(255, 57, 57, 0.6),
+            0 0 20px rgba(255, 57, 57, 0.25),
+            inset 0 0 15px rgba(255, 57, 57, 0.2);
+    }
+
+    to {
+        box-shadow:
+            0 0 16px rgba(255, 57, 57, 0.9),
+            0 0 32px rgba(255, 57, 57, 0.45),
+            inset 0 0 22px rgba(255, 57, 57, 0.35);
+    }
+}
+
+/* =====================================
+   COSMIC REWARDS HISTORY BUTTON
+===================================== */
+
+.rewards-history-cosmic {
+    position: relative;
+    width: 100%;
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 207, 255, 0.55);
+    border-radius: 16px;
+    background: linear-gradient(
+        100deg,
+        #171044,
+        #29206b,
+        #123d66,
+        #171044
+    );
+    background-size: 200% 100%;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    box-shadow:
+        0 0 12px rgba(0, 207, 255, 0.25),
+        inset 0 0 15px rgba(130, 90, 255, 0.15);
+    animation: rewardsHistoryShine 5s ease-in-out infinite;
+}
+
+.rewards-history-icon {
+    font-size: 21px;
+    filter: drop-shadow(0 0 7px rgba(255, 190, 70, 0.8));
+}
+
+.rewards-history-arrow {
+    color: #65eaff;
+    font-size: 17px;
+    text-shadow: 0 0 10px #00cfff;
+}
+
+.rewards-history-cosmic:active {
+    transform: scale(0.97);
+}
+
+@keyframes rewardsHistoryShine {
+    0%, 100% {
+        background-position: 0% 50%;
+        box-shadow: 0 0 12px rgba(0, 207, 255, 0.2);
+    }
+
+    50% {
+        background-position: 100% 50%;
+        box-shadow: 0 0 20px rgba(0, 207, 255, 0.45);
+    }
 }

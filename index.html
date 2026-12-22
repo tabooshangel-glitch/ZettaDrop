@@ -6,7 +6,9 @@
     <title>ZettaDrop Quantum Station</title>
     <link rel="stylesheet" href="style.css">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://w.tads.me/widget.js" data-app="YOUR_TADS_APP_KEY"></script>
     <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+    <!-- Adloop SDK integration placeholder -->
 </head>
 <body>
 
@@ -64,114 +66,274 @@
                 </div>
             </div>
         </div>
+
         <!-- 💎 التبويب الثاني: لوحة المهام والشركات (Missions Tab) -->
         <div id="tasks-page" class="page">
             <div id="mission-board-title" class="section-title" style="margin-top:0;">🛸 Quantum Mission Board</div>
 
             <div class="platform-container">
-                <!-- 1. كبسولة شركة AdsGram (5 إعلانات كل 11 ساعة) -->
-                <div class="ad-block-card border-adsgram">
-                    <div class="ad-block-header">
-                        <span class="plat-name">AdsGram</span>
-                        <span id="adsgram-count" class="plat-counter">0/5 Ads</span>
+
+                <!-- 1. AdsGram Cosmic Portal -->
+                <div class="ad-block-card portal-card portal-adsgram border-adsgram">
+
+                    <div class="portal-decoration portal-star portal-star-one" aria-hidden="true">✦</div>
+                    <div class="portal-decoration portal-star portal-star-two" aria-hidden="true">✧</div>
+                    <div class="portal-decoration portal-orbit" aria-hidden="true"></div>
+
+                    <div class="portal-content">
+
+                        <div class="portal-logo portal-logo-adsgram">
+                            <span>A</span>
+                        </div>
+
+                        <div class="plat-name">AdsGram</div>
+
+                        <div id="adsgram-reward-box" class="ad-reward-info">
+                            <div class="next-ad-title">NEXT AD</div>
+                            <div id="adsgram-bonus-text" class="reward-points-text">💰 Reward: 100 Pts</div>
+                        </div>
+
+                        <div id="adsgram-count" class="plat-counter">0/5 Ads</div>
+
+                        <button
+                            id="adsgram-btn"
+                            class="action-btn-card adsgram-bg portal-watch-btn"
+                            onclick="startAdsGramAd()"
+                        >
+                            Watch Ad
+                        </button>
+
                     </div>
-                    <div id="adsgram-reward-box" class="ad-reward-info">
-                        <div class="next-ad-title">🔵 NEXT AD</div>
-                        <div id="adsgram-bonus-text" class="reward-points-text">💰 Reward: 100 Pts</div>
-                    </div>
-                    <button id="adsgram-btn" class="action-btn-card adsgram-bg" onclick="startAdsGramAd()">Watch Ad</button>
                 </div>
 
-                <!-- 2. كبسولة شركة RichAdsGram (5 إعلانات كل 11 ساعة) -->
-                <div class="ad-block-card border-richads">
-                    <div class="ad-block-header">
-                        <span class="plat-name">RichAds</span>
-                        <span id="richads-count" class="plat-counter">0/5 Ads</span>
+                <!-- 2. RichAds Cosmic Portal -->
+                <div class="ad-block-card portal-card portal-richads border-richads">
+
+                    <div class="portal-decoration portal-star portal-star-one" aria-hidden="true">✦</div>
+                    <div class="portal-decoration portal-star portal-star-two" aria-hidden="true">✧</div>
+                    <div class="portal-decoration portal-orbit" aria-hidden="true"></div>
+
+                    <div class="portal-content">
+
+                        <div class="portal-logo portal-logo-richads">
+                            <span>R</span>
+                        </div>
+
+                        <div class="plat-name">RichAds</div>
+
+                        <div id="richads-reward-box" class="ad-reward-info">
+                            <div class="next-ad-title">NEXT AD</div>
+                            <div id="richads-bonus-text" class="reward-points-text">💰 Reward: 40 Pts</div>
+                            <div id="richads-desc-text" class="reward-tip">✨ Watch the ad and claim your reward instantly.</div>
+                        </div>
+
+                        <div id="richads-count" class="plat-counter">0/5 Ads</div>
+
+                        <button
+                            id="richads-btn"
+                            class="action-btn-card richads-bg portal-watch-btn"
+                            onclick="startRichAdsAd()"
+                        >
+                            Watch Ad
+                        </button>
+
                     </div>
-                    <div id="richads-reward-box" class="ad-reward-info">
-                        <div class="next-ad-title">🔵 NEXT AD</div>
-                        <div id="richads-bonus-text" class="reward-points-text">💰 Reward: 40 Pts</div>
-                        <div id="richads-desc-text" class="reward-tip">✨ Watch the ad and claim your reward instantly.</div>
-                    </div>
-                    <button id="richads-btn" class="action-btn-card richads-bg" onclick="processAdClick('RichAds', 'video')">Watch Ad</button>
                 </div>
 
-                <!-- 3. كبسولة شركة Monetag Smart Link (4 إعلانات كل 3 ساعات مع العبارة المبسطة والتايمر) -->
-                <div class="ad-block-card border-monetag">
-                    <div class="ad-block-header">
-                        <span class="plat-name">Monetag Smart Link</span>
-                        <span id="monetag-count" class="plat-counter">0/4 Ads</span>
+
+                <!-- 3. GigaPub Golden Cosmic Portal -->
+                <div class="ad-block-card portal-card portal-gigapub border-gigapub">
+
+                    <div class="portal-decoration portal-star portal-star-one" aria-hidden="true">✦</div>
+                    <div class="portal-decoration portal-star portal-star-two" aria-hidden="true">✧</div>
+                    <div class="portal-decoration portal-orbit" aria-hidden="true"></div>
+
+                    <div class="portal-content">
+
+                        <div class="portal-logo portal-logo-gigapub">
+                            <span>G</span>
+                        </div>
+
+                        <div class="plat-name">GigaPub</div>
+
+                        <div id="gigapub-reward-box" class="ad-reward-info">
+                            <div class="next-ad-title">NEXT AD</div>
+                            <div id="gigapub-bonus-text" class="reward-points-text">💰 Reward: 60 Pts</div>
+                            <div id="gigapub-desc-text" class="reward-tip" style="color:#f1c40f;">Watch the rewarded ad to earn points.</div>
+                        </div>
+
+                        <div id="gigapub-count" class="plat-counter">0/5 Ads</div>
+
+                        <button
+                            id="gigapub-btn"
+                            class="action-btn-card gigapub-bg portal-watch-btn"
+                            onclick="startGigapubAd()"
+                        >
+                            Watch Ad
+                        </button>
+
+                        <div id="gigapub-timer" class="timer-display" style="display:none;"></div>
+
+                        <button
+                            id="gigapub-verify-btn"
+                            class="action-btn-card verify-bg portal-watch-btn"
+                            style="display:none;"
+                        >
+                            Verify Reward
+                        </button>
+
                     </div>
-                    <div id="monetag-reward-box" class="ad-reward-info">
-                        <div class="next-ad-title">🔵 NEXT AD</div>
-                        <div id="monetag-bonus-text" class="reward-points-text">💰 Reward: 40 Pts</div>
-                        <div id="monetag-desc-text" class="reward-tip" style="color:#f1c40f;">⏳ Stay 10 seconds inside the link and press the reward button.</div>
-                    </div>
-                    <button id="monetag-btn" class="action-btn-card monetag-bg" onclick="processAdClick('Monetag', 'link')">Open Link</button>
-                    <div id="monetag-timer" class="timer-display" style="display:none;">⏳ Verification Timer: 10s</div>
-                    <button id="monetag-verify-btn" class="action-btn-card verify-bg" style="display:none;" onclick="verifyLinkWormhole('Monetag')">Verify Reward</button>
                 </div>
-            </div>
-        </div>
+
+
         <!-- 💎 التبويب الثاني (تكملة الشركات الثلاثة المتبقية) -->
         <div id="tasks-page-extra" class="page">
             <div class="platform-container" style="margin-top: 12px;">
-                <!-- 4. كبسولة شركة TON Ads (5 إعلانات كل 11 ساعة) -->
-                <div class="ad-block-card border-ton">
-                    <div class="ad-block-header">
-                        <span class="plat-name">TON Ads</span>
-                        <span id="tonads-count" class="plat-counter">0/5 Ads</span>
+
+                <!-- 4. CleanAds Emerald Cosmic Portal -->
+                <div class="ad-block-card portal-card portal-cleanads border-cleanads">
+
+                    <div class="portal-decoration portal-star portal-star-one" aria-hidden="true">✦</div>
+                    <div class="portal-decoration portal-star portal-star-two" aria-hidden="true">✧</div>
+                    <div class="portal-decoration portal-orbit" aria-hidden="true"></div>
+
+                    <div class="portal-content">
+
+                        <div class="portal-logo portal-logo-cleanads">
+                            <span>C</span>
+                        </div>
+
+                        <div class="plat-name">CleanAds</div>
+
+                        <div id="cleanads-reward-box" class="ad-reward-info">
+                            <div class="next-ad-title">NEXT AD</div>
+                            <div id="cleanads-bonus-text" class="reward-points-text">💰 Reward: 60 Pts</div>
+                            <div id="cleanads-desc-text" class="reward-tip">✨ Watch a rewarded video to earn points!</div>
+                        </div>
+
+                        <div id="cleanads-count" class="plat-counter">0/5 Ads</div>
+
+                        <button
+                            id="cleanads-btn"
+                            class="action-btn-card cleanads-bg portal-watch-btn"
+                            onclick="startCleanAds()"
+                        >
+                            Watch Ad
+                        </button>
+
                     </div>
-                    <div id="tonads-reward-box" class="ad-reward-info">
-                        <div class="next-ad-title">🔵 NEXT AD</div>
-                        <div id="tonads-bonus-text" class="reward-points-text">💰 Reward: 80 Pts</div>
-                        <div id="tonads-desc-text" class="reward-tip">✨ Watch gives 20 Pts, Click gives 60 Pts bonus!</div>
-                    </div>
-                    <button id="tonads-btn" class="action-btn-card ton-bg" onclick="processAdClick('TonAds', 'video')">Watch Ad</button>
                 </div>
 
-                <!-- 5. كبسولة شركة AdMaven Link (إعلان واحد كل 24 ساعة) -->
-                <div class="ad-block-card border-admaven">
-                    <div class="ad-block-header">
-                        <span class="plat-name">AdMaven Link</span>
-                        <span id="admaven-count" class="plat-counter">0/1 Ad</span>
+
+                <!-- 5. TADS Fuchsia Cosmic Portal -->
+                <div class="ad-block-card portal-card portal-tads border-tads">
+
+                    <div class="portal-decoration portal-star portal-star-one" aria-hidden="true">✦</div>
+                    <div class="portal-decoration portal-star portal-star-two" aria-hidden="true">✧</div>
+                    <div class="portal-decoration portal-orbit" aria-hidden="true"></div>
+
+                    <div class="portal-content">
+
+                        <div class="portal-logo portal-logo-tads">
+                            <span>T</span>
+                        </div>
+
+                        <div class="plat-name">TADS Rewarded Ads</div>
+
+                        <div id="tads-reward-box" class="ad-reward-info">
+                            <div class="next-ad-title">NEXT AD</div>
+
+                            <div id="tads-bonus-text" class="reward-points-text">
+                                💰 Reward: 60 Pts
+                            </div>
+
+                            <div id="tads-desc-text" class="reward-tip">
+                                Watch the rewarded ad to earn points.
+                            </div>
+                        </div>
+
+                        <div id="tads-count" class="plat-counter">0/5 Ads</div>
+
+                        <button
+                            id="tads-btn"
+                            class="action-btn-card tads-bg portal-watch-btn"
+                            onclick="startTADS()"
+                        >
+                            Watch Ad
+                        </button>
+
+                        <div
+                            id="tads-timer"
+                            class="timer-display"
+                            style="display:none;"
+                        >
+                            ⏳ Next ad available in 15s
+                        </div>
+
                     </div>
-                    <div id="admaven-reward-box" class="ad-reward-info">
-                        <div class="next-ad-title">🔵 NEXT AD</div>
-                        <div id="admaven-bonus-text" class="reward-points-text">💰 Reward: 50 Pts</div>
-                        <div id="admaven-desc-text" class="reward-tip" style="color:#ff7675;">⏳ Stay 10 seconds inside the link and press the reward button.</div>
-                    </div>
-                    <button id="admaven-btn" class="action-btn-card admaven-bg" onclick="processAdClick('AdMaven', 'link')">Open Link</button>
-                    <div id="admaven-timer" class="timer-display" style="display:none;">⏳ Verification Timer: 10s</div>
-                    <button id="admaven-verify-btn" class="action-btn-card verify-bg" style="display:none;" onclick="verifyLinkWormhole('AdMaven')">Verify Reward</button>
                 </div>
 
-                <!-- 6. كبسولة شركة HivePost Transmission (إعلان واحد كل 24 ساعة) -->
-                <div class="ad-block-card border-hivepost">
-                    <div class="ad-block-header">
-                        <span class="plat-name">HivePost Transmission</span>
-                        <span id="hivepost-count" class="plat-counter">0/1 Ad</span>
+                <!-- 6. Adloop Fiery Red Cosmic Portal -->
+                <div class="ad-block-card portal-card portal-adloop border-adloop">
+
+                    <div class="portal-decoration portal-star portal-star-one" aria-hidden="true">✦</div>
+                    <div class="portal-decoration portal-star portal-star-two" aria-hidden="true">✧</div>
+                    <div class="portal-decoration portal-orbit" aria-hidden="true"></div>
+
+                    <div class="portal-content">
+
+                        <div class="portal-logo portal-logo-adloop">
+                            <span>A</span>
+                        </div>
+
+                        <div class="plat-name">Adloop Rewarded Ads</div>
+
+                        <div id="adloop-reward-box" class="ad-reward-info">
+                            <div class="next-ad-title">NEXT AD</div>
+
+                            <div id="adloop-bonus-text" class="reward-points-text">
+                                💰 Reward: 50 Pts
+                            </div>
+
+                            <div id="adloop-desc-text" class="reward-tip">
+                                Watch the rewarded ad to earn points.
+                            </div>
+                        </div>
+
+                        <div id="adloop-count" class="plat-counter">0/5 Ads</div>
+
+                        <button
+                            id="adloop-btn"
+                            class="action-btn-card adloop-bg portal-watch-btn"
+                            onclick="startAdloop()"
+                        >
+                            Watch Ad
+                        </button>
+
+                        <div
+                            id="adloop-timer"
+                            class="timer-display"
+                            style="display:none;"
+                        >
+                            ⏳ Next ad available in 15s
+                        </div>
+
                     </div>
-                    <div id="hivepost-reward-box" class="ad-reward-info">
-                        <div class="next-ad-title">🔵 NEXT AD</div>
-                        <div id="hivepost-bonus-text" class="reward-points-text">💰 Reward: 50 Pts</div>
-                        <div id="hivepost-desc-text" class="reward-tip" style="color:#ff7675;">⏳ Stay 10 seconds inside the link and press the reward button.</div>
-                    </div>
-                    <button id="hivepost-btn" class="action-btn-card hivepost-bg" onclick="processAdClick('HivePost', 'link')">Open Link</button>
-                    <div id="hivepost-timer" class="timer-display" style="display:none;">⏳ Verification Timer: 10s</div>
-                    <button id="hivepost-verify-btn" class="action-btn-card verify-bg" style="display:none;" onclick="verifyLinkWormhole('HivePost')">Verify Reward</button>
                 </div>
-            </div>
+
             <button
-    id="rewards-history-btn"
-    class="action-btn ref-btn"
-    style="margin-top:20px;"
-    onclick="openRewardsHistory()"
->
-    🎁 Rewards History
-</button>
+                id="rewards-history-btn"
+                class="action-btn ref-btn rewards-history-cosmic"
+                style="margin-top:20px;"
+                onclick="openRewardsHistory()"
+            >
+                <span class="rewards-history-icon">🎁</span>
+                <span>Rewards History</span>
+                <span class="rewards-history-arrow">✦</span>
+            </button>
 
         </div>
+
 
         <!-- 💳 التبويب الثالث: محطة السحب والمحفظة (Wallet Tab) -->
         <div id="wallet-page" class="page">
@@ -1416,6 +1578,18 @@
         let userId = 0;
         let globalUsername = "Cosmo_User";
        const BACKEND_URL = window.location.origin;
+
+        const TADS_WIDGET_ID = "YOUR_TADS_WIDGET_ID";
+
+        let tadsControllerPromise = null;
+        let tadsStarting = false;
+
+
+        // ADLOOP CONFIGURATION
+
+        const ADLOOP_ID = "YOUR_ADLOOP_ID";
+
+        let adloopStarting = false;
 
         const urlParams = new URLSearchParams(window.location.search);
         userId = urlParams.get('id') || 0;
@@ -4521,50 +4695,34 @@ function startSpinCooldown(seconds) {
 
             // جداول ومصفوفات النقاط التناقصية الصارمة للشركات الـ 6 بالترتيب الكامل
             const adsgramPoints = [100, 75, 50, 40, 30];
-            const richadsPoints = [40, 20, 10, 5, 5];
-            const monetagPoints = [40, 20, 10, 5];
-            const tonadsPoints = [80, 50, 30, 20, 15];
-            const admavenPoints = [50];
-            const hivepostPoints = [50];
+            const richadsPoints = [40, 30, 20, 10, 5];
+            const gigapubPoints = [60, 45, 35, 25, 15];
+            const cleanadsPoints = [60, 45, 35, 25, 15];
+            const tadsPoints = [60, 45, 35, 25, 15];
+            const adloopPoints = [50, 40, 30, 20, 10];
 
-            const adsgramTipsEn = [
-                "✨ Watch gives 25 Pts, Click gives 75 Pts bonus!", "✨ Watch gives 25 Pts, Click gives 50 Pts bonus!",
-                "✨ Watch gives 25 Pts, Click gives 25 Pts bonus!", "✨ Watch gives 15 Pts, Click gives 25 Pts bonus!",
-                "✨ Watch gives 15 Pts, Click gives 15 Pts bonus!"
-            ];
-            const adsgramTipsAr = [
-                "✨ المشاهدة تمنحك 25 نقطة، والنقر يمنحك 75 نقطة بونص إضافية!", "✨ المشاهدة تمنحك 25 نقطة، والنقر يمنحك 50 نقطة بونص إضافية!",
-                "✨ المشاهدة تمنحك 25 نقطة، والنقر يمنحك 25 نقطة بونص إضافية!", "✨ المشاهدة تمنحك 15 نقطة، والنقر يمنحك 25 نقطة بونص إضافية!",
-                "✨ المشاهدة تمنحك 15 نقطة، والنقر يمنحك 15 نقطة بونص إضافية!"
-            ];
 
-            const tonadsTipsEn = [
-                "✨ Watch gives 20 Pts, Click gives 60 Pts bonus!", "✨ Watch gives 20 Pts, Click gives 30 Pts bonus!",
-                "✨ Watch gives 15 Pts, Click gives 15 Pts bonus!", "✨ Watch gives 10 Pts, Click gives 10 Pts bonus!",
-                "✨ Watch gives 5 Pts, Click gives 10 Pts bonus!"
-            ];
-            const tonadsTipsAr = [
-                "✨ المشاهدة تمنحك 20 نقطة، والنقر يمنحك 60 نقطة بونص إضافية!", "✨ المشاهدة تمنحك 20 نقطة، والنقر يمنحك 30 نقطة بونص إضافية!",
-                "✨ المشاهدة تمنحك 15 نقطة، والنقر يمنحك 15 نقطة بونص إضافية!", "✨ المشاهدة تمنحك 10 نقاط، والنقر يمنحك 10 نقاط بونص إضافية!",
-                "✨ المشاهدة تمنحك 5 نقاط، والنقر يمنحك 10 نقاط بونص إضافية!"
-            ];
-
-            updateAdCard("adsgram", states["AdsGram"] || {index: 0, cooldown: false, remaining_seconds: 0}, 5, adsgramPoints, adsgramTipsEn, adsgramTipsAr);
-            updateAdCard("richads", states["RichAdsGram"] || {index: 0, cooldown: false, remaining_seconds: 0}, 5, richadsPoints, null, null);
-            updateAdCard("monetag", states["Monetag"] || {index: 0, cooldown: false, remaining_seconds: 0}, 4, monetagPoints, null, null);
-            updateAdCard("tonads", states["TonAds"] || {index: 0, cooldown: false, remaining_seconds: 0}, 5, tonadsPoints, tonadsTipsEn, tonadsTipsAr);
-            updateAdCard("admaven", states["AdMaven"] || {index: 0, cooldown: false, remaining_seconds: 0}, 1, admavenPoints, null, null);
-            updateAdCard("hivepost", states["HivePost"] || {index: 0, cooldown: false, remaining_seconds: 0}, 1, hivepostPoints, null, null);
+            updateAdCard("adsgram", states["AdsGram"] || {index: 0, cooldown: false, remaining_seconds: 0}, 5, adsgramPoints, null, null);
+            updateAdCard("richads", states["RichAds"] || {index: 0, cooldown: false, remaining_seconds: 0}, 5, richadsPoints, null, null);
+            updateAdCard("gigapub", states["GigaPub"] || {index: 0, cooldown: false, remaining_seconds: 0}, 5, gigapubPoints, null, null);
+            updateAdCard("cleanads", states["CleanAds"] || {index: 0, cooldown: false, remaining_seconds: 0}, 5, cleanadsPoints, null, null);
+            updateAdCard("tads", states["TADS"] || {index: 0, cooldown: false, remaining_seconds: 0}, 5, tadsPoints, null, null);
+            updateAdCard("adloop", states["Adloop"] || {index: 0, cooldown: false, remaining_seconds: 0}, 5, adloopPoints, null, null);
 
             const spinState = states["SpinWheel"] || {
-    cooldown: false,
-    remaining_seconds: 0
-};
+                cooldown: false,
+                remaining_seconds: 0
+            };
+
 
 startSpinCooldown(
     spinState.cooldown ? spinState.remaining_seconds : 0
 );
         }
+
+
+        let gigapubCooldownTimer = null;
+        let cleanadsCooldownTimer = null;
 
         function updateAdCard(id, state, maxCount, pointArray, tipsEn, tipsAr) {
             const countBtn = document.getElementById(`${id}-count`);
@@ -4572,21 +4730,195 @@ startSpinCooldown(
             const descText = document.getElementById(`${id}-desc-text`);
             const mainBtn = document.getElementById(`${id}-btn`);
 
-            if(countBtn) countBtn.innerText = `${state.index}/${maxCount} ${currentLang === 'en' ? 'Ads' : 'إعلانات'}`;
+            if(countBtn) {
+                countBtn.innerText = `${state.index}/${maxCount} ${currentLang === 'en' ? 'Ads' : 'إعلانات'}`;
+            }
+
+            // GIGAPUB CUSTOM COOLDOWN DISPLAY
+
+            if(id === 'gigapub') {
+
+                if(gigapubCooldownTimer) {
+                    clearInterval(gigapubCooldownTimer);
+                    gigapubCooldownTimer = null;
+                }
+
+                if(state.cooldown && mainBtn) {
+
+                    mainBtn.disabled = true;
+                    mainBtn.classList.add('disabled-btn');
+
+                    const cooldownEnd = Date.now() + (state.remaining_seconds * 1000);
+
+                    const updateGigapubTimer = () => {
+                        const remaining = Math.max(
+                            0,
+                            Math.ceil((cooldownEnd - Date.now()) / 1000)
+                        );
+
+                        if(remaining > 0) {
+                            mainBtn.innerText = `⏳ ${currentLang === 'en' ? 'Wait ' : 'انتظر '}${formatTime(remaining)}`;
+
+                            if(bonusText) {
+                                bonusText.innerText = state.index >= 5
+                                    ? (currentLang === 'en' ? '🔒 12-hour cooldown' : '🔒 انتظار 12 ساعة')
+                                    : (currentLang === 'en' ? '⏳ 15-second cooldown' : '⏳ انتظار 15 ثانية');
+                            }
+
+                        } else {
+                            clearInterval(gigapubCooldownTimer);
+                            gigapubCooldownTimer = null;
+
+                            mainBtn.disabled = false;
+                            mainBtn.classList.remove('disabled-btn');
+                            mainBtn.innerText = currentLang === 'en' ? 'Watch Ad' : 'شاهد الإعلان';
+
+                            fetchUserData();
+                        }
+                    };
+
+                    updateGigapubTimer();
+
+                    gigapubCooldownTimer = setInterval(updateGigapubTimer, 1000);
+
+                    return;
+                }
+
+                if(mainBtn) {
+                    mainBtn.disabled = false;
+                    mainBtn.classList.remove('disabled-btn');
+                    mainBtn.innerText = currentLang === 'en' ? 'Watch Ad' : 'شاهد الإعلان';
+                }
+
+                if(state.index < maxCount) {
+                    const currentPoints = pointArray[state.index];
+
+                    if(bonusText) {
+                        bonusText.innerText = currentLang === 'en'
+                            ? `💰 Reward: ${currentPoints} Pts`
+                            : `💰 المكافأة: ${currentPoints} نقطة`;
+                    }
+                }
+
+                return;
+            }
+
+            // CLEANADS CUSTOM COOLDOWN DISPLAY
+
+            if(id === 'cleanads') {
+
+                if(cleanadsCooldownTimer) {
+                    clearInterval(cleanadsCooldownTimer);
+                    cleanadsCooldownTimer = null;
+                }
+
+                if(state.cooldown && mainBtn) {
+
+                    mainBtn.disabled = true;
+                    mainBtn.classList.add('disabled-btn');
+
+                    const cooldownEnd =
+                        Date.now() + (state.remaining_seconds * 1000);
+
+                    const updateCleanAdsTimer = () => {
+
+                        const remaining = Math.max(
+                            0,
+                            Math.ceil((cooldownEnd - Date.now()) / 1000)
+                        );
+
+                        if(remaining > 0) {
+
+                            mainBtn.innerText =
+                                `⏳ ${currentLang === 'en' ? 'Wait ' : 'انتظري '}${formatTime(remaining)}`;
+
+                            if(bonusText) {
+                                bonusText.innerText = state.index >= 5
+                                    ? (currentLang === 'en' ? '🔒 12-hour cooldown' : '🔒 انتظار 12 ساعة')
+                                    : (currentLang === 'en' ? '⏳ 15-second cooldown' : '⏳ انتظار 15 ثانية');
+                            }
+
+                        } else {
+
+                            clearInterval(cleanadsCooldownTimer);
+                            cleanadsCooldownTimer = null;
+
+                            mainBtn.disabled = false;
+                            mainBtn.classList.remove('disabled-btn');
+                            mainBtn.innerText =
+                                currentLang === 'en' ? 'Watch Ad' : 'شاهد الإعلان';
+
+                            fetchUserData();
+                        }
+                    };
+
+                    updateCleanAdsTimer();
+
+                    cleanadsCooldownTimer = setInterval(
+                        updateCleanAdsTimer,
+                        1000
+                    );
+
+                    return;
+                }
+
+                if(mainBtn) {
+                    mainBtn.disabled = false;
+                    mainBtn.classList.remove('disabled-btn');
+                    mainBtn.innerText =
+                        currentLang === 'en' ? 'Watch Ad' : 'شاهد الإعلان';
+                }
+
+                if(state.index < maxCount && bonusText) {
+
+                    const currentPoints = pointArray[state.index];
+
+                    bonusText.innerText = currentLang === 'en'
+                        ? `💰 Reward: ${currentPoints} Pts`
+                        : `💰 المكافأة: ${currentPoints} نقطة`;
+                }
+
+                return;
+            }
+
+            // EXISTING BEHAVIOR FOR OTHER AD COMPANIES
 
             if(state.cooldown) {
-                if(mainBtn) { mainBtn.classList.add('disabled-btn'); mainBtn.innerText = `⏳ ${formatTime(state.remaining_seconds)}`; }
-                if(bonusText) bonusText.innerText = currentLang === 'en' ? "⚡ Sector Locked" : "⚡ القسم مقفل مؤقتاً";
+                if(mainBtn) {
+                    mainBtn.classList.add('disabled-btn');
+                    mainBtn.innerText = `⏳ ${formatTime(state.remaining_seconds)}`;
+                }
+
+                if(bonusText) {
+                    bonusText.innerText = currentLang === 'en' ? "⚡ Sector Locked" : "⚡ القسم مقفل مؤقتاً";
+                }
+
                 return;
             }
+
             if(state.index >= maxCount) {
-                if(mainBtn) { mainBtn.classList.add('disabled-btn'); mainBtn.innerText = currentLang === 'en' ? "🚫 Complete" : "🚫 مكتمل"; }
+                if(mainBtn) {
+                    mainBtn.classList.add('disabled-btn');
+                    mainBtn.innerText = currentLang === 'en' ? "🚫 Complete" : "🚫 مكتمل";
+                }
+
                 return;
             }
+
             const currentPoints = pointArray[state.index] || pointArray[pointArray.length - 1];
-            if(bonusText) bonusText.innerText = currentLang === 'en' ? `💰 Reward: ${currentPoints} Pts` : `💰 المكافأة: ${currentPoints} نقطة`;
-            if(descText && tipsEn && tipsAr) { descText.innerText = currentLang === 'en' ? tipsEn[state.index] : tipsAr[state.index]; }
+
+            if(bonusText) {
+                bonusText.innerText = currentLang === 'en'
+                    ? `💰 Reward: ${currentPoints} Pts`
+                    : `💰 المكافأة: ${currentPoints} نقطة`;
+            }
+
+            if(descText && tipsEn && tipsAr) {
+                descText.innerText = currentLang === 'en' ? tipsEn[state.index] : tipsAr[state.index];
+            }
         }
+
+
         function processAdClick(platform, type) {
             const mainBtn = document.getElementById(`${platform.toLowerCase()}-btn`);
 
@@ -4628,7 +4960,7 @@ startSpinCooldown(
                         else { clearInterval(activeTimers[platform]); timerDiv.style.display = 'none'; if(verifyBtn) verifyBtn.style.display = 'block'; }
                     }, 1000);
                 }
-                tg.openLink("https://monetag.com");
+                
             }
         }
 
@@ -4641,7 +4973,653 @@ startSpinCooldown(
         }
 
 
+        let gigapubAdInProgress = false;
 
+        async function startGigapubAd() {
+
+            if (gigapubAdInProgress) {
+                return;
+            }
+
+            const mainBtn = document.getElementById('gigapub-btn');
+
+            if (!mainBtn || mainBtn.disabled) {
+                return;
+            }
+
+            if (typeof window.showGiga !== 'function') {
+                alert(
+                    currentLang === 'en'
+                        ? 'GigaPub SDK is not ready. Please try again.'
+                        : 'إعلانات GigaPub لم تجهز بعد، حاولي مرة أخرى.'
+                );
+                return;
+            }
+
+            gigapubAdInProgress = true;
+
+            mainBtn.disabled = true;
+            mainBtn.classList.add('disabled-btn');
+            mainBtn.innerText = currentLang === 'en'
+                ? 'Loading Ad...'
+                : 'جاري تحميل الإعلان...';
+
+            try {
+
+                await window.showGiga();
+
+                const response = await fetch(`${BACKEND_URL}/api/reward`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Telegram-Init-Data': tg.initData
+                    },
+                    body: JSON.stringify({
+                        platform: 'GigaPub'
+                    })
+                });
+
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                    alert(result.error || 'Reward could not be added.');
+                } else {
+                    alert(
+                        currentLang === 'en'
+                            ? `Congratulations! You earned ${result.points_added} points!`
+                            : `مبروك! حصلتِ على ${result.points_added} نقطة!`
+                    );
+                }
+
+            } catch (error) {
+
+                console.error('GigaPub Ad Error:', error);
+
+                alert(
+                    currentLang === 'en'
+                        ? 'The ad was not completed or could not be loaded. No reward was added.'
+                        : 'لم يكتمل الإعلان أو تعذر تحميله. لم تتم إضافة المكافأة.'
+                );
+
+            } finally {
+
+                gigapubAdInProgress = false;
+
+                await fetchUserData();
+            }
+        }
+
+
+
+let cleanadsAdInProgress = false;
+let cleanadsAdController = null;
+
+async function startCleanAds() {
+
+    if (cleanadsAdInProgress) {
+        return;
+    }
+
+    const mainBtn = document.getElementById('cleanads-btn');
+
+    if (!mainBtn || mainBtn.disabled) {
+        return;
+    }
+
+    if (typeof window.CleanAds === 'undefined') {
+        alert(
+            currentLang === 'en'
+                ? 'CleanAds SDK is not ready. Please try again.'
+                : 'إعلانات CleanAds لم تجهز بعد، حاولي مرة أخرى.'
+        );
+        return;
+    }
+
+    const telegramUserId = tg?.initDataUnsafe?.user?.id;
+
+    if (!telegramUserId || !tg?.initData) {
+        alert(
+            currentLang === 'en'
+                ? 'Telegram authentication is missing.'
+                : 'تعذر التحقق من حساب تيليغرام.'
+        );
+        return;
+    }
+
+    cleanadsAdInProgress = true;
+
+    mainBtn.disabled = true;
+    mainBtn.classList.add('disabled-btn');
+    mainBtn.innerText = currentLang === 'en'
+        ? 'Loading Ad...'
+        : 'جاري تحميل الإعلان...';
+
+    try {
+
+        // GET CURRENT SERVER STATE BEFORE SHOWING THE AD
+
+        const initialResponse = await fetch(
+            `${BACKEND_URL}/api/user`,
+            {
+                method: 'GET',
+                headers: {
+                    'X-Telegram-Init-Data': tg.initData
+                }
+            }
+        );
+
+        if (!initialResponse.ok) {
+            throw new Error('Could not load current reward state');
+        }
+
+        const initialData = await initialResponse.json();
+
+        const initialIndex = Number(
+            initialData.ad_states?.CleanAds?.index ?? 0
+        );
+
+        // INITIALIZE CLEANADS
+
+        if (!cleanadsAdController) {
+
+            cleanadsAdController = window.CleanAds.init({
+                placementId: 'YOUR_CLEANADS_PLACEMENT_ID',
+                userId: String(telegramUserId),
+                test: false
+            });
+
+        }
+
+        // SHOW REWARDED AD
+
+        await cleanadsAdController.show();
+
+        mainBtn.innerText = currentLang === 'en'
+            ? 'Verifying Reward...'
+            : 'جاري التحقق من المكافأة...';
+
+        // WAIT FOR SERVER CALLBACK CONFIRMATION
+        // CHECK SERVER STATE EVERY SECOND, FOR UP TO 60 SECONDS
+
+        let rewardConfirmed = false;
+
+        for (let attempt = 0; attempt < 60; attempt++) {
+
+            await new Promise(resolve =>
+                setTimeout(resolve, 1000)
+            );
+
+            const checkResponse = await fetch(
+                `${BACKEND_URL}/api/user`,
+                {
+                    method: 'GET',
+                    headers: {
+                        'X-Telegram-Init-Data': tg.initData
+                    }
+                }
+            );
+
+            if (!checkResponse.ok) {
+                continue;
+            }
+
+            const checkData = await checkResponse.json();
+
+            const currentIndex = Number(
+                checkData.ad_states?.CleanAds?.index ?? 0
+            );
+
+            if (currentIndex > initialIndex) {
+
+                rewardConfirmed = true;
+                break;
+
+            }
+
+        }
+
+        if (rewardConfirmed) {
+
+            await fetchUserData();
+
+            alert(
+                currentLang === 'en'
+                    ? 'Reward confirmed successfully!'
+                    : 'تم تأكيد المكافأة وإضافتها بنجاح!'
+            );
+
+        } else {
+
+            await fetchUserData();
+
+            alert(
+                currentLang === 'en'
+                    ? 'Reward verification is still pending. Please check your balance shortly.'
+                    : 'لا يزال تأكيد المكافأة قيد الانتظار. يرجى التحقق من رصيدك بعد قليل.'
+            );
+
+        }
+
+    } catch (error) {
+
+        console.error('CleanAds Error:', error);
+
+        alert(
+            currentLang === 'en'
+                ? `Ad not completed: ${error.reason || error.message || 'Unknown error'}. No reward was added.`
+                : 'لم يكتمل الإعلان أو تعذر التحقق منه. لم تتم إضافة المكافأة.'
+        );
+
+    } finally {
+
+        cleanadsAdInProgress = false;
+
+        await fetchUserData();
+
+    }
+
+}
+
+
+        // ADLOOP REWARD VERIFICATION
+
+        async function waitForAdloopReward(initialIndex) {
+
+            for (let attempt = 0; attempt < 90; attempt++) {
+
+                await new Promise(resolve =>
+                    setTimeout(resolve, 1000)
+                );
+
+                const response = await fetch(
+                    `${BACKEND_URL}/api/user`,
+                    {
+                        method: 'GET',
+                        headers: {
+                            'X-Telegram-Init-Data': tg.initData
+                        }
+                    }
+                );
+
+                if (!response.ok) {
+                    continue;
+                }
+
+                const data = await response.json();
+
+                const currentIndex = Number(
+                    data.ad_states?.Adloop?.index ?? 0
+                );
+
+                if (currentIndex > initialIndex) {
+                    await fetchUserData();
+                    return true;
+                }
+            }
+
+            await fetchUserData();
+            return false;
+        }
+
+
+        // ADLOOP SDK ADAPTER
+        // سيتم ربطه مع SDK الرسمي بعد التسجيل
+
+        async function showAdloopAd() {
+
+            throw new Error(
+                'Adloop SDK is not configured yet.'
+            );
+
+        }
+
+
+        // START ADLOOP REWARDED AD
+
+        async function startAdloop() {
+
+            if (adloopStarting) {
+                return;
+            }
+
+            const button = document.getElementById(
+                'adloop-btn'
+            );
+
+            const description = document.getElementById(
+                'adloop-desc-text'
+            );
+
+            if (!button) {
+                return;
+            }
+
+            if (ADLOOP_ID === 'YOUR_ADLOOP_ID') {
+
+                if (description) {
+                    description.textContent =
+                        'Adloop will be available after registration.';
+                }
+
+                return;
+            }
+
+            adloopStarting = true;
+
+            button.disabled = true;
+            button.textContent = 'Loading Ad...';
+
+            try {
+
+                const response = await fetch(
+                    `${BACKEND_URL}/api/user`,
+                    {
+                        method: 'GET',
+                        headers: {
+                            'X-Telegram-Init-Data': tg.initData
+                        }
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error(
+                        'Could not load Adloop user state.'
+                    );
+                }
+
+                const data = await response.json();
+
+                const adState =
+                    data.ad_states?.Adloop || {
+                        index: 0,
+                        cooldown: false,
+                        remaining_seconds: 0
+                    };
+
+                const initialIndex = Number(
+                    adState.index || 0
+                );
+
+                if (adState.cooldown) {
+
+                    await fetchUserData();
+
+                    if (description) {
+                        description.textContent =
+                            'Please wait until the next ad is available.';
+                    }
+
+                    return;
+                }
+
+                if (initialIndex >= 5) {
+
+                    await fetchUserData();
+
+                    return;
+                }
+
+                if (description) {
+                    description.textContent =
+                        'Please wait while the ad is loading...';
+                }
+
+                // Official Adloop SDK call will be connected here.
+                await showAdloopAd();
+
+                const rewardConfirmed =
+                    await waitForAdloopReward(initialIndex);
+
+                if (!rewardConfirmed && description) {
+                    description.textContent =
+                        'Reward confirmation is still pending. Please refresh shortly.';
+                }
+
+                await fetchUserData();
+
+            } catch (error) {
+
+                console.error(
+                    'Adloop error:',
+                    error
+                );
+
+                if (description) {
+                    description.textContent =
+                        'Adloop is not configured yet. Please try again later.';
+                }
+
+            } finally {
+
+                adloopStarting = false;
+
+                button.disabled = false;
+                button.textContent = 'Watch Ad';
+
+            }
+
+        }
+
+
+async function startTADS() {
+
+    if (tadsStarting) {
+        return;
+    }
+
+    const mainBtn = document.getElementById('tads-btn');
+
+    const description = document.getElementById(
+        'tads-desc-text'
+    );
+
+    if (!mainBtn || mainBtn.disabled) {
+        return;
+    }
+
+    if (
+        !window.tads ||
+        !window.tads.ads ||
+        typeof window.tads.ads.init !== 'function'
+    ) {
+        alert(
+            currentLang === 'en'
+                ? 'TADS SDK is not ready. Please try again.'
+                : 'إعلانات TADS لم تجهز بعد، حاولي مرة أخرى.'
+        );
+        return;
+    }
+
+    if (!tg?.initData || !tg?.initDataUnsafe?.user?.id) {
+        alert(
+            currentLang === 'en'
+                ? 'Telegram authentication is missing.'
+                : 'تعذر التحقق من حساب تيليغرام.'
+        );
+        return;
+    }
+
+    tadsStarting = true;
+
+    mainBtn.disabled = true;
+    mainBtn.classList.add('disabled-btn');
+
+    mainBtn.innerText = currentLang === 'en'
+        ? 'Loading Ad...'
+        : 'جاري تحميل الإعلان...';
+
+    try {
+
+        // GET CURRENT SERVER STATE
+
+        const initialResponse = await fetch(
+            `${BACKEND_URL}/api/user`,
+            {
+                method: 'GET',
+                headers: {
+                    'X-Telegram-Init-Data': tg.initData
+                }
+            }
+        );
+
+        if (!initialResponse.ok) {
+            throw new Error('Could not load TADS reward state');
+        }
+
+        const initialData = await initialResponse.json();
+
+        const initialIndex = Number(
+            initialData.ad_states?.TADS?.index ?? 0
+        );
+
+        const initialCooldown = Boolean(
+            initialData.ad_states?.TADS?.cooldown
+        );
+
+        if (initialCooldown) {
+            await fetchUserData();
+            return;
+        }
+
+        // INITIALIZE TADS
+
+        if (!tadsControllerPromise) {
+
+            tadsControllerPromise = window.tads.ads.init({
+
+                placement: TADS_WIDGET_ID,
+
+                type: 'FULLSCREEN_REWARDED',
+
+                onShowReward: function (adId) {
+
+                    console.log(
+                        'TADS ad impression:',
+                        adId
+                    );
+
+                    if (description) {
+                        description.textContent =
+                            currentLang === 'en'
+                                ? 'Ad completed. Verifying reward...'
+                                : 'اكتمل الإعلان، جاري التحقق من المكافأة...';
+                    }
+
+                },
+
+                onAdsNotFound: function () {
+
+                    if (description) {
+                        description.textContent =
+                            currentLang === 'en'
+                                ? 'No ad is available right now.'
+                                : 'لا يوجد إعلان متاح حالياً.';
+                    }
+
+                }
+
+            });
+
+        }
+
+        const controller = await tadsControllerPromise;
+
+        if (
+            !controller ||
+            typeof controller.showAd !== 'function'
+        ) {
+            throw new Error('TADS controller is unavailable');
+        }
+
+        // SHOW AD
+
+        await controller.showAd();
+
+        mainBtn.innerText = currentLang === 'en'
+            ? 'Verifying Reward...'
+            : 'جاري التحقق من المكافأة...';
+
+        // WAIT FOR VERIFIED SERVER REWARD
+
+        let rewardConfirmed = false;
+
+        for (let attempt = 0; attempt < 60; attempt++) {
+
+            await new Promise(resolve =>
+                setTimeout(resolve, 1000)
+            );
+
+            const checkResponse = await fetch(
+                `${BACKEND_URL}/api/user`,
+                {
+                    method: 'GET',
+                    headers: {
+                        'X-Telegram-Init-Data': tg.initData
+                    }
+                }
+            );
+
+            if (!checkResponse.ok) {
+                continue;
+            }
+
+            const checkData = await checkResponse.json();
+
+            const currentIndex = Number(
+                checkData.ad_states?.TADS?.index ?? 0
+            );
+
+            if (currentIndex > initialIndex) {
+                rewardConfirmed = true;
+                break;
+            }
+
+        }
+
+        await fetchUserData();
+
+        if (rewardConfirmed) {
+
+            alert(
+                currentLang === 'en'
+                    ? 'TADS reward confirmed successfully!'
+                    : 'تم تأكيد مكافأة TADS وإضافتها بنجاح!'
+            );
+
+        } else {
+
+            alert(
+                currentLang === 'en'
+                    ? 'Reward verification is pending. Please check your balance shortly.'
+                    : 'تأكيد المكافأة لا يزال قيد الانتظار. تحققي من رصيدك لاحقاً.'
+            );
+
+        }
+
+    } catch (error) {
+
+        console.error('TADS Error:', error);
+
+        tadsControllerPromise = null;
+
+        alert(
+            currentLang === 'en'
+                ? 'The ad could not be completed or verified. No reward was added.'
+                : 'تعذر إكمال الإعلان أو التحقق منه. لم تتم إضافة المكافأة.'
+        );
+
+    } finally {
+
+        tadsStarting = false;
+
+        mainBtn.disabled = false;
+        mainBtn.classList.remove('disabled-btn');
+
+        await fetchUserData();
+
+    }
+
+}
 
 
 async function startCosmicSpin() {
@@ -4887,7 +5865,6 @@ async function startCosmicSpin() {
     }
 
 }
-
 
 
 
@@ -5191,10 +6168,10 @@ function toggleLanguage() {
     const adButtons = [
         ['adsgram-btn', 'Watch Ad', 'شاهد الإعلان'],
         ['richads-btn', 'Watch Ad', 'شاهد الإعلان'],
-        ['monetag-btn', 'Open Link', 'افتح الرابط'],
-        ['tonads-btn', 'Watch Ad', 'شاهد الإعلان'],
-        ['admaven-btn', 'Open Link', 'افتح الرابط'],
-        ['hivepost-btn', 'Open Link', 'افتح الرابط']
+        ['gigapub-btn', 'Watch Ad', 'شاهد الإعلان'],
+        ['cleanads-btn', 'Watch Ad', 'شاهد الإعلان'],
+        ['tads-btn', 'Watch Ad', 'شاهد الإعلان'],
+        ['adloop-btn', 'Watch Ad', 'شاهد الإعلان']
     ];
 
     adButtons.forEach(([id, en, arText]) => {
@@ -5209,17 +6186,17 @@ function toggleLanguage() {
             '✨ Watch the ad and claim your reward instantly.',
             '✨ شاهد الإعلان واحصل على مكافأتك فوراً.'
         ],
-        'monetag-desc-text': [
-            '⏳ Stay 10 seconds inside the link and press the reward button.',
-            '⏳ ابقَ داخل الرابط 10 ثوانٍ ثم اضغط زر المكافأة.'
+        'gigapub-desc-text': [
+            '✨ Watch the rewarded ad to earn your points.',
+            '✨ شاهد الإعلان لتحصل على نقاطك.'
         ],
-        'admaven-desc-text': [
-            '⏳ Stay 10 seconds inside the link and press the reward button.',
-            '⏳ ابقَ داخل الرابط 10 ثوانٍ ثم اضغط زر المكافأة.'
-        ],
-        'hivepost-desc-text': [
-            '⏳ Stay 10 seconds inside the link and press the reward button.',
-            '⏳ ابقَ داخل الرابط 10 ثوانٍ ثم اضغط زر المكافأة.'
+        'tads-desc-text': [
+            '🎬 Watch the rewarded ad to earn points.',
+            '🎬 شاهد الإعلان لتحصل على نقاطك.'
+            ],
+        'adloop-desc-text': [
+            '🎬 Watch the rewarded ad to earn points.',
+            '🎬 شاهد الإعلان لتحصل على نقاطك.'
         ]
     };
 
@@ -5284,8 +6261,10 @@ function toggleLanguage() {
         }
         let adsgramController = null;
         let adsgramCooldownActive = false;
+        let adsgramPendingRewardSessionId = null;
         let richadsController = null;
         let richadsCooldownActive = false;
+        let richadsPendingCompletionSession = null;
 
         const RICHADS_PUB_ID = "";
         const RICHADS_APP_ID = "";
@@ -5312,12 +6291,246 @@ function toggleLanguage() {
             return true;
         }
 
-    async function startAdsGramAd() {
+
+
+async function startRichAdsAd() {
+
+    const mainBtn = document.getElementById("richads-btn");
+
+    if (richadsCooldownActive) {
+        return;
+    }
+
+    if (!tg || !tg.initData) {
+        alert("Telegram authentication is unavailable.");
+        return;
+    }
+
+    richadsCooldownActive = true;
+
+    if (mainBtn) {
+        mainBtn.disabled = true;
+        mainBtn.classList.add("disabled-btn");
+        mainBtn.innerText = "Loading Ad...";
+    }
+
+    let sessionId = null;
+    let adResolved = false;
+
+    async function completeRichAdsReward(id) {
+
+        const response = await fetch(
+            `${BACKEND_URL}/api/richads/complete`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-Telegram-Init-Data": tg.initData
+                },
+                body: JSON.stringify({
+                    session_id: id
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.error || "RichAds reward failed"
+            );
+        }
+
+        richadsPendingCompletionSession = null;
+
+        alert(
+            `Congratulations! You earned ${result.points_added} points!`
+        );
+
+        await fetchUserData();
+    }
+
+    function finishRichAdsCooldown() {
+
+        let remaining = 15;
+
+        if (mainBtn) {
+            mainBtn.innerText = `Wait ${remaining}s`;
+        }
+
+        const timer = setInterval(() => {
+
+            remaining--;
+
+            if (remaining > 0) {
+
+                if (mainBtn) {
+                    mainBtn.innerText = `Wait ${remaining}s`;
+                }
+
+                return;
+            }
+
+            clearInterval(timer);
+
+            richadsCooldownActive = false;
+
+            if (mainBtn) {
+                mainBtn.disabled = false;
+                mainBtn.classList.remove("disabled-btn");
+                mainBtn.innerText = "Watch Ad";
+            }
+
+        }, 1000);
+    }
+
+    try {
+
+        // Retry a previously successful ad reward
+        if (richadsPendingCompletionSession) {
+
+            await completeRichAdsReward(
+                richadsPendingCompletionSession
+            );
+
+            finishRichAdsCooldown();
+            return;
+        }
+
+        // Initialize RichAds SDK
+        if (!richadsController) {
+
+            const initialized = initializeRichAds();
+
+            if (!initialized) {
+                throw new Error(
+                    "RichAds is not configured yet."
+                );
+            }
+        }
+
+        if (
+            typeof richadsController.triggerInterstitialVideo
+            !== "function"
+        ) {
+            throw new Error(
+                "RichAds video method is unavailable."
+            );
+        }
+
+        // Register a new session with our backend
+        const startResponse = await fetch(
+            `${BACKEND_URL}/api/richads/start`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-Telegram-Init-Data": tg.initData
+                },
+                body: JSON.stringify({})
+            }
+        );
+
+        const startResult = await startResponse.json();
+
+        if (
+            !startResponse.ok ||
+            !startResult.success ||
+            !startResult.session_id
+        ) {
+            throw new Error(
+                startResult.error || "Could not start RichAds session."
+            );
+        }
+
+        sessionId = startResult.session_id;
+
+        // Display the official RichAds video ad
+        await richadsController.triggerInterstitialVideo();
+
+        adResolved = true;
+
+        // Keep session ID if reward request needs retry
+        richadsPendingCompletionSession = sessionId;
+
+        // Complete reward through our independent backend
+        await completeRichAdsReward(sessionId);
+
+    } catch (error) {
+
+        console.error("RichAds error:", error);
+
+        // Cancel only if the ad did not resolve successfully
+        if (sessionId && !adResolved) {
+
+            try {
+
+                await fetch(
+                    `${BACKEND_URL}/api/richads/cancel`,
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-Telegram-Init-Data": tg.initData
+                        },
+                        body: JSON.stringify({
+                            session_id: sessionId
+                        })
+                    }
+                );
+
+            } catch (cancelError) {
+
+                console.error(
+                    "RichAds cancellation error:",
+                    cancelError
+                );
+            }
+        }
+
+        if (adResolved) {
+
+            alert(
+                "The ad finished, but reward confirmation failed. Press Watch Ad again to retry the reward."
+            );
+
+        } else {
+
+            alert(
+                error.message || "RichAds ad could not be displayed."
+            );
+        }
+
+    } finally {
+
+        if (adResolved) {
+
+            finishRichAdsCooldown();
+
+        } else {
+
+            richadsCooldownActive = false;
+
+            if (mainBtn) {
+                mainBtn.disabled = false;
+                mainBtn.classList.remove("disabled-btn");
+                mainBtn.innerText = "Watch Ad";
+            }
+        }
+    }
+}
+
+
+
+async function startAdsGramAd() {
     const btn = document.getElementById('adsgram-btn');
 
-    if (btn.disabled) return;
+    if (!btn || btn.disabled) return;
 
-    if (!window.Adsgram) {
+    if (
+        !adsgramPendingRewardSessionId &&
+        !window.Adsgram
+    ) {
         alert('AdsGram SDK is not loaded. Please try again.');
         return;
     }
@@ -5325,184 +6538,384 @@ function toggleLanguage() {
     btn.disabled = true;
     btn.classList.add('disabled-btn');
 
-    try {
-        // Register the ad session with the server
-        const sessionResponse = await fetch(`${BACKEND_URL}/api/adsgram/start`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-Telegram-Init-Data': tg.initData
-            },
-            body: JSON.stringify({})
-        });
+    let sessionId = adsgramPendingRewardSessionId;
 
-        const session = await sessionResponse.json();
+    async function cancelAdsGramSession() {
+        if (!sessionId) return;
 
-        if (!sessionResponse.ok || !session.success) {
+        try {
+            const cancelResponse = await fetch(
+                `${BACKEND_URL}/api/adsgram/cancel`,
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Telegram-Init-Data': tg.initData
+                    },
+                    body: JSON.stringify({
+                        session_id: sessionId
+                    })
+                }
+            );
 
-            if (sessionResponse.status === 429 && session.remaining_seconds > 0) {
+            if (!cancelResponse.ok) {
+                console.warn(
+                    'AdsGram cancellation failed:',
+                    cancelResponse.status
+                );
+            }
 
-                let remaining = Math.ceil(Number(session.remaining_seconds));
-                const originalText = btn.innerText;
+        } catch (error) {
+            console.error(
+                'AdsGram cancellation error:',
+                error
+            );
+        }
+    }
 
-                adsgramCooldownActive = true;
-                btn.disabled = true;
-                btn.classList.add('disabled-btn');
+    async function completeAdsGramReward(id) {
 
-                const updateCountdown = () => {
-                    btn.innerText = currentLang === 'en'
-                        ? `⏳ Wait ${remaining}s`
-                        : `⏳ انتظر ${remaining}ث`;
+        for (let attempt = 0; attempt < 2; attempt++) {
+
+            try {
+                const response = await fetch(
+                    `${BACKEND_URL}/api/adsgram/complete`,
+                    {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-Telegram-Init-Data': tg.initData
+                        },
+                        body: JSON.stringify({
+                            session_id: id
+                        })
+                    }
+                );
+
+                const data = await response.json().catch(
+                    () => ({})
+                );
+
+                if (response.ok && data.success) {
+                    return {
+                        success: true,
+                        data: data
+                    };
+                }
+
+                if (response.status >= 500 && attempt === 0) {
+                    await new Promise(resolve => {
+                        setTimeout(resolve, 1000);
+                    });
+
+                    continue;
+                }
+
+                return {
+                    success: false,
+                    retryable:
+                        response.status >= 500 ||
+                        response.status === 429,
+                    error: data.error ||
+                        'Could not process reward.'
                 };
 
+            } catch (error) {
+
+                console.warn(
+                    'AdsGram reward request failed:',
+                    error
+                );
+
+                if (attempt === 0) {
+                    await new Promise(resolve => {
+                        setTimeout(resolve, 1000);
+                    });
+
+                    continue;
+                }
+
+                return {
+                    success: false,
+                    retryable: true,
+                    error: 'Connection failed. Press Watch Ad again to retry your reward.'
+                };
+            }
+        }
+
+        return {
+            success: false,
+            retryable: true,
+            error: 'Reward confirmation is still pending.'
+        };
+    }
+
+    function startAdsGramCooldown(seconds) {
+
+        if (!seconds || seconds <= 0) return;
+
+        let remaining = Math.ceil(seconds);
+        const originalText = btn.innerText;
+
+        adsgramCooldownActive = true;
+        btn.disabled = true;
+        btn.classList.add('disabled-btn');
+
+        const updateCountdown = () => {
+            btn.innerText = currentLang === 'en'
+                ? `⏳ Wait ${remaining}s`
+                : `⏳ انتظر ${remaining}ث`;
+        };
+
+        updateCountdown();
+
+        const timer = setInterval(() => {
+            remaining--;
+
+            if (remaining > 0) {
                 updateCountdown();
-
-                const timer = setInterval(() => {
-                    remaining--;
-
-                    if (remaining > 0) {
-                        updateCountdown();
-                    } else {
-                        clearInterval(timer);
-
-                        adsgramCooldownActive = false;
-                        btn.disabled = false;
-                        btn.classList.remove('disabled-btn');
-                        btn.innerText = originalText;
-                    }
-                }, 1000);
-
             } else {
-                alert(session.error || 'Could not start AdsGram session.');
+                clearInterval(timer);
+
+                adsgramCooldownActive = false;
+                btn.disabled = false;
+                btn.classList.remove('disabled-btn');
+                btn.innerText = originalText;
+            }
+        }, 1000);
+    }
+
+    try {
+
+        // RETRY PREVIOUS COMPLETED AD REWARD
+        // DO NOT SHOW ANOTHER AD
+        if (!sessionId) {
+
+            // REGISTER NEW SESSION
+            const sessionResponse = await fetch(
+                `${BACKEND_URL}/api/adsgram/start`,
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Telegram-Init-Data': tg.initData
+                    },
+                    body: JSON.stringify({})
+                }
+            );
+
+            const session = await sessionResponse.json();
+
+            if (!sessionResponse.ok || !session.success) {
+
+                if (
+                    sessionResponse.status === 429 &&
+                    session.remaining_seconds > 0
+                ) {
+                    startAdsGramCooldown(
+                        session.remaining_seconds
+                    );
+                } else {
+                    alert(
+                        session.error ||
+                        'Could not start AdsGram session.'
+                    );
+                }
+
+                return;
+            }
+
+            sessionId = session.session_id;
+
+            // INITIALIZE CONTROLLER
+            try {
+
+                if (!adsgramController) {
+
+                    adsgramController = window.Adsgram.init({
+                        blockId: "60195",
+                        debug: true,
+                        debugConsole: true,
+                        debugBannerType: "RewardedVideo"
+                    });
+                }
+
+                if (
+                    !adsgramController ||
+                    typeof adsgramController.show !== 'function'
+                ) {
+                    throw new Error(
+                        'AdsGram controller is unavailable.'
+                    );
+                }
+
+            } catch (initError) {
+
+                console.error(
+                    'AdsGram initialization error:',
+                    initError
+                );
+
+                await cancelAdsGramSession();
+
+                alert(
+                    'AdsGram could not initialize. No reward was added.'
+                );
+
+                return;
+            }
+
+            // SHOW AD
+            let result;
+
+            try {
+
+                result = await adsgramController.show();
+
+            } catch (showError) {
+
+                console.warn(
+                    'AdsGram ad was skipped or failed:',
+                    showError
+                );
+
+                await cancelAdsGramSession();
+
+                alert(
+                    currentLang === 'ar'
+                        ? 'لم يكتمل الإعلان، لم تتم إضافة أي نقاط.'
+                        : 'Ad was not completed. No reward added.'
+                );
+
+                return;
+            }
+
+            // VERIFY SDK RESULT
+            if (!result || !result.done || result.error) {
+
+                await cancelAdsGramSession();
+
+                alert(
+                    currentLang === 'ar'
+                        ? 'لم يكتمل الإعلان، لم تتم إضافة أي نقاط.'
+                        : 'Ad was not completed. No reward added.'
+                );
+
+                return;
+            }
+
+            // SAVE SESSION FOR SAFE RETRY
+            adsgramPendingRewardSessionId = sessionId;
+        }
+
+        // COMPLETE OR RETRY REWARD
+        const completion = await completeAdsGramReward(
+            sessionId
+        );
+
+        if (!completion.success) {
+
+            // KEEP SESSION ONLY WHEN RETRY MAY SUCCEED
+            if (!completion.retryable) {
+                adsgramPendingRewardSessionId = null;
+            }
+
+            alert(
+                completion.error ||
+                'Reward confirmation failed.'
+            );
+
+            if (completion.retryable) {
+                alert(
+                    currentLang === 'ar'
+                        ? 'الإعلان اكتمل، لكن تأكيد المكافأة لم يصل. اضغطي زر الإعلان مرة أخرى لإعادة المحاولة دون مشاهدة إعلان جديد.'
+                        : 'The ad was completed, but reward confirmation failed. Press Watch Ad again to retry without watching another ad.'
+                );
             }
 
             return;
         }
 
-        if (!adsgramController) {
-            adsgramController = window.Adsgram.init({
-                blockId: "60195",
-                debug: true,
-                debugConsole: true,
-                debugBannerType: "RewardedVideo"
-            });
-        }
+        const reward = completion.data;
 
-        const result = await adsgramController.show();
+        // CLEAR PENDING SESSION AFTER CONFIRMATION
+        adsgramPendingRewardSessionId = null;
 
-        if (result && result.done && !result.error) {
+        // SHOW REWARD NOTICE
+        const rewardNotice = document.createElement('div');
 
-            const rewardResponse = await fetch(`${BACKEND_URL}/api/adsgram/complete`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-Telegram-Init-Data': tg.initData
-                },
-                body: JSON.stringify({
-                    session_id: session.session_id
-                })
-            });
+        const isArabic = currentLang === 'ar';
 
-            const reward = await rewardResponse.json();
+        rewardNotice.innerHTML = `
+            <div style="
+                font-size:11px;
+                letter-spacing:1px;
+                color:#ffffff;
+                opacity:0.8;
+                margin-bottom:6px;
+            ">
+                ${isArabic ? 'تم استلام المكافأة' : 'REWARD RECEIVED'}
+            </div>
 
-            if (rewardResponse.ok && reward.success) {
-                const rewardNotice = document.createElement('div');
+            <div style="
+                font-size:23px;
+                font-weight:800;
+                color:#00F5D4;
+                text-shadow:0 0 8px rgba(0,245,212,0.7);
+            ">
+                +${reward.points_added}
+                ${isArabic ? 'نقطة' : 'Points'}
+            </div>
+        `;
 
-                const isArabic = currentLang === 'ar';
+        rewardNotice.style.cssText = `
+            position:fixed;
+            bottom:35px;
+            left:50%;
+            transform:translateX(-50%);
+            z-index:99999;
+            min-width:190px;
+            padding:13px 20px;
+            text-align:center;
+            direction:${isArabic ? 'rtl' : 'ltr'};
+            background:rgba(12,20,35,0.96);
+            border:1px solid rgba(0,245,212,0.65);
+            border-radius:14px;
+            box-shadow:0 0 18px rgba(0,245,212,0.18);
+            font-family:inherit;
+        `;
 
-                rewardNotice.innerHTML = `
-                    <div style="font-size:11px; letter-spacing:1px; color:#ffffff; opacity:0.8; margin-bottom:6px;">
-                        ${isArabic ? 'تم استلام المكافأة' : 'REWARD RECEIVED'}
-                    </div>
+        document.body.appendChild(rewardNotice);
 
-                    <div style="
-                        font-size:23px;
-                        font-weight:800;
-                        color:#00F5D4;
-                        text-shadow:0 0 8px rgba(0,245,212,0.7);
-                    ">
-                        +${reward.points_added} ${isArabic ? 'نقطة' : 'Points'}
-                    </div>
-                `;
+        setTimeout(() => {
+            rewardNotice.remove();
+        }, 3000);
 
-                rewardNotice.style.cssText = `
-                    position:fixed;
-                    bottom:35px;
-                    left:50%;
-                    transform:translateX(-50%);
-                    z-index:99999;
-                    min-width:190px;
-                    padding:13px 20px;
-                    text-align:center;
-                    direction:${isArabic ? 'rtl' : 'ltr'};
-                    background:rgba(12,20,35,0.96);
-                    border:1px solid rgba(0,245,212,0.65);
-                    border-radius:14px;
-                    box-shadow:0 0 18px rgba(0,245,212,0.18);
-                    font-family:inherit;
-                `;
+        await fetchUserData();
 
-                document.body.appendChild(rewardNotice);
-
-                setTimeout(() => {
-                    rewardNotice.remove();
-                }, 3000);
-
-                await fetchUserData();
-
-                // Start AdsGram cooldown automatically after reward
-                if (reward.cooldown_seconds > 0) {
-                    let remaining = reward.cooldown_seconds;
-                    const originalText = btn.innerText;
-
-                    adsgramCooldownActive = true;
-                    btn.disabled = true;
-                    btn.classList.add('disabled-btn');
-
-                    const updateCountdown = () => {
-                        btn.innerText = currentLang === 'en'
-                            ? `⏳ Wait ${remaining}s`
-                            : `⏳ انتظر ${remaining}ث`;
-                    };
-
-                    updateCountdown();
-
-                    const timer = setInterval(() => {
-                        remaining--;
-
-                        if (remaining > 0) {
-                            updateCountdown();
-                        } else {
-                            clearInterval(timer);
-
-                            adsgramCooldownActive = false;
-                            btn.disabled = false;
-                            btn.classList.remove('disabled-btn');
-                            btn.innerText = originalText;
-                        }
-                    }, 1000);
-                }
-
-
-            } else {
-                alert(reward.error || 'Could not process your reward.');
-            }
-
-        } else {
-            alert('Ad was not completed. No reward added.');
-        }
+        // START COOLDOWN
+        startAdsGramCooldown(
+            reward.cooldown_seconds || 15
+        );
 
     } catch (error) {
+
         console.error('AdsGram error:', error);
-        alert('Ad could not be completed. Please try again.');
+
+        alert(
+            'An unexpected AdsGram error occurred. Please try again.'
+        );
 
     } finally {
+
         if (!adsgramCooldownActive) {
             btn.disabled = false;
             btn.classList.remove('disabled-btn');
         }
     }
 }
+
+
 
 // ==========================================
 // 🚀 COSMIC TUNNEL - 3D GAME ENGINE
@@ -25139,6 +26552,7 @@ window.exitCloudJumperGame = function() {
 })();
 </script>    
 
-
+    <script src="https://ad.gigapub.tech/script?id=YOUR_PROJECT_ID"></script>
+    <script src="https://api.cleanads.ai/sdk/v1.js"></script>
 </body>
 </html>

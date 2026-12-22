@@ -7,6 +7,8 @@ import telebot
 import sqlite3
 import datetime
 import os
+import uuid
+import requests
 import threading
 from urllib.parse import urlencode, parse_qsl
 from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo
@@ -15,6 +17,32 @@ from flask import Flask, request, jsonify, send_from_directory
 TOKEN = os.environ.get("BOT_TOKEN")
 bot = telebot.TeleBot(TOKEN)
 app = Flask(__name__)
+CLEANADS_PLACEMENT_ID = "YOUR_CLEANADS_PLACEMENT_ID"
+
+CLEANADS_CALLBACK_SECRET = os.getenv(
+    "CLEANADS_CALLBACK_SECRET",
+    "YOUR_CLEANADS_SECRET"
+)
+TADS_WIDGET_ID = "YOUR_TADS_WIDGET_ID"
+
+TADS_SECRET = os.getenv(
+    "TADS_SECRET",
+    "YOUR_TADS_SECRET"
+)
+
+ADLOOP_ID = "YOUR_ADLOOP_ID"
+
+ADLOOP_SECRET = os.getenv(
+    "ADLOOP_SECRET",
+    "YOUR_ADLOOP_SECRET"
+)
+
+# HIVIEWS CONFIGURATION
+
+HIVIEWS_API_URL = "https://hiviews.net/sendMessage"
+
+HIVIEWS_API_KEY = "YOUR_HIVIEWS_API_KEY"
+
 def validate_telegram_data(init_data):
     if not TOKEN or not init_data:
         return None
@@ -185,11 +213,60 @@ def serve_index():
 @app.route('/style.css')
 def serve_css():
     return send_from_directory(os.getcwd(), 'style.css')
+
+def send_hiviews_welcome_ad(message):
+
+    if message.chat.type != "private":
+        return
+
+    if HIVIEWS_API_KEY == "YOUR_HIVIEWS_API_KEY":
+        return
+
+    try:
+
+        response = requests.post(
+            HIVIEWS_API_URL,
+            headers={
+                "Authorization": HIVIEWS_API_KEY,
+                "Content-Type": "application/json"
+            },
+            json={
+                "UserId": message.from_user.id,
+                "MessageId": message.message_id,
+                "UserFirstName": message.from_user.first_name,
+                "StartPlace": True
+            },
+            timeout=5
+        )
+
+        response_text = response.text.strip()
+
+        if response.status_code == 200:
+            print("HiViews response:", response_text)
+
+        elif response_text == "No posts found for this user":
+            print("HiViews: No ad available right now.")
+
+        else:
+            print(
+                "HiViews error:",
+                response.status_code,
+                response_text
+            )
+
+    except requests.RequestException as e:
+
+        print("HiViews request failed:", e)
+
 @bot.message_handler(commands=['start'])
 def welcome(message):
+
+    send_hiviews_welcome_ad(message)
+
     user_id = message.from_user.id
-    user_name = message.from_user.first_name if message.from_user.first_name else "Cosmo_User"
-    
+   
+    user_name = message.from_user.first_name if message.from_user.first_name else "Cosmo_User"  
+
     referred_by = 0
     command_text = message.text.split()
     if len(command_text) > 1:
@@ -341,12 +418,8 @@ def get_user_data():
     now = datetime.datetime.utcnow()
 
     cooldowns = {
-        "AdsGram": 11,
-        "RichAdsGram": 11,
-        "Monetag": 3,
-        "TonAds": 11,
-        "AdMaven": 24,
-        "HivePost": 24,
+        "AdsGram": 12,
+        "RichAds": 12,
         "SpinWheel": 12
     }
 
@@ -369,6 +442,239 @@ def get_user_data():
                 "cooldown": True,
                 "remaining_seconds": rem_seconds
             }
+
+    # GigaPub: 15 seconds between ads, 12 hours after the fifth ad
+
+    gigapub_log = next(
+        (log for log in logs if log[0] == "GigaPub"),
+        None
+    )
+
+    if not gigapub_log:
+        ad_states["GigaPub"] = {
+            "index": 0,
+            "cooldown": False,
+            "remaining_seconds": 0
+        }
+
+    else:
+        _, gigapub_index, gigapub_last_time = gigapub_log
+
+        gigapub_last_time = datetime.datetime.fromisoformat(
+            gigapub_last_time
+        )
+
+        elapsed = (
+            now - gigapub_last_time
+        ).total_seconds()
+
+        if gigapub_index >= 5:
+
+            remaining = max(
+                0,
+                43200 - int(elapsed)
+            )
+
+            if remaining > 0:
+                ad_states["GigaPub"] = {
+                    "index": 5,
+                    "cooldown": True,
+                    "remaining_seconds": remaining
+                }
+            else:
+                ad_states["GigaPub"] = {
+                    "index": 0,
+                    "cooldown": False,
+                    "remaining_seconds": 0
+                }
+
+        else:
+
+            remaining = max(
+                0,
+                15 - int(elapsed)
+            )
+
+            ad_states["GigaPub"] = {
+                "index": gigapub_index,
+                "cooldown": remaining > 0,
+                "remaining_seconds": remaining
+            }
+
+    # CleanAds: 15 seconds between ads, 12 hours after the fifth ad
+
+    cleanads_log = next(
+        (log for log in logs if log[0] == "CleanAds"),
+        None
+    )
+
+    if not cleanads_log:
+        ad_states["CleanAds"] = {
+            "index": 0,
+            "cooldown": False,
+            "remaining_seconds": 0
+        }
+
+    else:
+        _, cleanads_index, cleanads_last_time = cleanads_log
+
+        cleanads_last_time = datetime.datetime.fromisoformat(
+            cleanads_last_time
+        )
+
+        elapsed = (
+            now - cleanads_last_time
+        ).total_seconds()
+
+        if cleanads_index >= 5:
+
+            remaining = max(
+                0,
+                43200 - int(elapsed)
+            )
+
+            if remaining > 0:
+                ad_states["CleanAds"] = {
+                    "index": 5,
+                    "cooldown": True,
+                    "remaining_seconds": remaining
+                }
+            else:
+                ad_states["CleanAds"] = {
+                    "index": 0,
+                    "cooldown": False,
+                    "remaining_seconds": 0
+                }
+
+        else:
+
+            remaining = max(
+                0,
+                15 - int(elapsed)
+            )
+
+            ad_states["CleanAds"] = {
+                "index": cleanads_index,
+                "cooldown": remaining > 0,
+                "remaining_seconds": remaining
+            }   
+
+    # TADS: 15 seconds between ads, 12 hours after the fifth ad
+
+    tads_log = next(
+        (log for log in logs if log[0] == "TADS"),
+        None
+    )
+
+    if not tads_log:
+        ad_states["TADS"] = {
+            "index": 0,
+            "cooldown": False,
+            "remaining_seconds": 0
+        }
+
+    else:
+        _, tads_index, tads_last_time = tads_log
+
+        tads_last_time = datetime.datetime.fromisoformat(
+            tads_last_time
+        )
+
+        elapsed = (
+            now - tads_last_time
+        ).total_seconds()
+
+        if tads_index >= 5:
+
+            remaining = max(
+                0,
+                43200 - int(elapsed)
+            )
+
+            if remaining > 0:
+                ad_states["TADS"] = {
+                    "index": 5,
+                    "cooldown": True,
+                    "remaining_seconds": remaining
+                }
+            else:
+                ad_states["TADS"] = {
+                    "index": 0,
+                    "cooldown": False,
+                    "remaining_seconds": 0
+                }
+
+        else:
+
+            remaining = max(
+                0,
+                15 - int(elapsed)
+            )
+
+            ad_states["TADS"] = {
+                "index": tads_index,
+                "cooldown": remaining > 0,
+                "remaining_seconds": remaining
+            }                    
+
+    # Adloop: 15 seconds between ads, 12 hours after the fifth ad
+
+    adloop_log = next(
+        (log for log in logs if log[0] == "Adloop"),
+        None
+    )
+
+    if not adloop_log:
+        ad_states["Adloop"] = {
+            "index": 0,
+            "cooldown": False,
+            "remaining_seconds": 0
+        }
+
+    else:
+        _, adloop_index, adloop_last_time = adloop_log
+
+        adloop_last_time = datetime.datetime.fromisoformat(
+            adloop_last_time
+        )
+
+        elapsed = (
+            now - adloop_last_time
+        ).total_seconds()
+
+        if adloop_index >= 5:
+
+            remaining = max(
+                0,
+                43200 - int(elapsed)
+            )
+
+            if remaining > 0:
+                ad_states["Adloop"] = {
+                    "index": 5,
+                    "cooldown": True,
+                    "remaining_seconds": remaining
+                }
+            else:
+                ad_states["Adloop"] = {
+                    "index": 0,
+                    "cooldown": False,
+                    "remaining_seconds": 0
+                }
+
+        else:
+
+            remaining = max(
+                0,
+                15 - int(elapsed)
+            )
+
+            ad_states["Adloop"] = {
+                "index": adloop_index,
+                "cooldown": remaining > 0,
+                "remaining_seconds": remaining
+            }
+
     cursor.execute("""
         SELECT rewarded_at
         FROM adsgram_events
@@ -656,6 +962,7 @@ def get_rewards_history():
 
     finally:
         conn.close()    
+
 @app.route('/api/adsgram/start', methods=['POST'])
 def start_adsgram_session():
     init_data = request.headers.get("X-Telegram-Init-Data")
@@ -665,7 +972,6 @@ def start_adsgram_session():
         return jsonify({"error": "Invalid Telegram authentication"}), 401
 
     uid = int(telegram_user["id"])
-    now = int(time.time())
 
     conn = sqlite3.connect("zettadrop.db", timeout=10)
     cursor = conn.cursor()
@@ -679,8 +985,34 @@ def start_adsgram_session():
         )
 
         if not cursor.fetchone():
+            conn.rollback()
             return jsonify({"error": "User not found"}), 404
 
+        # EXPIRE OLD PENDING SESSIONS
+        cursor.execute("""
+            UPDATE adsgram_events
+            SET status = 'EXPIRED'
+            WHERE user_id = ?
+            AND status = 'PENDING'
+            AND created_at < datetime('now', '-10 minutes')
+        """, (uid,))
+
+        # PREVENT MULTIPLE ACTIVE SESSIONS
+        cursor.execute("""
+            SELECT id
+            FROM adsgram_events
+            WHERE user_id = ?
+            AND status = 'PENDING'
+            LIMIT 1
+        """, (uid,))
+
+        if cursor.fetchone():
+            conn.rollback()
+            return jsonify({
+                "error": "An AdsGram session is already active. Please finish it or wait a few minutes."
+            }), 409
+
+        # CHECK 12-HOUR LIMIT
         cursor.execute("""
             SELECT COUNT(*)
             FROM adsgram_events
@@ -690,8 +1022,10 @@ def start_adsgram_session():
         """, (uid,))
 
         if cursor.fetchone()[0] >= 5:
+            conn.rollback()
             return jsonify({"error": "AdsGram limit reached"}), 429
 
+        # CHECK 15-SECOND COOLDOWN
         cursor.execute("""
             SELECT rewarded_at
             FROM adsgram_events
@@ -705,16 +1039,28 @@ def start_adsgram_session():
 
         if last_event:
             cursor.execute("""
-                SELECT (strftime('%s', 'now') - strftime('%s', ?))
+                SELECT (
+                    strftime('%s', 'now') -
+                    strftime('%s', ?)
+                )
             """, (last_event[0],))
+
             elapsed = cursor.fetchone()[0]
 
+            if elapsed is None:
+                conn.rollback()
+                return jsonify({
+                    "error": "Could not verify AdsGram cooldown"
+                }), 500
+
             if elapsed < 15:
+                conn.rollback()
                 return jsonify({
                     "error": "Please wait before watching another ad",
                     "remaining_seconds": 15 - elapsed
                 }), 429
 
+        # CREATE NEW SESSION
         event_key = secrets.token_urlsafe(24)
 
         cursor.execute("""
@@ -730,12 +1076,75 @@ def start_adsgram_session():
             "session_id": event_key
         })
 
-    except Exception:
+    except Exception as e:
         conn.rollback()
-        return jsonify({"error": "Could not start AdsGram session"}), 500
+        print(f"AdsGram session start error: {e}")
+        return jsonify({
+            "error": "Could not start AdsGram session"
+        }), 500
 
     finally:
         conn.close()
+
+
+@app.route('/api/adsgram/cancel', methods=['POST'])
+def cancel_adsgram_session():
+    init_data = request.headers.get("X-Telegram-Init-Data")
+    telegram_user = validate_telegram_data(init_data)
+
+    if not telegram_user:
+        return jsonify({
+            "error": "Invalid Telegram authentication"
+        }), 401
+
+    uid = int(telegram_user["id"])
+    data = request.get_json(silent=True) or {}
+    session_id = str(data.get("session_id", "")).strip()
+
+    if not session_id:
+        return jsonify({
+            "error": "Missing session_id"
+        }), 400
+
+    conn = sqlite3.connect("zettadrop.db", timeout=10)
+    cursor = conn.cursor()
+
+    try:
+        cursor.execute("BEGIN IMMEDIATE")
+
+        cursor.execute("""
+            UPDATE adsgram_events
+            SET status = 'CANCELLED'
+            WHERE event_key = ?
+            AND user_id = ?
+            AND status = 'PENDING'
+        """, (session_id, uid))
+
+        if cursor.rowcount == 1:
+            conn.commit()
+            return jsonify({
+                "success": True,
+                "cancelled": True
+            })
+
+        conn.rollback()
+
+        return jsonify({
+            "success": False,
+            "cancelled": False,
+            "error": "Session not found or already processed"
+        }), 409
+
+    except Exception as e:
+        conn.rollback()
+        print(f"AdsGram cancellation error: {e}")
+        return jsonify({
+            "error": "Could not cancel AdsGram session"
+        }), 500
+
+    finally:
+        conn.close()
+
 
 @app.route('/api/adsgram/complete', methods=['POST'])
 def complete_adsgram_session():
@@ -753,34 +1162,73 @@ def complete_adsgram_session():
         return jsonify({"error": "Missing session_id"}), 400
 
     rewards = [100, 75, 50, 40, 30]
+
     conn = sqlite3.connect("zettadrop.db", timeout=10)
     cursor = conn.cursor()
 
     try:
         cursor.execute("BEGIN IMMEDIATE")
 
+        # FIND SESSION BELONGING TO THIS USER
         cursor.execute("""
-            SELECT id, status
+            SELECT id, status, created_at, points
             FROM adsgram_events
-            WHERE event_key = ? AND user_id = ?
+            WHERE event_key = ?
+            AND user_id = ?
         """, (session_id, uid))
 
         event = cursor.fetchone()
 
         if not event:
             conn.rollback()
-            return jsonify({"error": "Invalid AdsGram session"}), 404
+            return jsonify({
+                "error": "Invalid AdsGram session"
+            }), 404
 
-        event_id, status = event
+        event_id, status, created_at, existing_points = event        
 
+        # ALREADY REWARDED: PREVENT DUPLICATE REWARD
         if status == "REWARDED":
             conn.rollback()
             return jsonify({
                 "success": True,
                 "already_rewarded": True,
-                "points_added": 0
+                "points_added": existing_points,
+                "cooldown_seconds": 15
             })
 
+        # ONLY PENDING SESSIONS CAN BE COMPLETED
+        if status != "PENDING":
+            conn.rollback()
+            return jsonify({
+                "error": "This AdsGram session is no longer valid"
+            }), 409
+
+        # EXPIRE SESSIONS OLDER THAN 10 MINUTES
+        cursor.execute("""
+            SELECT
+                created_at < datetime('now', '-10 minutes')
+            FROM adsgram_events
+            WHERE id = ?
+        """, (event_id,))
+
+        is_expired = cursor.fetchone()[0]
+
+        if is_expired:
+            cursor.execute("""
+                UPDATE adsgram_events
+                SET status = 'EXPIRED'
+                WHERE id = ?
+                AND status = 'PENDING'
+            """, (event_id,))
+
+            conn.commit()
+
+            return jsonify({
+                "error": "AdsGram session expired. Please start again."
+            }), 410
+
+        # CHECK 12-HOUR REWARD LIMIT
         cursor.execute("""
             SELECT COUNT(*)
             FROM adsgram_events
@@ -793,10 +1241,29 @@ def complete_adsgram_session():
 
         if completed_count >= 5:
             conn.rollback()
-            return jsonify({"error": "AdsGram limit reached"}), 429
+            return jsonify({
+                "error": "AdsGram limit reached"
+            }), 429
 
         points = rewards[completed_count]
 
+        # UPDATE SESSION FIRST
+        cursor.execute("""
+            UPDATE adsgram_events
+            SET status = 'REWARDED',
+                points = ?,
+                rewarded_at = datetime('now')
+            WHERE id = ?
+            AND status = 'PENDING'
+        """, (points, event_id))
+
+        if cursor.rowcount != 1:
+            conn.rollback()
+            return jsonify({
+                "error": "Session already processed"
+            }), 409
+
+        # ADD USER POINTS
         cursor.execute("""
             UPDATE users
             SET points = points + ?
@@ -805,20 +1272,11 @@ def complete_adsgram_session():
 
         if cursor.rowcount != 1:
             conn.rollback()
-            return jsonify({"error": "User not found"}), 404
+            return jsonify({
+                "error": "User not found"
+            }), 404
 
-        cursor.execute("""
-            UPDATE adsgram_events
-            SET status = 'REWARDED',
-                points = ?,
-                rewarded_at = datetime('now')
-            WHERE id = ? AND status = 'PENDING'
-        """, (points, event_id))
-
-        if cursor.rowcount != 1:
-            conn.rollback()
-            return jsonify({"error": "Session already processed"}), 409
-
+        # SAVE REWARD HISTORY
         cursor.execute("""
             INSERT INTO reward_history
             (user_id, source, points, event_key, created_at)
@@ -837,10 +1295,223 @@ def complete_adsgram_session():
     except Exception as e:
         conn.rollback()
         print(f"AdsGram completion error: {e}")
-        return jsonify({"error": "AdsGram reward processing failed"}), 500
+        return jsonify({
+            "error": "AdsGram reward processing failed"
+        }), 500
 
     finally:
         conn.close()
+
+
+@app.route('/api/adloop/callback', methods=['GET'])
+def adloop_callback():
+
+    params = request.args
+
+    user_id = params.get("user_id", "")
+    impression_id = params.get("impression_id", "")
+    source = params.get("source", "")
+    slot = params.get("slot", "")
+    ts = params.get("ts", "")
+    signature = params.get("sig", "")
+
+    if not all([
+        user_id,
+        impression_id,
+        source,
+        slot,
+        ts,
+        signature
+    ]):
+        return jsonify({"error": "Missing parameters"}), 400
+
+    if ADLOOP_ID == "YOUR_ADLOOP_ID":
+        return jsonify({"error": "Adloop ID not configured"}), 503
+
+    if ADLOOP_SECRET == "YOUR_ADLOOP_SECRET":
+        return jsonify({"error": "Adloop secret not configured"}), 503
+
+    if slot != ADLOOP_ID:
+        return jsonify({"error": "Invalid Adloop slot"}), 403
+
+    if source not in ("adloop", "fallback", "test"):
+        return jsonify({"error": "Invalid source"}), 400
+
+    try:
+        uid = int(user_id)
+        timestamp = int(ts)
+    except (ValueError, TypeError):
+        return jsonify({"error": "Invalid user or timestamp"}), 400
+
+    expected_signature = hmac.new(
+        ADLOOP_SECRET.encode("utf-8"),
+        f"{user_id}.{impression_id}.{source}.{ts}".encode("utf-8"),
+        hashlib.sha256
+    ).hexdigest()
+
+    if not hmac.compare_digest(
+        signature,
+        expected_signature
+    ):
+        return jsonify({"error": "Invalid signature"}), 403
+
+    now = datetime.datetime.utcnow()
+
+    if abs(now.timestamp() - timestamp) > 300:
+        return jsonify({"error": "Expired callback"}), 403
+
+    # Adloop test requests must never receive points.
+    if source == "test":
+        return jsonify({"success": True, "test": True}), 200
+
+    conn = sqlite3.connect("zettadrop.db")
+    cursor = conn.cursor()
+
+    try:
+        cursor.execute("BEGIN IMMEDIATE")
+
+        event_key = f"adloop:{impression_id}"
+
+        cursor.execute(
+            """
+            SELECT id FROM reward_history
+            WHERE event_key = ?
+            """,
+            (event_key,)
+        )
+
+        if cursor.fetchone():
+            conn.commit()
+            return jsonify({
+                "success": True,
+                "duplicate": True
+            }), 200
+
+        cursor.execute(
+            "SELECT points FROM users WHERE user_id = ?",
+            (uid,)
+        )
+
+        if not cursor.fetchone():
+            conn.rollback()
+            return jsonify({"error": "User not found"}), 404
+
+        cursor.execute(
+            """
+            SELECT click_index, last_click_time
+            FROM ad_logs
+            WHERE user_id = ? AND platform = 'Adloop'
+            """,
+            (uid,)
+        )
+
+        log = cursor.fetchone()
+
+        click_index = log[0] if log else 0
+
+        if log:
+            last_time = datetime.datetime.fromisoformat(log[1])
+            elapsed = (now - last_time).total_seconds()
+
+            if click_index >= 5:
+
+                remaining = max(0, 43200 - int(elapsed))
+
+                if remaining > 0:
+                    conn.rollback()
+                    return jsonify({
+                        "error": "Adloop 12-hour cooldown",
+                        "remaining_seconds": remaining
+                    }), 429
+
+                click_index = 0
+
+            elif click_index > 0:
+
+                remaining = max(0, 15 - int(elapsed))
+
+                if remaining > 0:
+                    conn.rollback()
+                    return jsonify({
+                        "error": "Adloop cooldown",
+                        "remaining_seconds": remaining
+                    }), 429
+
+        rewards = [50, 40, 30, 20, 10]
+
+        if click_index >= len(rewards):
+            conn.rollback()
+            return jsonify({"error": "Adloop limit reached"}), 429
+
+        points = rewards[click_index]
+
+        now_str = now.isoformat(timespec="microseconds")
+
+        cursor.execute(
+            """
+            UPDATE users
+            SET points = points + ?
+            WHERE user_id = ?
+            """,
+            (points, uid)
+        )
+
+        cursor.execute(
+            """
+            INSERT INTO reward_history
+            (user_id, source, points, event_key, created_at)
+            VALUES (?, 'Adloop', ?, ?, datetime('now'))
+            """,
+            (uid, points, event_key)
+        )
+
+        new_index = click_index + 1
+
+        if log:
+            cursor.execute(
+                """
+                UPDATE ad_logs
+                SET click_index = ?, last_click_time = ?
+                WHERE user_id = ? AND platform = 'Adloop'
+                """,
+                (new_index, now_str, uid)
+            )
+        else:
+            cursor.execute(
+                """
+                INSERT INTO ad_logs
+                (user_id, platform, click_index, last_click_time)
+                VALUES (?, 'Adloop', ?, ?)
+                """,
+                (uid, new_index, now_str)
+            )
+
+        conn.commit()
+
+        return jsonify({
+            "success": True,
+            "points_added": points,
+            "completed_ads": new_index
+        }), 200
+
+    except sqlite3.IntegrityError:
+        conn.rollback()
+        return jsonify({
+            "success": True,
+            "duplicate": True
+        }), 200
+
+    except Exception as e:
+        conn.rollback()
+        print("Adloop callback error:", e)
+
+        return jsonify({
+            "error": "Adloop reward processing failed"
+        }), 500
+
+    finally:
+        conn.close()
+
 
 @app.route('/api/reward', methods=['POST'])
 def add_reward():
@@ -859,17 +1530,33 @@ def add_reward():
         return jsonify({
             "error": "AdsGram rewards must be processed through the dedicated AdsGram system"
         }), 403
-    if platform == "RichAdsGram":
+
+    if platform == "RichAds":
         return jsonify({
             "error": "RichAds rewards must be processed through the dedicated RichAds system"
         }), 403
 
+    if platform == "CleanAds":
+        return jsonify({
+            "error": "CleanAds rewards must be processed through the verified callback"
+        }), 403
+
+    if platform == "TADS":
+        return jsonify({
+            "error": "TADS rewards must be processed through the verified callback"
+        }), 403
+
+    if platform == "Adloop":
+        return jsonify({
+            "error": "Adloop rewards must be processed through the verified callback"
+        }), 403
+
     rewards_map = {
         "AdsGram": [100, 75, 50, 40, 30],
-        "Monetag": [40, 20, 10, 5],
-        "TonAds": [80, 50, 30, 20, 15],
-        "AdMaven": [50],
-        "HivePost": [50],
+        "RichAds": [40, 30, 20, 10, 5],
+        "GigaPub": [60, 45, 35, 25, 15],
+        "TADS": [60, 45, 35, 25, 15],
+        "Adloop": [50, 40, 30, 20, 10],
     }
 
     if platform == "SpinWheel":
@@ -884,6 +1571,8 @@ def add_reward():
     cursor = conn.cursor()
 
     try:
+        cursor.execute("BEGIN IMMEDIATE")
+
         cursor.execute(
             "SELECT points FROM users WHERE user_id = ?",
             (uid,)
@@ -893,25 +1582,81 @@ def add_reward():
         if not user:
             return jsonify({"error": "User not found"}), 404
 
+        now = datetime.datetime.utcnow()
+        now_str = now.isoformat(timespec="microseconds")
+
         cursor.execute(
-            "SELECT click_index, last_click_time FROM ad_logs WHERE user_id = ? AND platform = ?",
+            """
+            SELECT click_index, last_click_time
+            FROM ad_logs
+            WHERE user_id = ? AND platform = ?
+            """,
             (uid, platform)
         )
+
         log_res = cursor.fetchone()
 
         click_index = log_res[0] if log_res else 0
+
+        # GigaPub cooldown verification
+        if platform == "GigaPub" and log_res:
+
+            last_time = datetime.datetime.fromisoformat(
+                log_res[1]
+            )
+
+            elapsed = (now - last_time).total_seconds()
+
+            if click_index >= 5:
+
+                remaining = max(
+                    0,
+                    43200 - int(elapsed)
+                )
+
+                if remaining > 0:
+                    return jsonify({
+                        "error": "GigaPub 12-hour cooldown is active",
+                        "cooldown": True,
+                        "remaining_seconds": remaining
+                    }), 429
+
+                click_index = 0
+
+            elif click_index > 0:
+
+                remaining = max(
+                    0,
+                    15 - int(elapsed)
+                )
+
+                if remaining > 0:
+                    return jsonify({
+                        "error": "Please wait before watching the next ad",
+                        "cooldown": True,
+                        "remaining_seconds": remaining
+                    }), 429
+
         platform_rewards = rewards_map[platform]
 
         if click_index >= len(platform_rewards):
             return jsonify({"error": "Limit reached"}), 400
 
         points_to_add = platform_rewards[click_index]
-        now_str = datetime.datetime.utcnow().isoformat()
 
         cursor.execute(
             "UPDATE users SET points = points + ? WHERE user_id = ?",
             (points_to_add, uid)
         )
+
+        if platform == "GigaPub":
+            event_key = (
+                f"ad:{uid}:{platform}:{now_str}:{click_index + 1}"
+            )
+        else:
+            event_key = (
+                f"ad:{uid}:{platform}:{click_index + 1}"
+            )
 
         cursor.execute(
             """
@@ -919,18 +1664,28 @@ def add_reward():
             (user_id, source, points, event_key, created_at)
             VALUES (?, ?, ?, ?, datetime('now'))
             """,
-            (uid, platform, points_to_add, f"ad:{uid}:{platform}:{click_index + 1}")
+            (uid, platform, points_to_add, event_key)
         )
+
+        new_index = click_index + 1
 
         if log_res:
             cursor.execute(
-                "UPDATE ad_logs SET click_index = ?, last_click_time = ? WHERE user_id = ? AND platform = ?",
-                (click_index + 1, now_str, uid, platform)
+                """
+                UPDATE ad_logs
+                SET click_index = ?, last_click_time = ?
+                WHERE user_id = ? AND platform = ?
+                """,
+                (new_index, now_str, uid, platform)
             )
         else:
             cursor.execute(
-                "INSERT INTO ad_logs (user_id, platform, click_index, last_click_time) VALUES (?, ?, ?, ?)",
-                (uid, platform, 1, now_str)
+                """
+                INSERT INTO ad_logs
+                (user_id, platform, click_index, last_click_time)
+                VALUES (?, ?, ?, ?)
+                """,
+                (uid, platform, new_index, now_str)
             )
 
         conn.commit()
@@ -940,13 +1695,892 @@ def add_reward():
             "points_added": points_to_add
         })
 
-    except Exception:
+    except Exception as e:
         conn.rollback()
-        return jsonify({"error": "Reward processing failed"}), 500
+        print("Reward processing error:", e)
+
+        return jsonify({
+            "error": "Reward processing failed"
+        }), 500
 
     finally:
         conn.close()
-   
+
+
+@app.route('/api/richads/start', methods=['POST'])
+def richads_start():
+
+    init_data = request.headers.get("X-Telegram-Init-Data")
+    telegram_user = validate_telegram_data(init_data)
+
+    if not telegram_user:
+        return jsonify({"error": "Invalid Telegram authentication"}), 401
+
+    uid = str(telegram_user["id"])
+
+    conn = sqlite3.connect("zettadrop.db")
+    cursor = conn.cursor()
+
+    try:
+        cursor.execute("BEGIN IMMEDIATE")
+
+        cursor.execute(
+            "SELECT user_id FROM users WHERE user_id = ?",
+            (uid,)
+        )
+
+        if not cursor.fetchone():
+            return jsonify({"error": "User not found"}), 404
+
+        now = datetime.datetime.utcnow()
+        now_str = now.isoformat(timespec="microseconds")
+
+        cutoff = (
+            now - datetime.timedelta(hours=12)
+        ).isoformat(timespec="microseconds")
+
+        pending_expiry = (
+            now - datetime.timedelta(minutes=10)
+        ).isoformat(timespec="microseconds")
+
+        # Expire old pending sessions
+        cursor.execute(
+            """
+            UPDATE richads_events
+            SET status = 'EXPIRED'
+            WHERE user_id = ?
+              AND status = 'PENDING'
+              AND created_at < ?
+            """,
+            (uid, pending_expiry)
+        )
+
+        # Check rewarded ads in the last 12 hours
+        cursor.execute(
+            """
+            SELECT COUNT(*), MIN(rewarded_at), MAX(rewarded_at)
+            FROM richads_events
+            WHERE user_id = ?
+              AND status = 'REWARDED'
+              AND rewarded_at >= ?
+            """,
+            (uid, cutoff)
+        )
+
+        count, oldest_reward, latest_reward = cursor.fetchone()
+
+        if count >= 5:
+
+            oldest_time = datetime.datetime.fromisoformat(
+                oldest_reward
+            )
+
+            remaining = max(
+                1,
+                43200 - int((now - oldest_time).total_seconds())
+            )
+
+            conn.commit()
+
+            return jsonify({
+                "error": "RichAds 12-hour limit reached",
+                "cooldown": True,
+                "remaining_seconds": remaining
+            }), 429
+
+        # Check the 15-second interval
+        if latest_reward:
+
+            latest_time = datetime.datetime.fromisoformat(
+                latest_reward
+            )
+
+            elapsed = (now - latest_time).total_seconds()
+
+            if elapsed < 15:
+
+                remaining = max(
+                    1,
+                    15 - int(elapsed)
+                )
+
+                conn.commit()
+
+                return jsonify({
+                    "error": "Please wait before watching another ad",
+                    "cooldown": True,
+                    "remaining_seconds": remaining
+                }), 429
+
+        # Reuse an existing pending session
+        cursor.execute(
+            """
+            SELECT event_key
+            FROM richads_events
+            WHERE user_id = ?
+              AND status = 'PENDING'
+            ORDER BY created_at DESC
+            LIMIT 1
+            """,
+            (uid,)
+        )
+
+        pending = cursor.fetchone()
+
+        if pending:
+            conn.commit()
+
+            return jsonify({
+                "success": True,
+                "session_id": pending[0]
+            })
+
+        # Create a new independent RichAds session
+        session_id = uuid.uuid4().hex
+
+        cursor.execute(
+            """
+            INSERT INTO richads_events
+            (user_id, ad_unit_id, event_key, status, points, created_at)
+            VALUES (?, ?, ?, 'PENDING', 0, ?)
+            """,
+            (uid, "interstitial-video", session_id, now_str)
+        )
+
+        conn.commit()
+
+        return jsonify({
+            "success": True,
+            "session_id": session_id
+        })
+
+    except Exception as e:
+        conn.rollback()
+        print("RichAds start error:", e)
+
+        return jsonify({
+            "error": "Could not start RichAds session"
+        }), 500
+
+    finally:
+        conn.close()
+
+
+@app.route('/api/richads/complete', methods=['POST'])
+def richads_complete():
+
+    data = request.get_json(silent=True) or {}
+    session_id = data.get("session_id")
+
+    if not session_id:
+        return jsonify({"error": "Missing session ID"}), 400
+
+    init_data = request.headers.get("X-Telegram-Init-Data")
+    telegram_user = validate_telegram_data(init_data)
+
+    if not telegram_user:
+        return jsonify({"error": "Invalid Telegram authentication"}), 401
+
+    uid = str(telegram_user["id"])
+
+    rewards = [40, 30, 20, 10, 5]
+
+    conn = sqlite3.connect("zettadrop.db")
+    cursor = conn.cursor()
+
+    try:
+        cursor.execute("BEGIN IMMEDIATE")
+
+        cursor.execute(
+            """
+            SELECT event_key, status, points, created_at
+            FROM richads_events
+            WHERE event_key = ? AND user_id = ?
+            """,
+            (session_id, uid)
+        )
+
+        event = cursor.fetchone()
+
+        if not event:
+            return jsonify({"error": "RichAds session not found"}), 404
+
+        event_key, status, previous_points, created_at = event
+
+        # Idempotency: never reward the same session twice
+        if status == "REWARDED":
+            conn.commit()
+
+            return jsonify({
+                "success": True,
+                "already_rewarded": True,
+                "points_added": previous_points
+            })
+
+        if status != "PENDING":
+            return jsonify({"error": "Invalid session status"}), 409
+
+        now = datetime.datetime.utcnow()
+        now_str = now.isoformat(timespec="microseconds")
+
+        session_time = datetime.datetime.fromisoformat(created_at)
+
+        if (now - session_time).total_seconds() > 600:
+
+            cursor.execute(
+                """
+                UPDATE richads_events
+                SET status = 'EXPIRED'
+                WHERE event_key = ? AND user_id = ?
+                """,
+                (session_id, uid)
+            )
+
+            conn.commit()
+
+            return jsonify({"error": "RichAds session expired"}), 410
+
+        cutoff = (
+            now - datetime.timedelta(hours=12)
+        ).isoformat(timespec="microseconds")
+
+        # Recheck the 12-hour limit inside the transaction
+        cursor.execute(
+            """
+            SELECT COUNT(*), MIN(rewarded_at), MAX(rewarded_at)
+            FROM richads_events
+            WHERE user_id = ?
+              AND status = 'REWARDED'
+              AND rewarded_at >= ?
+            """,
+            (uid, cutoff)
+        )
+
+        count, oldest_reward, latest_reward = cursor.fetchone()
+
+        if count >= 5:
+
+            oldest_time = datetime.datetime.fromisoformat(
+                oldest_reward
+            )
+
+            remaining = max(
+                1,
+                43200 - int((now - oldest_time).total_seconds())
+            )
+
+            return jsonify({
+                "error": "RichAds 12-hour limit reached",
+                "cooldown": True,
+                "remaining_seconds": remaining
+            }), 429
+
+        # Recheck the 15-second interval
+        if latest_reward:
+
+            latest_time = datetime.datetime.fromisoformat(
+                latest_reward
+            )
+
+            elapsed = (now - latest_time).total_seconds()
+
+            if elapsed < 15:
+
+                remaining = max(
+                    1,
+                    15 - int(elapsed)
+                )
+
+                return jsonify({
+                    "error": "Please wait before the next ad",
+                    "cooldown": True,
+                    "remaining_seconds": remaining
+                }), 429
+
+        points_to_add = rewards[count]
+
+        cursor.execute(
+            """
+            SELECT points
+            FROM users
+            WHERE user_id = ?
+            """,
+            (uid,)
+        )
+
+        if not cursor.fetchone():
+            return jsonify({"error": "User not found"}), 404
+
+        cursor.execute(
+            """
+            UPDATE users
+            SET points = points + ?
+            WHERE user_id = ?
+            """,
+            (points_to_add, uid)
+        )
+
+        cursor.execute(
+            """
+            INSERT INTO reward_history
+            (user_id, source, points, event_key, created_at)
+            VALUES (?, ?, ?, ?, datetime('now'))
+            """,
+            (
+                uid,
+                "RichAds",
+                points_to_add,
+                f"richads:{session_id}"
+            )
+        )
+
+        cursor.execute(
+            """
+            UPDATE richads_events
+            SET status = 'REWARDED',
+                points = ?,
+                rewarded_at = ?
+            WHERE event_key = ?
+              AND user_id = ?
+              AND status = 'PENDING'
+            """,
+            (
+                points_to_add,
+                now_str,
+                session_id,
+                uid
+            )
+        )
+
+        conn.commit()
+
+        return jsonify({
+            "success": True,
+            "points_added": points_to_add,
+            "ads_completed": count + 1
+        })
+
+    except Exception as e:
+        conn.rollback()
+        print("RichAds completion error:", e)
+
+        return jsonify({
+            "error": "RichAds reward processing failed"
+        }), 500
+
+    finally:
+        conn.close()
+
+
+@app.route('/api/richads/cancel', methods=['POST'])
+def richads_cancel():
+
+    data = request.get_json(silent=True) or {}
+    session_id = data.get("session_id")
+
+    if not session_id:
+        return jsonify({"error": "Missing session ID"}), 400
+
+    init_data = request.headers.get("X-Telegram-Init-Data")
+    telegram_user = validate_telegram_data(init_data)
+
+    if not telegram_user:
+        return jsonify({"error": "Invalid Telegram authentication"}), 401
+
+    uid = str(telegram_user["id"])
+
+    conn = sqlite3.connect("zettadrop.db")
+    cursor = conn.cursor()
+
+    try:
+        cursor.execute(
+            """
+            UPDATE richads_events
+            SET status = 'CANCELLED'
+            WHERE event_key = ?
+              AND user_id = ?
+              AND status = 'PENDING'
+            """,
+            (session_id, uid)
+        )
+
+        conn.commit()
+
+        return jsonify({"success": True})
+
+    except Exception as e:
+        conn.rollback()
+        print("RichAds cancellation error:", e)
+
+        return jsonify({
+            "error": "Could not cancel RichAds session"
+        }), 500
+
+    finally:
+        conn.close()
+
+
+@app.route('/api/cleanads/callback', methods=['GET'])
+def cleanads_reward_callback():
+
+    imp_id = request.args.get("imp_id", "")
+    placement_id = request.args.get("placement_id", "")
+    user_id = request.args.get("user_id", "")
+    user_verified = request.args.get("user_verified", "")
+    ts = request.args.get("ts", "")
+    received_sig = request.args.get("sig", "")
+
+    if not all([
+        imp_id,
+        placement_id,
+        user_id,
+        ts,
+        received_sig
+    ]):
+        return "Missing parameters", 400
+
+    if user_verified != "1":
+        return "Unverified Telegram user", 403
+
+    if placement_id != CLEANADS_PLACEMENT_ID:
+        return "Invalid placement", 403
+
+    if not user_id.isdigit():
+        return "Invalid user ID", 400
+
+    if CLEANADS_CALLBACK_SECRET == "YOUR_CLEANADS_SECRET":
+        return "Callback secret is not configured", 503
+
+    try:
+        timestamp = int(ts)
+    except ValueError:
+        return "Invalid timestamp", 400
+
+    if abs(time.time() - timestamp) > 3600:
+        return "Expired callback", 403
+
+    message = f"{imp_id}:{user_id}:{ts}"
+
+    expected_sig = hmac.new(
+        CLEANADS_CALLBACK_SECRET.encode("utf-8"),
+        message.encode("utf-8"),
+        hashlib.sha256
+    ).hexdigest()
+
+    if not hmac.compare_digest(
+        expected_sig,
+        received_sig.lower()
+    ):
+        return "Invalid signature", 403
+
+    conn = sqlite3.connect("zettadrop.db")
+    cursor = conn.cursor()
+
+    try:
+
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS cleanads_processed_impressions (
+                imp_id TEXT PRIMARY KEY,
+                user_id TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            )
+        """)
+
+        cursor.execute("BEGIN IMMEDIATE")
+
+        cursor.execute("""
+            SELECT user_id
+            FROM cleanads_processed_impressions
+            WHERE imp_id = ?
+        """, (imp_id,))
+
+        existing_impression = cursor.fetchone()
+
+        if existing_impression:
+
+            conn.rollback()
+
+            if existing_impression[0] == user_id:
+                return "ok", 200
+
+            return "Impression user mismatch", 403
+
+        cursor.execute(
+            "SELECT points FROM users WHERE user_id = ?",
+            (user_id,)
+        )
+
+        if not cursor.fetchone():
+            conn.rollback()
+            return "User not found", 404
+
+        now = datetime.datetime.utcnow()
+
+        now_str = now.isoformat(
+            timespec="microseconds"
+        )
+
+        cursor.execute("""
+            SELECT click_index, last_click_time
+            FROM ad_logs
+            WHERE user_id = ? AND platform = 'CleanAds'
+        """, (user_id,))
+
+        log_res = cursor.fetchone()
+
+        click_index = log_res[0] if log_res else 0
+
+        if log_res:
+
+            last_time = datetime.datetime.fromisoformat(
+                log_res[1]
+            )
+
+            elapsed = (
+                now - last_time
+            ).total_seconds()
+
+            if click_index >= 5:
+
+                remaining = max(
+                    0,
+                    43200 - int(elapsed)
+                )
+
+                if remaining > 0:
+                    conn.rollback()
+                    return "12-hour cooldown active", 429
+
+                click_index = 0
+
+            elif click_index > 0:
+
+                remaining = max(
+                    0,
+                    15 - int(elapsed)
+                )
+
+                if remaining > 0:
+                    conn.rollback()
+                    return "15-second cooldown active", 429
+
+        rewards = [60, 45, 35, 25, 15]
+
+        if click_index >= len(rewards):
+            conn.rollback()
+            return "Reward limit reached", 429
+
+        points_to_add = rewards[click_index]
+
+        cursor.execute("""
+            INSERT INTO cleanads_processed_impressions
+            (imp_id, user_id, created_at)
+            VALUES (?, ?, ?)
+        """, (imp_id, user_id, now_str))
+
+        cursor.execute("""
+            UPDATE users
+            SET points = points + ?
+            WHERE user_id = ?
+        """, (points_to_add, user_id))
+
+        event_key = f"cleanads:{user_id}:{imp_id}"
+
+        cursor.execute("""
+            INSERT INTO reward_history
+            (user_id, source, points, event_key, created_at)
+            VALUES (?, ?, ?, ?, datetime('now'))
+        """, (
+            user_id,
+            "CleanAds",
+            points_to_add,
+            event_key
+        ))
+
+        new_index = click_index + 1
+
+        if log_res:
+
+            cursor.execute("""
+                UPDATE ad_logs
+                SET click_index = ?, last_click_time = ?
+                WHERE user_id = ? AND platform = 'CleanAds'
+            """, (
+                new_index,
+                now_str,
+                user_id
+            ))
+
+        else:
+
+            cursor.execute("""
+                INSERT INTO ad_logs
+                (user_id, platform, click_index, last_click_time)
+                VALUES (?, 'CleanAds', ?, ?)
+            """, (
+                user_id,
+                new_index,
+                now_str
+            ))
+
+        conn.commit()
+
+        return "ok", 200
+
+    except Exception as e:
+
+        conn.rollback()
+
+        print("CleanAds callback error:", e)
+
+        return "Callback processing failed", 500
+
+    finally:
+
+        conn.close()        
+
+
+@app.route('/api/tads/callback', methods=['POST'])
+def tads_reward_callback():
+
+    # TADS webhook secret must be configured
+
+    if TADS_SECRET == "YOUR_TADS_SECRET":
+        return "TADS secret is not configured", 503
+
+    # Read the exact raw body before parsing JSON
+
+    raw_body = request.get_data(cache=True)
+
+    signature_header = request.headers.get(
+        "X-TADS-Signature",
+        ""
+    )
+
+    if not signature_header or not raw_body:
+        return "Missing signature or body", 400
+
+    # Parse signature header: t=...,v1=...
+
+    signature_parts = {}
+
+    for part in signature_header.split(","):
+
+        key, separator, value = part.strip().partition("=")
+
+        if separator:
+            signature_parts[key] = value
+
+    timestamp_str = signature_parts.get("t", "")
+    received_signature = signature_parts.get("v1", "")
+
+    if not timestamp_str or not received_signature:
+        return "Invalid signature header", 401
+
+    try:
+        timestamp = int(timestamp_str)
+    except ValueError:
+        return "Invalid timestamp", 401
+
+    # Reject requests older than five minutes
+
+    if abs(time.time() - timestamp) >= 300:
+        return "Expired callback", 401
+
+    # Verify HMAC-SHA256 using the raw request body
+
+    signed_message = (
+        timestamp_str.encode("utf-8")
+        + b"."
+        + raw_body
+    )
+
+    expected_signature = hmac.new(
+        TADS_SECRET.encode("utf-8"),
+        signed_message,
+        hashlib.sha256
+    ).hexdigest()
+
+    if not hmac.compare_digest(
+        expected_signature,
+        received_signature.lower()
+    ):
+        return "Invalid signature", 401
+
+    # Parse JSON only after signature verification
+
+    try:
+        data = json.loads(raw_body.decode("utf-8"))
+    except (ValueError, UnicodeDecodeError):
+        return "Invalid JSON", 400
+
+    user_id = str(data.get("telegram_id", ""))
+    widget_id = str(data.get("widget_id", ""))
+
+    if not user_id.isdigit():
+        return "Invalid Telegram user ID", 400
+
+    if widget_id != str(TADS_WIDGET_ID):
+        return "Invalid widget ID", 403
+
+    conn = sqlite3.connect(
+        "zettadrop.db",
+        timeout=10
+    )
+
+    cursor = conn.cursor()
+
+    try:
+
+        cursor.execute("BEGIN IMMEDIATE")
+
+        # Verify that the Telegram user exists
+
+        cursor.execute("""
+            SELECT points
+            FROM users
+            WHERE user_id = ?
+        """, (user_id,))
+
+        if not cursor.fetchone():
+            conn.rollback()
+            return "User not found", 404
+
+        now = datetime.datetime.utcnow()
+
+        now_str = now.isoformat(
+            timespec="microseconds"
+        )
+
+        # Read current TADS reward progress
+
+        cursor.execute("""
+            SELECT click_index, last_click_time
+            FROM ad_logs
+            WHERE user_id = ?
+            AND platform = 'TADS'
+        """, (user_id,))
+
+        log_res = cursor.fetchone()
+
+        click_index = log_res[0] if log_res else 0
+
+        if log_res:
+
+            last_time = datetime.datetime.fromisoformat(
+                log_res[1]
+            )
+
+            elapsed = (
+                now - last_time
+            ).total_seconds()
+
+            # Five rewards completed: 12-hour cooldown
+
+            if click_index >= 5:
+
+                if elapsed < 43200:
+                    conn.rollback()
+
+                    # Return 200 so TADS does not retry
+                    # a callback during the cooldown.
+
+                    return "ok", 200
+
+                click_index = 0
+
+            # At least 15 seconds between rewards
+
+            elif click_index > 0 and elapsed < 15:
+
+                conn.rollback()
+
+                # Treat this delivery as handled.
+                # Do not return 429 because TADS retries it.
+
+                return "ok", 200
+
+        rewards = [60, 45, 35, 25, 15]
+
+        if click_index >= len(rewards):
+            conn.rollback()
+            return "ok", 200
+
+        points_to_add = rewards[click_index]
+
+        # Add points only after successful verification
+
+        cursor.execute("""
+            UPDATE users
+            SET points = points + ?
+            WHERE user_id = ?
+        """, (
+            points_to_add,
+            user_id
+        ))
+
+        # Record reward history
+
+        event_key = f"tads:{user_id}:{now_str}"
+
+        cursor.execute("""
+            INSERT INTO reward_history
+            (user_id, source, points, event_key, created_at)
+            VALUES (?, ?, ?, ?, datetime('now'))
+        """, (
+            user_id,
+            "TADS",
+            points_to_add,
+            event_key
+        ))
+
+        # Update reward progress
+
+        new_index = click_index + 1
+
+        if log_res:
+
+            cursor.execute("""
+                UPDATE ad_logs
+                SET click_index = ?,
+                    last_click_time = ?
+                WHERE user_id = ?
+                AND platform = 'TADS'
+            """, (
+                new_index,
+                now_str,
+                user_id
+            ))
+
+        else:
+
+            cursor.execute("""
+                INSERT INTO ad_logs
+                (user_id, platform, click_index, last_click_time)
+                VALUES (?, 'TADS', ?, ?)
+            """, (
+                user_id,
+                new_index,
+                now_str
+            ))
+
+        conn.commit()
+
+        return "ok", 200
+
+    except Exception as e:
+
+        conn.rollback()
+
+        print("TADS callback error:", e)
+
+        return "Callback processing failed", 500
+
+    finally:
+
+        conn.close()
+
+
 @app.route('/api/spin', methods=['POST'])
 def spin_wheel():
     init_data = request.headers.get("X-Telegram-Init-Data")
