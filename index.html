@@ -4792,8 +4792,8 @@ startSpinCooldown(
 
                     if(bonusText) {
                         bonusText.innerText = currentLang === 'en'
-                            ? `💰 Reward: ${currentPoints} Pts`
-                            : `💰 المكافأة: ${currentPoints} نقطة`;
+                            ? `${currentPoints} Pts`
+                            : `${currentPoints} نقطة`;
                     }
                 }
 
@@ -4871,8 +4871,8 @@ startSpinCooldown(
                     const currentPoints = pointArray[state.index];
 
                     bonusText.innerText = currentLang === 'en'
-                        ? `💰 Reward: ${currentPoints} Pts`
-                        : `💰 المكافأة: ${currentPoints} نقطة`;
+                        ? `${currentPoints} Pts`
+                        : `${currentPoints} نقطة`;
                 }
 
                 return;
@@ -4906,8 +4906,8 @@ startSpinCooldown(
 
             if(bonusText) {
                 bonusText.innerText = currentLang === 'en'
-                    ? `💰 Reward: ${currentPoints} Pts`
-                    : `💰 المكافأة: ${currentPoints} نقطة`;
+                    ? `${currentPoints} Pts`
+                    : `${currentPoints} نقطة`;
             }
 
             if(descText && tipsEn && tipsAr) {
