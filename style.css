@@ -5685,6 +5685,7 @@ h2 {
 }
 
 /* Alien - partly outside, partly hidden behind portal */
+
 .portal-alien-head {
     position: absolute;
     width: 58px;
@@ -5694,6 +5695,9 @@ h2 {
     transform: rotate(-22deg);
     z-index: 0;
     pointer-events: none;
+
+    /* Hide the part that extends inside the portal */
+    clip-path: path("M 0 0 H 58 V 13 C 45 17 36 25 29 34 C 21 44 13 52 0 58 Z");
 }
 
 .portal-alien-head svg,
