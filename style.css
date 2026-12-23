@@ -5684,7 +5684,9 @@ h2 {
     z-index: 1;
 }
 
-/* Alien - partly outside, partly hidden behind portal */
+/* Alien - peeking outside the circular portal */
+
+/* Alien - visible only outside the circular portal */
 
 .portal-alien-head {
     position: absolute;
@@ -5694,26 +5696,31 @@ h2 {
     left: -10px;
     z-index: 0;
     pointer-events: none;
-    overflow: hidden;
+    overflow: visible;
 
     -webkit-mask-image: radial-gradient(
-        circle 140px at 145px 145px,
-        transparent 139px,
-        #000 140px
+        circle 76px at 87px 84px,
+        transparent 75px,
+        #000 76px
     );
+
     mask-image: radial-gradient(
-        circle 140px at 145px 145px,
-        transparent 139px,
-        #000 140px
+        circle 76px at 87px 84px,
+        transparent 75px,
+        #000 76px
     );
 }
 
 .portal-alien-head svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
     transform: rotate(-22deg);
     transform-origin: center;
+    filter: drop-shadow(0 0 5px rgba(0, 255, 190, 0.6));
 }
 
-.portal-alien-head svg,
 .portal-alien-planet svg {
     display: block;
     width: 100%;
