@@ -5694,21 +5694,20 @@ h2 {
     left: -10px;
     z-index: 0;
     pointer-events: none;
+    overflow: hidden;
 
-    /* Hide the part inside the circular portal */
     -webkit-mask-image: radial-gradient(
-        circle 130px at 143px 139px,
-        transparent 129px,
-        #000 130px
+        circle 140px at 145px 145px,
+        transparent 139px,
+        #000 140px
     );
     mask-image: radial-gradient(
-        circle 130px at 143px 139px,
-        transparent 129px,
-        #000 130px
+        circle 140px at 145px 145px,
+        transparent 139px,
+        #000 140px
     );
 }
 
-/* Keep the alien tilted without rotating the mask */
 .portal-alien-head svg {
     transform: rotate(-22deg);
     transform-origin: center;
