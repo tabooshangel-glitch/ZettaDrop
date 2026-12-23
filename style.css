@@ -5692,21 +5692,26 @@ h2 {
     height: 58px;
     top: -9px;
     left: -10px;
-    transform: rotate(-22deg);
     z-index: 0;
     pointer-events: none;
 
-    /* Smooth circular cut */
+    /* Hide the part inside the circular portal */
     -webkit-mask-image: radial-gradient(
-        ellipse 229% 229% at 247% 245%,
-        transparent 99%,
-        #000 100%
+        circle 130px at 143px 139px,
+        transparent 129px,
+        #000 130px
     );
     mask-image: radial-gradient(
-        ellipse 229% 229% at 247% 245%,
-        transparent 99%,
-        #000 100%
+        circle 130px at 143px 139px,
+        transparent 129px,
+        #000 130px
     );
+}
+
+/* Keep the alien tilted without rotating the mask */
+.portal-alien-head svg {
+    transform: rotate(-22deg);
+    transform-origin: center;
 }
 
 .portal-alien-head svg,
