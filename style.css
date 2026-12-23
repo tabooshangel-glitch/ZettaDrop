@@ -5549,6 +5549,17 @@ h2 {
     pointer-events: none;
 }
 
+.portal-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 207, 255, 0.85);
+    box-shadow: 0 0 10px rgba(0, 207, 255, 0.5);
+    pointer-events: none;
+    z-index: 1;
+}
+
 .portal-content {
     position: relative;
     z-index: 2;
@@ -5650,11 +5661,12 @@ h2 {
 
 .portal-alien-head {
     position: absolute;
-    width: 82px;
-    height: 82px;
-    top: -25px;
-    left: -24px;
-    z-index: 3;
+    width: 58px;
+    height: 58px;
+    top: -9px;
+    left: -10px;
+    transform: rotate(-22deg);
+    z-index: 0;
     pointer-events: none;
 }
 
