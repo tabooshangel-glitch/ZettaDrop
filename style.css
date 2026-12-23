@@ -5867,12 +5867,14 @@ h2 {
 
 .portal-richads .richads-ufo {
     position: absolute;
-    width: 76px;
-    height: 58px;
-    top: -15px;
-    right: 8px;
+    width: 60px;
+    height: 46px;
+    top: -9px;
+    right: -8px;
     z-index: 1;
     pointer-events: none;
+    transform: rotate(25deg);
+    transform-origin: center;
     filter: drop-shadow(0 0 7px rgba(72, 239, 255, 0.8));
 }
 
@@ -5886,16 +5888,15 @@ h2 {
 /* =====================================
    RICHADS - BLUE PLUTO
 ===================================== */
-
 .portal-richads .richads-pluto {
     position: absolute;
-    width: 46px;
-    height: 46px;
-    bottom: -9px;
-    left: -12px;
+    width: 34px;
+    height: 34px;
+    bottom: 22px;
+    left: -7px;
     z-index: 1;
     pointer-events: none;
-    filter: drop-shadow(0 0 7px rgba(54, 207, 255, 0.8));
+    filter: drop-shadow(0 0 6px rgba(54, 207, 255, 0.8));
 }
 
 .portal-richads .richads-pluto svg {
