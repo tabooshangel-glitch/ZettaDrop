@@ -5645,26 +5645,68 @@ h2 {
 }
 
 
-/* ADSGRAM CARTOON DECORATION */
 
-.portal-adsgram-art {
+/* ADSGRAM - DISTRIBUTED COSMIC DECORATIONS */
+
+.portal-alien-head {
     position: absolute;
-    width: 115px;
-    height: 88px;
-    top: -38px;
-    left: -34px;
+    width: 82px;
+    height: 82px;
+    top: -25px;
+    left: -24px;
     z-index: 3;
     pointer-events: none;
-    overflow: visible;
 }
 
-.portal-adsgram-art svg {
+.portal-alien-head svg,
+.portal-alien-planet svg {
     display: block;
     width: 100%;
     height: 100%;
     overflow: visible;
-    filter: drop-shadow(0 0 5px rgba(0, 255, 190, 0.55));
+    filter: drop-shadow(0 0 5px rgba(0, 255, 190, 0.6));
 }
+
+.portal-alien-planet {
+    position: absolute;
+    width: 43px;
+    height: 43px;
+    top: 24px;
+    right: -18px;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.portal-alien-star-one,
+.portal-alien-star-two,
+.portal-alien-star-three {
+    position: absolute;
+    z-index: 3;
+    pointer-events: none;
+    text-shadow: 0 0 9px currentColor;
+}
+
+.portal-alien-star-one {
+    top: -12px;
+    right: 35px;
+    color: #FFE66D;
+    font-size: 20px;
+}
+
+.portal-alien-star-two {
+    bottom: 28px;
+    left: -19px;
+    color: #8FFFEA;
+    font-size: 17px;
+}
+
+.portal-alien-star-three {
+    bottom: -12px;
+    right: 24px;
+    color: #FFFFFF;
+    font-size: 19px;
+}
+
 
 
 .portal-star {
