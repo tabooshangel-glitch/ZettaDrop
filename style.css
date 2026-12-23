@@ -5696,8 +5696,17 @@ h2 {
     z-index: 0;
     pointer-events: none;
 
-    /* Hide the part that extends inside the portal */
-    clip-path: path("M 0 0 H 58 V 13 C 45 17 36 25 29 34 C 21 44 13 52 0 58 Z");
+    /* Smooth circular cut */
+    -webkit-mask-image: radial-gradient(
+        ellipse 229% 229% at 247% 245%,
+        transparent 99%,
+        #000 100%
+    );
+    mask-image: radial-gradient(
+        ellipse 229% 229% at 247% 245%,
+        transparent 99%,
+        #000 100%
+    );
 }
 
 .portal-alien-head svg,
