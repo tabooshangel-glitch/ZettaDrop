@@ -5644,6 +5644,27 @@ h2 {
     z-index: 1;
 }
 
+
+/* ADSGRAM CARTOON DECORATION */
+.portal-adsgram-art {
+    position: absolute;
+    width: 150px;
+    height: 115px;
+    top: -25px;
+    left: -22px;
+    z-index: 3;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.portal-adsgram-art svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 0 5px rgba(0, 255, 190, 0.55));
+}
+
 .portal-star {
     color: #b8f5ff;
     text-shadow: 0 0 10px #00cfff;
