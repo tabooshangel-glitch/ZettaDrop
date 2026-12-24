@@ -6446,13 +6446,13 @@ h2 {
     overflow: visible;
 }
 
-/* Star and Curved Comet Composition */
+/* Star and Comet Composition */
 .portal-tads .tads-star-comet {
     position: absolute;
-    width: 145px;
-    height: 112px;
-    top: -9px;
-    left: -19px;
+    width: 115px;
+    height: 92px;
+    top: -8px;
+    left: -12px;
     z-index: 3;
     pointer-events: none;
     overflow: visible;
@@ -6465,9 +6465,9 @@ h2 {
     overflow: visible;
 }
 
-/* Curved Rainbow Trail Pulse */
+/* Rainbow Trail Pulse */
 .portal-tads .tads-rainbow-trail {
-    transform-origin: 120px 75px;
+    transform-origin: 88px 22px;
     animation: tadsRainbowPulse 2s ease-in-out infinite;
 }
 
@@ -6477,14 +6477,14 @@ h2 {
     animation: tadsCometSparkle 1.7s ease-in-out infinite alternate;
 }
 
-/* Soft Rounded Golden Star */
+/* Plump Golden Star Float */
 .portal-tads .tads-golden-star {
     transform-box: fill-box;
     transform-origin: center;
     animation: tadsGoldenStarFloat 3s ease-in-out infinite;
 }
 
-/* Gentle Eye Blinking */
+/* Gentle Eye Blinking - Preserved */
 .portal-tads .tads-star-eyes {
     transform-box: fill-box;
     transform-origin: center;
@@ -6510,13 +6510,13 @@ h2 {
 
 .portal-tads .tads-twinkle-one {
     top: 17px;
-    right: 19px;
+    right: 23px;
     font-size: 14px;
     animation-delay: 0s;
 }
 
 .portal-tads .tads-twinkle-two {
-    top: 52%;
+    top: 55%;
     left: -8px;
     font-size: 13px;
     color: #ffb9ed;
@@ -6528,8 +6528,8 @@ h2 {
 }
 
 .portal-tads .tads-twinkle-three {
-    bottom: 31px;
-    left: 23px;
+    bottom: 43px;
+    left: 25px;
     font-size: 15px;
     animation-delay: 1.2s;
 }
@@ -6540,10 +6540,10 @@ h2 {
 
 .portal-tads .tads-full-moon {
     position: absolute;
-    width: 29px;
-    height: 29px;
-    bottom: -6px;
-    right: -7px;
+    width: 27px;
+    height: 27px;
+    bottom: 9px;
+    right: -5px;
     z-index: 3;
     pointer-events: none;
     animation: tadsMoonPulse 2.3s ease-in-out infinite;
@@ -6651,6 +6651,7 @@ h2 {
         filter: brightness(1.5);
     }
 }
+
 
 
 /* =====================================
