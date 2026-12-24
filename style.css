@@ -6379,10 +6379,6 @@ h2 {
 
 
 /* =====================================
-   TADS - FUCHSIA COSMIC PORTAL
-===================================== */
-
-/* =====================================
    TADS - PORTAL BASE DESIGN
 ===================================== */
 
@@ -6443,15 +6439,15 @@ h2 {
 }
 
 /* =====================================
-   TADS - GOLDEN STAR + RAINBOW COMET
+   TADS - OUTER RAINBOW COMET
 ===================================== */
 
 .portal-tads .tads-star-comet {
     position: absolute;
     width: 140px;
     height: 112px;
-    top: -10px;
-    left: -12px;
+    top: 0;
+    left: -32px;
     z-index: 3;
     pointer-events: none;
     overflow: visible;
@@ -6464,19 +6460,22 @@ h2 {
     overflow: visible;
 }
 
-/* Rainbow Trail - Static, Wide and Curved */
+/* Rainbow Trail - Static */
 .portal-tads .tads-rainbow-trail {
     transform-origin: center;
     animation: none;
 }
 
-/* Comet Sparkles - Static */
+/* Comet Sparkles */
 .portal-tads .tads-comet-sparkles {
     transform-origin: center;
     animation: none;
 }
 
-/* Star - Gentle Floating Only */
+/* =====================================
+   TADS - SMALL FLOATING GOLDEN STAR
+===================================== */
+
 .portal-tads .tads-golden-star {
     transform-box: fill-box;
     transform-origin: center;
@@ -6534,7 +6533,7 @@ h2 {
 }
 
 /* =====================================
-   TADS - DETAILED FULL MOON
+   TADS - FULL MOON WITH GENTLE FLOAT
 ===================================== */
 
 .portal-tads .tads-full-moon {
@@ -6545,7 +6544,7 @@ h2 {
     right: -7px;
     z-index: 3;
     pointer-events: none;
-    animation: none;
+    animation: tadsMoonFloat 4s ease-in-out infinite;
 }
 
 .portal-tads .tads-full-moon svg {
@@ -6608,6 +6607,20 @@ h2 {
 }
 
 /* =====================================
+   TADS - MOON FLOAT
+===================================== */
+
+@keyframes tadsMoonFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-4deg);
+    }
+
+    50% {
+        transform: translateY(-4px) rotate(4deg);
+    }
+}
+
+/* =====================================
    TADS - SMALL STAR TWINKLING
 ===================================== */
 
@@ -6624,6 +6637,7 @@ h2 {
         filter: brightness(1.8);
     }
 }
+
 
 
 /* =====================================

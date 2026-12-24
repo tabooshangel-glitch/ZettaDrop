@@ -884,12 +884,10 @@
                 </div>
 
 
-
-
                 <!-- 5. TADS Fuchsia Cosmic Portal -->
                 <div class="ad-block-card portal-card portal-tads border-tads">
 
-                    <!-- Small Golden Star + Wide Curved Rainbow Comet -->
+                    <!-- Golden Star + Outer Curved Rainbow Comet -->
                     <div class="portal-decoration tads-star-comet" aria-hidden="true">
                         <svg viewBox="0 0 150 120" xmlns="http://www.w3.org/2000/svg">
 
@@ -915,6 +913,13 @@
                                     <stop offset="100%" stop-color="#ff9f20"/>
                                 </linearGradient>
 
+                                <radialGradient id="tadsMoonGradient" cx="30%" cy="25%" r="75%">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="48%" stop-color="#eaf8ff"/>
+                                    <stop offset="82%" stop-color="#b9dced"/>
+                                    <stop offset="100%" stop-color="#719fbe"/>
+                                </radialGradient>
+
                                 <filter id="tadsCometGlow" x="-60%" y="-80%" width="220%" height="260%">
                                     <feGaussianBlur stdDeviation="4" result="blur"/>
                                     <feMerge>
@@ -930,9 +935,17 @@
                                         <feMergeNode in="SourceGraphic"/>
                                     </feMerge>
                                 </filter>
+
+                                <filter id="tadsMoonGlow" x="-80%" y="-80%" width="260%" height="260%">
+                                    <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                                    <feMerge>
+                                        <feMergeNode in="blur"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
                             </defs>
 
-                            <!-- Wide Rainbow Comet - Behind the Star -->
+                            <!-- Wide Rainbow Comet - Outside the Portal Edge -->
                             <g class="tads-rainbow-trail"
                                fill="none"
                                stroke-linecap="round"
@@ -967,68 +980,70 @@
                                 <circle cx="108" cy="12" r="1.7"/>
                             </g>
 
-                            <!-- Symmetrical Rounded Five-Point Golden Star -->
-                            <g class="tads-golden-star"
-                               filter="url(#tadsStarGlow)"
-                               transform="translate(5 28) scale(0.58)">
+                            <!-- Star Float Wrapper -->
+                            <g class="tads-golden-star" filter="url(#tadsStarGlow)">
 
-                                <path d="
-                                    M 50 5
-                                    C 55 5, 59 17, 63 28
-                                    C 65 33, 68 35, 74 34
-                                    L 89 31
-                                    C 99 29, 104 40, 96 47
-                                    L 83 57
-                                    C 79 60, 78 64, 80 70
-                                    L 86 85
-                                    C 90 95, 79 103, 70 97
-                                    L 56 88
-                                    C 52 85, 48 85, 44 88
-                                    L 30 97
-                                    C 21 103, 10 95, 14 85
-                                    L 20 70
-                                    C 22 64, 21 60, 17 57
-                                    L 4 47
-                                    C -4 40, 1 29, 11 31
-                                    L 26 34
-                                    C 32 35, 35 33, 37 28
-                                    L 41 15
-                                    C 43 8, 46 5, 50 5
-                                    Z"
-                                    fill="url(#tadsGoldStar)"
-                                    stroke="url(#tadsStarEdge)"
-                                    stroke-width="3.5"
-                                    stroke-linejoin="round"/>
+                                <!-- Independent Star Size -->
+                                <g transform="translate(38 27) scale(0.34)">
 
-                                <!-- Glossy Highlight -->
-                                <path d="M 22 39 Q 29 23 43 25"
-                                      fill="none"
-                                      stroke="#fffbd1"
-                                      stroke-width="4"
-                                      stroke-linecap="round"
-                                      opacity="0.85"/>
+                                    <path d="
+                                        M 50 5
+                                        C 55 5, 59 17, 63 28
+                                        C 65 33, 68 35, 74 34
+                                        L 89 31
+                                        C 99 29, 104 40, 96 47
+                                        L 83 57
+                                        C 79 60, 78 64, 80 70
+                                        L 86 85
+                                        C 90 95, 79 103, 70 97
+                                        L 56 88
+                                        C 52 85, 48 85, 44 88
+                                        L 30 97
+                                        C 21 103, 10 95, 14 85
+                                        L 20 70
+                                        C 22 64, 21 60, 17 57
+                                        L 4 47
+                                        C -4 40, 1 29, 11 31
+                                        L 26 34
+                                        C 32 35, 35 33, 37 28
+                                        L 41 15
+                                        C 43 8, 46 5, 50 5
+                                        Z"
+                                        fill="url(#tadsGoldStar)"
+                                        stroke="url(#tadsStarEdge)"
+                                        stroke-width="3.5"
+                                        stroke-linejoin="round"/>
 
-                                <!-- Rosy Cheeks -->
-                                <ellipse cx="35" cy="61" rx="5.5" ry="3.8"
-                                         fill="#ff8585" opacity="0.95"/>
+                                    <!-- Glossy Highlight -->
+                                    <path d="M 22 39 Q 29 23 43 25"
+                                          fill="none"
+                                          stroke="#fffbd1"
+                                          stroke-width="4"
+                                          stroke-linecap="round"
+                                          opacity="0.85"/>
 
-                                <ellipse cx="65" cy="61" rx="5.5" ry="3.8"
-                                         fill="#ff8585" opacity="0.95"/>
+                                    <!-- Rosy Cheeks -->
+                                    <ellipse cx="35" cy="61" rx="5.5" ry="3.8"
+                                             fill="#ff8585" opacity="0.95"/>
 
-                                <!-- Blinking Eyes -->
-                                <g class="tads-star-eyes">
-                                    <ellipse cx="42" cy="52" rx="3.2" ry="4.5" fill="#583018"/>
-                                    <ellipse cx="58" cy="52" rx="3.2" ry="4.5" fill="#583018"/>
-                                    <circle cx="43" cy="50" r="1.2" fill="#ffffff"/>
-                                    <circle cx="59" cy="50" r="1.2" fill="#ffffff"/>
+                                    <ellipse cx="65" cy="61" rx="5.5" ry="3.8"
+                                             fill="#ff8585" opacity="0.95"/>
+
+                                    <!-- Blinking Eyes -->
+                                    <g class="tads-star-eyes">
+                                        <ellipse cx="42" cy="52" rx="3.2" ry="4.5" fill="#583018"/>
+                                        <ellipse cx="58" cy="52" rx="3.2" ry="4.5" fill="#583018"/>
+                                        <circle cx="43" cy="50" r="1.2" fill="#ffffff"/>
+                                        <circle cx="59" cy="50" r="1.2" fill="#ffffff"/>
+                                    </g>
+
+                                    <!-- Cute Smile -->
+                                    <path d="M43 68 Q50 74 57 68"
+                                          fill="none"
+                                          stroke="#8b3b18"
+                                          stroke-width="2.5"
+                                          stroke-linecap="round"/>
                                 </g>
-
-                                <!-- Cute Smile -->
-                                <path d="M43 68 Q50 74 57 68"
-                                      fill="none"
-                                      stroke="#8b3b18"
-                                      stroke-width="2.5"
-                                      stroke-linecap="round"/>
                             </g>
                         </svg>
                     </div>
@@ -1042,24 +1057,6 @@
                     <div class="portal-decoration tads-full-moon" aria-hidden="true">
                         <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
 
-                            <defs>
-                                <radialGradient id="tadsMoonGradient" cx="30%" cy="25%" r="75%">
-                                    <stop offset="0%" stop-color="#ffffff"/>
-                                    <stop offset="48%" stop-color="#eaf8ff"/>
-                                    <stop offset="82%" stop-color="#b9dced"/>
-                                    <stop offset="100%" stop-color="#719fbe"/>
-                                </radialGradient>
-
-                                <filter id="tadsMoonGlow" x="-80%" y="-80%" width="260%" height="260%">
-                                    <feGaussianBlur stdDeviation="2.5" result="blur"/>
-                                    <feMerge>
-                                        <feMergeNode in="blur"/>
-                                        <feMergeNode in="SourceGraphic"/>
-                                    </feMerge>
-                                </filter>
-                            </defs>
-
-                            <!-- Complete Full Moon -->
                             <circle cx="25" cy="25" r="18"
                                     fill="url(#tadsMoonGradient)"
                                     stroke="#ffffff"
@@ -1132,8 +1129,6 @@
 
                     </div>
                 </div>
-
-
 
 
                 <!-- 6. Adloop Fiery Red Cosmic Portal -->
