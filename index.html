@@ -292,9 +292,150 @@
                 <!-- 3. GigaPub Golden Cosmic Portal -->
                 <div class="ad-block-card portal-card portal-gigapub border-gigapub">
 
-                    <div class="portal-decoration portal-star portal-star-one" aria-hidden="true">✦</div>
-                    <div class="portal-decoration portal-star portal-star-two" aria-hidden="true">✧</div>
-                    <div class="portal-decoration portal-orbit" aria-hidden="true"></div>
+                    <!-- GigaPub Cosmic Decorations -->
+
+                    <!-- Smiling Golden Saturn -->
+                    <div class="portal-decoration gigapub-saturn" aria-hidden="true">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <radialGradient id="gigapubPlanetGold" cx="32%" cy="25%" r="75%">
+                                    <stop offset="0%" stop-color="#FFF7A8"/>
+                                    <stop offset="35%" stop-color="#FFD94D"/>
+                                    <stop offset="72%" stop-color="#F5A623"/>
+                                    <stop offset="100%" stop-color="#B95A08"/>
+                                </radialGradient>
+
+                                <linearGradient id="gigapubRingGold" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#FFF6A5"/>
+                                    <stop offset="35%" stop-color="#FFCB38"/>
+                                    <stop offset="70%" stop-color="#E98A16"/>
+                                    <stop offset="100%" stop-color="#FFF0A0"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Saturn Rings Behind Planet -->
+                            <ellipse cx="50" cy="53" rx="46" ry="17"
+                                     transform="rotate(-24 50 53)"
+                                     fill="none"
+                                     stroke="#B96A12"
+                                     stroke-width="9"
+                                     opacity="0.85"/>
+
+                            <ellipse cx="50" cy="53" rx="46" ry="17"
+                                     transform="rotate(-24 50 53)"
+                                     fill="none"
+                                     stroke="url(#gigapubRingGold)"
+                                     stroke-width="6"/>
+
+                            <!-- Golden Planet -->
+                            <circle cx="50" cy="48" r="27"
+                                    fill="url(#gigapubPlanetGold)"
+                                    stroke="#FFF0A0"
+                                    stroke-width="2"/>
+
+                            <!-- Planet Highlights -->
+                            <path d="M32 31 Q43 21 56 26"
+                                  fill="none"
+                                  stroke="#FFF9C8"
+                                  stroke-width="4"
+                                  stroke-linecap="round"
+                                  opacity="0.85"/>
+
+                            <path d="M27 52 Q35 60 43 56"
+                                  fill="none"
+                                  stroke="#E88C19"
+                                  stroke-width="3"
+                                  stroke-linecap="round"
+                                  opacity="0.5"/>
+
+                            <!-- Cute Eyes -->
+                            <ellipse cx="41" cy="45" rx="3.5" ry="5"
+                                     fill="#60340D"/>
+                            <ellipse cx="59" cy="45" rx="3.5" ry="5"
+                                     fill="#60340D"/>
+
+                            <circle cx="42" cy="43" r="1.4" fill="#FFFFFF"/>
+                            <circle cx="60" cy="43" r="1.4" fill="#FFFFFF"/>
+
+                            <!-- Rosy Cheeks -->
+                            <ellipse cx="32" cy="54" rx="6" ry="3.5"
+                                     fill="#FF8A70" opacity="0.85"/>
+                            <ellipse cx="68" cy="54" rx="6" ry="3.5"
+                                     fill="#FF8A70" opacity="0.85"/>
+
+                            <!-- Sweet Smile -->
+                            <path d="M43 56 Q50 64 57 56"
+                                  fill="none"
+                                  stroke="#8C4314"
+                                  stroke-width="2.5"
+                                  stroke-linecap="round"/>
+
+                            <!-- Ring Front Section -->
+                            <path d="M8 56 Q50 79 92 47"
+                                  fill="none"
+                                  stroke="#FFE58A"
+                                  stroke-width="4"
+                                  stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
+                    <!-- Golden Shooting Star -->
+                    <div class="portal-decoration gigapub-shooting-star" aria-hidden="true">
+                        <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="gigapubMeteorTail" x1="0" y1="1" x2="1" y2="0">
+                                    <stop offset="0%" stop-color="#FF8A18" stop-opacity="0"/>
+                                    <stop offset="45%" stop-color="#FFB52E" stop-opacity="0.75"/>
+                                    <stop offset="100%" stop-color="#FFF7A0"/>
+                                </linearGradient>
+
+                                <radialGradient id="gigapubMeteorCore">
+                                    <stop offset="0%" stop-color="#FFFFFF"/>
+                                    <stop offset="45%" stop-color="#FFF18A"/>
+                                    <stop offset="100%" stop-color="#FF9B19"/>
+                                </radialGradient>
+                            </defs>
+
+                            <!-- Meteor Tail -->
+                            <path d="M8 70 Q40 48 84 15"
+                                  fill="none"
+                                  stroke="url(#gigapubMeteorTail)"
+                                  stroke-width="15"
+                                  stroke-linecap="round"/>
+
+                            <path d="M15 69 Q44 47 84 17"
+                                  fill="none"
+                                  stroke="#FFF1A0"
+                                  stroke-width="3"
+                                  stroke-linecap="round"/>
+
+                            <!-- Shooting Star Head -->
+                            <path d="M91 5
+                                     L96 20
+                                     L112 24
+                                     L98 32
+                                     L96 48
+                                     L86 36
+                                     L70 39
+                                     L79 25
+                                     L74 10
+                                     L88 16Z"
+                                  fill="url(#gigapubMeteorCore)"
+                                  stroke="#FFF6B0"
+                                  stroke-width="2"
+                                  stroke-linejoin="round"/>
+
+                            <!-- Sparkles -->
+                            <circle cx="48" cy="42" r="3" fill="#FFF4A0"/>
+                            <circle cx="30" cy="57" r="2" fill="#FFFFFF"/>
+                            <circle cx="66" cy="30" r="2.5" fill="#FFD34E"/>
+                        </svg>
+                    </div>
+
+                    <!-- Golden Cosmic Stars -->
+                    <div class="portal-decoration gigapub-star gigapub-star-one" aria-hidden="true">✦</div>
+                    <div class="portal-decoration gigapub-star gigapub-star-two" aria-hidden="true">✧</div>
+                    <div class="portal-decoration gigapub-star gigapub-star-three" aria-hidden="true">✦</div>
 
                     <div class="portal-content">
 

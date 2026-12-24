@@ -6046,14 +6046,82 @@ h2 {
     color: #ffedc2;
 }
 
-.portal-gigapub .portal-star {
-    color: #fff0c2;
-    text-shadow: 0 0 10px #ffb000;
+/* Golden Saturn - Top Right */
+.portal-gigapub .gigapub-saturn {
+    position: absolute;
+    width: 58px;
+    height: 58px;
+    top: -10px;
+    right: -8px;
+    z-index: 1;
+    pointer-events: none;
+    transform: rotate(22deg);
+    transform-origin: center;
+    filter: drop-shadow(0 0 8px rgba(255, 190, 55, 0.9));
 }
 
-.portal-gigapub .portal-orbit {
-    border-color: rgba(255, 220, 145, 0.85);
-    box-shadow: 0 0 12px rgba(255, 176, 0, 0.75);
+/* Golden Shooting Star - Bottom Right */
+.portal-gigapub .gigapub-shooting-star {
+    position: absolute;
+    width: 70px;
+    height: 47px;
+    bottom: -7px;
+    right: -9px;
+    z-index: 1;
+    pointer-events: none;
+    transform: rotate(-12deg);
+    transform-origin: center;
+    filter: drop-shadow(0 0 7px rgba(255, 190, 55, 0.85));
+}
+
+/* Small Golden Stars - Left Side */
+.portal-gigapub .gigapub-star {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    color: #ffe28a;
+    text-shadow:
+        0 0 5px #ffb000,
+        0 0 12px rgba(255, 176, 0, 0.9);
+    animation: gigapubStarPulse 2s ease-in-out infinite alternate;
+}
+
+.portal-gigapub .gigapub-star-one {
+    width: 17px;
+    height: 17px;
+    top: 25px;
+    left: 8px;
+    font-size: 17px;
+}
+
+.portal-gigapub .gigapub-star-two {
+    width: 13px;
+    height: 13px;
+    top: 50%;
+    left: -5px;
+    font-size: 13px;
+    animation-delay: 0.6s;
+}
+
+.portal-gigapub .gigapub-star-three {
+    width: 16px;
+    height: 16px;
+    bottom: 25px;
+    left: 13px;
+    font-size: 16px;
+    animation-delay: 1s;
+}
+
+@keyframes gigapubStarPulse {
+    from {
+        opacity: 0.65;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.15);
+    }
 }
 
 .portal-gigapub .gigapub-bg {
@@ -6095,6 +6163,7 @@ h2 {
             inset 0 0 22px rgba(255, 176, 0, 0.35);
     }
 }
+
 
 /* =====================================
    CLEANADS EMERALD COSMIC PORTAL
