@@ -6655,7 +6655,7 @@ h2 {
     color: #ffe0e0;
 }
 
-/* Rocket - Same Size and Position */
+/* Rocket - Preserve Its Approved Design and Position */
 .portal-adloop .adloop-rocket {
     position: absolute;
     width: 58px;
@@ -6679,13 +6679,15 @@ h2 {
     animation: adloopRocketFirePulse 1.15s ease-in-out infinite;
 }
 
-/* Satellite - Preserve Its Position and Size */
+/* Satellite - Lower Left, Clear of Watch Ad */
 .portal-adloop .adloop-satellite {
     position: absolute;
     width: 62px;
     height: 48px;
-    top: -8px;
-    right: -8px;
+    top: auto;
+    right: auto;
+    bottom: 65px;
+    left: -8px;
     z-index: 1;
     pointer-events: none;
     transform: rotate(12deg);
@@ -6694,27 +6696,6 @@ h2 {
 }
 
 .portal-adloop .adloop-satellite svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-}
-
-/* Smaller Blue Ringed Asteroid - Lower Right */
-.portal-adloop .adloop-asteroid {
-    position: absolute;
-    width: 49px;
-    height: 42px;
-    right: -10px;
-    bottom: 10px;
-    z-index: 1;
-    pointer-events: none;
-    transform: rotate(-8deg);
-    transform-origin: center;
-    filter: drop-shadow(0 0 6px rgba(40, 190, 255, 0.9));
-}
-
-.portal-adloop .adloop-asteroid svg {
     display: block;
     width: 100%;
     height: 100%;
@@ -6734,7 +6715,7 @@ h2 {
     animation: adloopStarTwinkle 2.2s ease-in-out infinite;
 }
 
-/* Upper / Right Side */
+/* Right Side */
 .portal-adloop .adloop-star-one {
     top: 62px;
     right: -7px;
@@ -6742,9 +6723,9 @@ h2 {
     animation-delay: 0s;
 }
 
-/* Lower Left */
+/* Lower Left - Above Satellite */
 .portal-adloop .adloop-star-two {
-    bottom: 22px;
+    bottom: 112px;
     left: -8px;
     font-size: 13px;
     color: #9cf7ff;
@@ -6755,10 +6736,10 @@ h2 {
     animation-delay: 0.7s;
 }
 
-/* Lower Left - Second Star */
+/* Lower Edge - Left of Center */
 .portal-adloop .adloop-star-three {
-    bottom: 8px;
-    left: 43px;
+    bottom: 13px;
+    left: 48px;
     right: auto;
     font-size: 12px;
     animation-delay: 1.3s;
