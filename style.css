@@ -6211,17 +6211,17 @@ h2 {
 /* CleanAds Astronaut */
 .portal-cleanads .cleanads-astronaut {
     position: absolute;
-    width: 88px;
-    height: 106px;
-    top: -15px;
-    right: -12px;
+    width: 45px;
+    height: 55px;
+    top: -7px;
+    right: -5px;
     z-index: 3;
     pointer-events: none;
     transform: rotate(24deg);
     transform-origin: center center;
     filter:
-        drop-shadow(0 0 5px rgba(160, 231, 255, 0.95))
-        drop-shadow(0 0 10px rgba(40, 190, 255, 0.55));
+        drop-shadow(0 0 4px rgba(160, 231, 255, 0.95))
+        drop-shadow(0 0 8px rgba(40, 190, 255, 0.55));
 }
 
 .portal-cleanads .cleanads-astronaut svg {
@@ -6300,12 +6300,14 @@ h2 {
 /* White and Cyan Constellation */
 .portal-cleanads .cleanads-constellation {
     position: absolute;
-    width: 59px;
-    height: 34px;
-    bottom: -12px;
-    left: -15px;
+    width: 48px;
+    height: 28px;
+    bottom: 1px;
+    left: -7px;
     z-index: 2;
     pointer-events: none;
+    transform: rotate(25deg);
+    transform-origin: center center;
     animation: cleanadsConstellationPulse 2.8s ease-in-out infinite;
 }
 
