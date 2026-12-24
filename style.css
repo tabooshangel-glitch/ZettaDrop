@@ -6378,6 +6378,7 @@ h2 {
 }
 
 
+
 /* =====================================
    TADS - PORTAL BASE DESIGN
 ===================================== */
@@ -6475,9 +6476,11 @@ h2 {
 .portal-tads .tads-golden-star {
     transform-box: fill-box;
     transform-origin: center;
-    animation: tadsGoldenStarFloat 3.2s ease-in-out infinite;
+    transform: translateY(-4px) scale(0.94);
+    animation: none;
 }
 
+/* Keep eye blinking */
 .portal-tads .tads-star-eyes {
     transform-box: fill-box;
     transform-origin: center;
@@ -6570,20 +6573,6 @@ h2 {
             0 0 16px rgba(255, 40, 125, 0.9),
             0 0 32px rgba(255, 40, 125, 0.45),
             inset 0 0 22px rgba(255, 40, 125, 0.35);
-    }
-}
-
-/* =====================================
-   TADS - STAR FLOAT
-===================================== */
-
-@keyframes tadsGoldenStarFloat {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-3px);
     }
 }
 
