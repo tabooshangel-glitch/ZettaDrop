@@ -883,14 +883,139 @@
                     </div>
                 </div>
 
-
-
                 <!-- 5. TADS Fuchsia Cosmic Portal -->
                 <div class="ad-block-card portal-card portal-tads border-tads">
 
-                    <div class="portal-decoration portal-star portal-star-one" aria-hidden="true">✦</div>
-                    <div class="portal-decoration portal-star portal-star-two" aria-hidden="true">✧</div>
-                    <div class="portal-decoration portal-orbit" aria-hidden="true"></div>
+                    <!-- Golden Star + Rainbow Comet -->
+                    <div class="portal-decoration tads-star-comet" aria-hidden="true">
+                        <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+
+                            <defs>
+                                <linearGradient id="tadsRainbowTrail" x1="0%" y1="100%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#ff3b9d"/>
+                                    <stop offset="22%" stop-color="#ff8b35"/>
+                                    <stop offset="43%" stop-color="#ffe94a"/>
+                                    <stop offset="63%" stop-color="#4dff9a"/>
+                                    <stop offset="82%" stop-color="#35caff"/>
+                                    <stop offset="100%" stop-color="#b66aff"/>
+                                </linearGradient>
+
+                                <radialGradient id="tadsGoldStar" cx="35%" cy="25%" r="75%">
+                                    <stop offset="0%" stop-color="#fff9b0"/>
+                                    <stop offset="42%" stop-color="#ffdf55"/>
+                                    <stop offset="78%" stop-color="#ffad19"/>
+                                    <stop offset="100%" stop-color="#d87500"/>
+                                </radialGradient>
+
+                                <linearGradient id="tadsStarEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#fff6a0"/>
+                                    <stop offset="100%" stop-color="#ff9b16"/>
+                                </linearGradient>
+
+                                <filter id="tadsCometGlow" x="-50%" y="-50%" width="200%" height="200%">
+                                    <feGaussianBlur stdDeviation="4" result="blur"/>
+                                    <feMerge>
+                                        <feMergeNode in="blur"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
+
+                                <filter id="tadsStarGlow" x="-60%" y="-60%" width="220%" height="220%">
+                                    <feGaussianBlur stdDeviation="3" result="blur"/>
+                                    <feMerge>
+                                        <feMergeNode in="blur"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
+                            </defs>
+
+                            <!-- Curved Rainbow Comet Trail -->
+                            <g class="tads-rainbow-trail" fill="none" stroke-linecap="round" filter="url(#tadsCometGlow)">
+                                <path d="M 151 9 C 130 20, 120 28, 105 37 S 80 53, 65 68"
+                                      stroke="url(#tadsRainbowTrail)" stroke-width="12" opacity="0.9"/>
+                                <path d="M 147 8 C 126 19, 117 27, 102 36 S 78 52, 63 66"
+                                      stroke="#ffffff" stroke-width="2" opacity="0.75"/>
+                            </g>
+
+                            <!-- Tiny Comet Sparkles -->
+                            <g class="tads-comet-sparkles" fill="#ffffff">
+                                <path d="M118 13 L121 20 L128 23 L121 26 L118 33 L115 26 L108 23 L115 20 Z"/>
+                                <circle cx="139" cy="31" r="2.2"/>
+                                <circle cx="97" cy="42" r="1.8"/>
+                            </g>
+
+                            <!-- Golden Star Character - Point Facing Down -->
+                            <g class="tads-golden-star" filter="url(#tadsStarGlow)">
+                                <polygon
+                                    points="50,95 61,63 95,62 68,43 78,10 50,30 22,10 32,43 5,62 39,63"
+                                    fill="url(#tadsGoldStar)"
+                                    stroke="url(#tadsStarEdge)"
+                                    stroke-width="3"
+                                    stroke-linejoin="round"
+                                />
+
+                                <!-- Glossy Highlight -->
+                                <path d="M25 43 Q35 29 49 33"
+                                      fill="none"
+                                      stroke="#fff9c7"
+                                      stroke-width="4"
+                                      stroke-linecap="round"
+                                      opacity="0.65"/>
+
+                                <!-- Rosy Cheeks -->
+                                <ellipse cx="34" cy="57" rx="6" ry="3.5" fill="#ff8b83" opacity="0.85"/>
+                                <ellipse cx="66" cy="57" rx="6" ry="3.5" fill="#ff8b83" opacity="0.85"/>
+
+                                <!-- Eyes -->
+                                <g class="tads-star-eyes">
+                                    <ellipse cx="41" cy="49" rx="3.2" ry="5" fill="#583018"/>
+                                    <ellipse cx="59" cy="49" rx="3.2" ry="5" fill="#583018"/>
+                                    <circle cx="42" cy="47" r="1.2" fill="#ffffff"/>
+                                    <circle cx="60" cy="47" r="1.2" fill="#ffffff"/>
+                                </g>
+
+                                <!-- Smile -->
+                                <path d="M43 60 Q50 67 57 60"
+                                      fill="none"
+                                      stroke="#8b3b18"
+                                      stroke-width="2.4"
+                                      stroke-linecap="round"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Twinkling Stars -->
+                    <div class="portal-decoration tads-twinkle tads-twinkle-one" aria-hidden="true">✦</div>
+                    <div class="portal-decoration tads-twinkle tads-twinkle-two" aria-hidden="true">✧</div>
+                    <div class="portal-decoration tads-twinkle tads-twinkle-three" aria-hidden="true">✦</div>
+
+                    <!-- Tiny Full Moon -->
+                    <div class="portal-decoration tads-full-moon" aria-hidden="true">
+                        <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <radialGradient id="tadsMoonGradient" cx="35%" cy="30%" r="70%">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="65%" stop-color="#eaf7ff"/>
+                                    <stop offset="100%" stop-color="#a9d5f5"/>
+                                </radialGradient>
+                                <filter id="tadsMoonGlow" x="-80%" y="-80%" width="260%" height="260%">
+                                    <feGaussianBlur stdDeviation="3" result="blur"/>
+                                    <feMerge>
+                                        <feMergeNode in="blur"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
+                            </defs>
+
+                            <circle cx="25" cy="25" r="17"
+                                    fill="url(#tadsMoonGradient)"
+                                    filter="url(#tadsMoonGlow)"/>
+
+                            <circle cx="18" cy="18" r="3" fill="#b8d9ef" opacity="0.65"/>
+                            <circle cx="31" cy="29" r="4" fill="#b8d9ef" opacity="0.55"/>
+                            <circle cx="20" cy="33" r="2" fill="#b8d9ef" opacity="0.55"/>
+                        </svg>
+                    </div>
 
                     <div class="portal-content">
 
@@ -932,6 +1057,7 @@
 
                     </div>
                 </div>
+
 
                 <!-- 6. Adloop Fiery Red Cosmic Portal -->
                 <div class="ad-block-card portal-card portal-adloop border-adloop">
