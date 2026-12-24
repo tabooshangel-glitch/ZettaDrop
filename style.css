@@ -6382,6 +6382,9 @@ h2 {
    TADS - FUCHSIA COSMIC PORTAL
 ===================================== */
 
+/* =====================================
+   TADS - PORTAL BASE DESIGN
+===================================== */
 
 .portal-tads {
     background: radial-gradient(
@@ -6395,6 +6398,7 @@ h2 {
         0 0 10px rgba(255, 40, 125, 0.8),
         0 0 25px rgba(255, 40, 125, 0.4),
         inset 0 0 18px rgba(255, 40, 125, 0.25);
+    overflow: visible;
 }
 
 .portal-tads::before {
@@ -6439,19 +6443,14 @@ h2 {
 }
 
 /* =====================================
-   TADS - GOLDEN STAR + CURVED RAINBOW COMET
+   TADS - GOLDEN STAR + RAINBOW COMET
 ===================================== */
 
-.portal-tads {
-    overflow: visible;
-}
-
-/* Star and Comet Composition */
 .portal-tads .tads-star-comet {
     position: absolute;
-    width: 115px;
-    height: 92px;
-    top: -8px;
+    width: 140px;
+    height: 112px;
+    top: -10px;
     left: -12px;
     z-index: 3;
     pointer-events: none;
@@ -6465,26 +6464,26 @@ h2 {
     overflow: visible;
 }
 
-/* Rainbow Trail Pulse */
+/* Rainbow Trail - Static, Wide and Curved */
 .portal-tads .tads-rainbow-trail {
-    transform-origin: 88px 22px;
-    animation: tadsRainbowPulse 2s ease-in-out infinite;
+    transform-origin: center;
+    animation: none;
 }
 
-/* Comet Sparkles */
+/* Comet Sparkles - Static */
 .portal-tads .tads-comet-sparkles {
     transform-origin: center;
-    animation: tadsCometSparkle 1.7s ease-in-out infinite alternate;
+    animation: none;
 }
 
-/* Plump Golden Star Float */
+/* Star - Gentle Floating Only */
 .portal-tads .tads-golden-star {
     transform-box: fill-box;
     transform-origin: center;
-    animation: tadsGoldenStarFloat 3s ease-in-out infinite;
+    animation: tadsGoldenStarFloat 3.2s ease-in-out infinite;
 }
 
-/* Gentle Eye Blinking - Preserved */
+/* Eye Blinking */
 .portal-tads .tads-star-eyes {
     transform-box: fill-box;
     transform-origin: center;
@@ -6535,18 +6534,18 @@ h2 {
 }
 
 /* =====================================
-   TADS - FULL WHITE MOON
+   TADS - DETAILED FULL MOON
 ===================================== */
 
 .portal-tads .tads-full-moon {
     position: absolute;
-    width: 27px;
-    height: 27px;
-    bottom: 9px;
-    right: -5px;
+    width: 38px;
+    height: 38px;
+    bottom: 30px;
+    right: -7px;
     z-index: 3;
     pointer-events: none;
-    animation: tadsMoonPulse 2.3s ease-in-out infinite;
+    animation: none;
 }
 
 .portal-tads .tads-full-moon svg {
@@ -6557,7 +6556,7 @@ h2 {
 }
 
 /* =====================================
-   TADS - ANIMATIONS
+   TADS - PORTAL GLOW
 ===================================== */
 
 .portal-tads {
@@ -6580,39 +6579,23 @@ h2 {
     }
 }
 
-@keyframes tadsRainbowPulse {
-    0%, 100% {
-        opacity: 0.82;
-        filter: brightness(1);
-    }
-
-    50% {
-        opacity: 1;
-        filter: brightness(1.6);
-    }
-}
-
-@keyframes tadsCometSparkle {
-    from {
-        opacity: 0.55;
-        transform: scale(0.85);
-    }
-
-    to {
-        opacity: 1;
-        transform: scale(1.15);
-    }
-}
+/* =====================================
+   TADS - STAR FLOAT
+===================================== */
 
 @keyframes tadsGoldenStarFloat {
     0%, 100% {
-        transform: translateY(0) rotate(-2deg);
+        transform: translateY(0);
     }
 
     50% {
-        transform: translateY(-2px) rotate(2deg);
+        transform: translateY(-3px);
     }
 }
+
+/* =====================================
+   TADS - EYE BLINKING
+===================================== */
 
 @keyframes tadsStarBlink {
     0%, 43%, 49%, 100% {
@@ -6623,6 +6606,10 @@ h2 {
         transform: scaleY(0.08);
     }
 }
+
+/* =====================================
+   TADS - SMALL STAR TWINKLING
+===================================== */
 
 @keyframes tadsTwinklePulse {
     0%, 100% {
@@ -6637,21 +6624,6 @@ h2 {
         filter: brightness(1.8);
     }
 }
-
-@keyframes tadsMoonPulse {
-    0%, 100% {
-        opacity: 0.8;
-        transform: scale(0.92);
-        filter: brightness(1);
-    }
-
-    50% {
-        opacity: 1;
-        transform: scale(1.12);
-        filter: brightness(1.5);
-    }
-}
-
 
 
 /* =====================================
