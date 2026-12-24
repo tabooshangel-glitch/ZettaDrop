@@ -289,6 +289,7 @@
                     </div>
                 </div>
 
+
                 <!-- 3. GigaPub Golden Cosmic Portal -->
                 <div class="ad-block-card portal-card portal-gigapub border-gigapub">
 
@@ -379,56 +380,116 @@
                         </svg>
                     </div>
 
-                    <!-- Golden Shooting Star -->
+                    <!-- Golden Glowing Rocky Comet -->
                     <div class="portal-decoration gigapub-shooting-star" aria-hidden="true">
-                        <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+                        <svg viewBox="0 0 140 80" xmlns="http://www.w3.org/2000/svg">
                             <defs>
-                                <linearGradient id="gigapubMeteorTail" x1="0" y1="1" x2="1" y2="0">
-                                    <stop offset="0%" stop-color="#FF8A18" stop-opacity="0"/>
-                                    <stop offset="45%" stop-color="#FFB52E" stop-opacity="0.75"/>
-                                    <stop offset="100%" stop-color="#FFF7A0"/>
+                                <linearGradient id="gigapubRockTail" x1="0" y1="1" x2="1" y2="0">
+                                    <stop offset="0%" stop-color="#FF7A12" stop-opacity="0"/>
+                                    <stop offset="35%" stop-color="#FF9E18" stop-opacity="0.35"/>
+                                    <stop offset="70%" stop-color="#FFD34D" stop-opacity="0.8"/>
+                                    <stop offset="100%" stop-color="#FFF7B0" stop-opacity="0.95"/>
                                 </linearGradient>
 
-                                <radialGradient id="gigapubMeteorCore">
-                                    <stop offset="0%" stop-color="#FFFFFF"/>
-                                    <stop offset="45%" stop-color="#FFF18A"/>
-                                    <stop offset="100%" stop-color="#FF9B19"/>
+                                <linearGradient id="gigapubRockInner" x1="0" y1="1" x2="1" y2="0">
+                                    <stop offset="0%" stop-color="#FF8A18" stop-opacity="0"/>
+                                    <stop offset="55%" stop-color="#FFD34D" stop-opacity="0.8"/>
+                                    <stop offset="100%" stop-color="#FFFFFF"/>
+                                </linearGradient>
+
+                                <radialGradient id="gigapubRockGold" cx="30%" cy="22%" r="85%">
+                                    <stop offset="0%" stop-color="#FFF9C4"/>
+                                    <stop offset="30%" stop-color="#FFE16B"/>
+                                    <stop offset="65%" stop-color="#F5A623"/>
+                                    <stop offset="100%" stop-color="#A94C08"/>
                                 </radialGradient>
+
+                                <filter id="gigapubRockGlow" x="-100%" y="-100%" width="300%" height="300%">
+                                    <feGaussianBlur stdDeviation="5"/>
+                                </filter>
                             </defs>
 
-                            <!-- Meteor Tail -->
-                            <path d="M8 70 Q40 48 84 15"
+                            <!-- Long Outer Energy Glow -->
+                            <path d="M42 48 Q79 20 133 5"
                                   fill="none"
-                                  stroke="url(#gigapubMeteorTail)"
-                                  stroke-width="15"
+                                  stroke="#FF9D18"
+                                  stroke-width="23"
+                                  stroke-linecap="round"
+                                  opacity="0.48"
+                                  filter="url(#gigapubRockGlow)"/>
+
+                            <!-- Long Golden Comet Tail -->
+                            <path d="M35 53 Q77 25 132 7"
+                                  fill="none"
+                                  stroke="url(#gigapubRockTail)"
+                                  stroke-width="17"
                                   stroke-linecap="round"/>
 
-                            <path d="M15 69 Q44 47 84 17"
+                            <!-- Bright Inner Energy Trail -->
+                            <path d="M38 50 Q76 27 119 12"
                                   fill="none"
-                                  stroke="#FFF1A0"
-                                  stroke-width="3"
-                                  stroke-linecap="round"/>
+                                  stroke="url(#gigapubRockInner)"
+                                  stroke-width="5"
+                                  stroke-linecap="round"
+                                  opacity="0.95"/>
 
-                            <!-- Shooting Star Head -->
-                            <path d="M91 5
-                                     L96 20
-                                     L112 24
-                                     L98 32
-                                     L96 48
-                                     L86 36
-                                     L70 39
-                                     L79 25
-                                     L74 10
-                                     L88 16Z"
-                                  fill="url(#gigapubMeteorCore)"
-                                  stroke="#FFF6B0"
+                            <!-- Soft Glow Around Rocky Head -->
+                            <path d="M13 42 L20 27 L34 24 L44 33 L48 47 L39 61 L23 65 L11 55 Z"
+                                  fill="#FFB52E"
+                                  opacity="0.8"
+                                  filter="url(#gigapubRockGlow)"/>
+
+                            <!-- Irregular Golden Space Rock -->
+                            <path d="M13 42
+                                     L19 29
+                                     L31 24
+                                     L40 31
+                                     L48 43
+                                     L43 56
+                                     L33 64
+                                     L19 61
+                                     L10 52 Z"
+                                  fill="url(#gigapubRockGold)"
+                                  stroke="#FFF0A0"
                                   stroke-width="2"
                                   stroke-linejoin="round"/>
 
-                            <!-- Sparkles -->
-                            <circle cx="48" cy="42" r="3" fill="#FFF4A0"/>
-                            <circle cx="30" cy="57" r="2" fill="#FFFFFF"/>
-                            <circle cx="66" cy="30" r="2.5" fill="#FFD34E"/>
+                            <!-- Rock Facets -->
+                            <path d="M19 30 L31 27 L27 43 L13 42 Z"
+                                  fill="#FFF1A0"
+                                  opacity="0.8"/>
+
+                            <path d="M31 27 L40 33 L48 43 L27 43 Z"
+                                  fill="#FFD34E"
+                                  opacity="0.9"/>
+
+                            <path d="M13 42 L27 43 L19 61 L10 52 Z"
+                                  fill="#D97812"
+                                  opacity="0.75"/>
+
+                            <path d="M27 43 L48 43 L43 56 L33 64 L19 61 Z"
+                                  fill="#E88A16"
+                                  opacity="0.8"/>
+
+                            <!-- Small Rock Texture -->
+                            <path d="M25 36 L30 33 L34 38"
+                                  fill="none"
+                                  stroke="#FFF7C2"
+                                  stroke-width="2"
+                                  stroke-linecap="round"
+                                  opacity="0.85"/>
+
+                            <path d="M31 51 L37 47"
+                                  fill="none"
+                                  stroke="#A94C08"
+                                  stroke-width="2"
+                                  stroke-linecap="round"
+                                  opacity="0.75"/>
+
+                            <!-- Tiny Glowing Particles Along Tail -->
+                            <circle cx="69" cy="32" r="2" fill="#FFF7B0"/>
+                            <circle cx="91" cy="22" r="1.5" fill="#FFFFFF"/>
+                            <circle cx="109" cy="13" r="1.8" fill="#FFE16B"/>
                         </svg>
                     </div>
 
@@ -473,6 +534,7 @@
 
                     </div>
                 </div>
+
 
                 <!-- 4. CleanAds Emerald Cosmic Portal -->
                 <div class="ad-block-card portal-card portal-cleanads border-cleanads">
