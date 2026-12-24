@@ -6378,7 +6378,6 @@ h2 {
 }
 
 
-
 /* =====================================
    TADS - PORTAL BASE DESIGN
 ===================================== */
@@ -6440,7 +6439,7 @@ h2 {
 }
 
 /* =====================================
-   TADS - SMALL OUTER RAINBOW ARC
+   TADS - SHORT OUTER RAINBOW ARC
 ===================================== */
 
 .portal-tads .tads-star-comet {
@@ -6461,12 +6460,10 @@ h2 {
     overflow: visible;
 }
 
-/* Keep the Rainbow Arc Compact */
 .portal-tads .tads-rainbow-trail {
     animation: none;
 }
 
-/* Comet Sparkles */
 .portal-tads .tads-comet-sparkles {
     animation: none;
 }
@@ -6481,7 +6478,6 @@ h2 {
     animation: tadsGoldenStarFloat 3.2s ease-in-out infinite;
 }
 
-/* Preserve Eye Blinking */
 .portal-tads .tads-star-eyes {
     transform-box: fill-box;
     transform-origin: center;
@@ -6636,6 +6632,7 @@ h2 {
         filter: brightness(1.8);
     }
 }
+
 
 
 /* =====================================
