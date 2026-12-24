@@ -6298,15 +6298,16 @@ h2 {
 }
 
 /* White and Cyan Constellation */
+/* White and Cyan Constellation */
 .portal-cleanads .cleanads-constellation {
     position: absolute;
     width: 48px;
     height: 28px;
-    bottom: -19px;
-    left: -13px;
+    bottom: 65px;
+    left: -24px;
     z-index: 2;
     pointer-events: none;
-    transform: rotate(25deg);
+    transform: rotate(60deg);
     transform-origin: center center;
     animation: cleanadsConstellationPulse 2.8s ease-in-out infinite;
 }
