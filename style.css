@@ -6655,7 +6655,7 @@ h2 {
     color: #ffe0e0;
 }
 
-/* Rocket - Preserve Its Approved Design and Position */
+/* Rocket - Keep Approved Design and Position */
 .portal-adloop .adloop-rocket {
     position: absolute;
     width: 58px;
@@ -6679,15 +6679,15 @@ h2 {
     animation: adloopRocketFirePulse 1.15s ease-in-out infinite;
 }
 
-/* Satellite - Lower Left, Clear of Watch Ad */
+/* Satellite - Exact Marked Side Position */
 .portal-adloop .adloop-satellite {
     position: absolute;
     width: 62px;
     height: 48px;
-    top: auto;
-    right: auto;
-    bottom: 65px;
-    left: -8px;
+    top: 70px;
+    right: -8px;
+    bottom: auto;
+    left: auto;
     z-index: 1;
     pointer-events: none;
     transform: rotate(12deg);
@@ -6715,17 +6715,17 @@ h2 {
     animation: adloopStarTwinkle 2.2s ease-in-out infinite;
 }
 
-/* Right Side */
+/* Upper Right Edge */
 .portal-adloop .adloop-star-one {
-    top: 62px;
-    right: -7px;
+    top: 35px;
+    right: 38px;
     font-size: 15px;
     animation-delay: 0s;
 }
 
-/* Lower Left - Above Satellite */
+/* Left Edge - Lower Half */
 .portal-adloop .adloop-star-two {
-    bottom: 112px;
+    top: 112px;
     left: -8px;
     font-size: 13px;
     color: #9cf7ff;
@@ -6736,11 +6736,11 @@ h2 {
     animation-delay: 0.7s;
 }
 
-/* Lower Edge - Left of Center */
+/* Bottom Right Edge */
 .portal-adloop .adloop-star-three {
-    bottom: 13px;
-    left: 48px;
-    right: auto;
+    bottom: -5px;
+    right: 48px;
+    left: auto;
     font-size: 12px;
     animation-delay: 1.3s;
 }
