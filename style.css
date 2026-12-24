@@ -6609,11 +6609,14 @@ h2 {
 }
 
 
+
 /* =====================================
    ADLOOP FIERY RED COSMIC PORTAL
 ===================================== */
 
 .portal-adloop {
+    position: relative;
+    overflow: visible;
     background: radial-gradient(
         circle at 50% 45%,
         rgba(255, 57, 57, 0.25),
@@ -6653,15 +6656,123 @@ h2 {
     color: #ffe0e0;
 }
 
-.portal-adloop .portal-star {
-    color: #ffe0e0;
-    text-shadow: 0 0 10px #ff3939;
+/* =====================================
+   ADLOOP - ROCKET
+===================================== */
+
+.portal-adloop .adloop-rocket {
+    position: absolute;
+    width: 58px;
+    height: 68px;
+    top: -7px;
+    left: -8px;
+    z-index: 1;
+    pointer-events: none;
+    transform: rotate(38deg);
+    transform-origin: center;
+    filter: drop-shadow(0 0 7px rgba(255, 105, 75, 0.8));
 }
 
-.portal-adloop .portal-orbit {
-    border-color: rgba(255, 160, 160, 0.85);
-    box-shadow: 0 0 12px rgba(255, 57, 57, 0.75);
+.portal-adloop .adloop-rocket svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
 }
+
+/* =====================================
+   ADLOOP - SATELLITE
+===================================== */
+
+.portal-adloop .adloop-satellite {
+    position: absolute;
+    width: 62px;
+    height: 48px;
+    top: -8px;
+    right: -8px;
+    z-index: 1;
+    pointer-events: none;
+    transform: rotate(12deg);
+    transform-origin: center;
+    filter: drop-shadow(0 0 7px rgba(70, 220, 255, 0.8));
+}
+
+.portal-adloop .adloop-satellite svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* =====================================
+   ADLOOP - BLUE RINGED ASTEROID
+===================================== */
+
+.portal-adloop .adloop-asteroid {
+    position: absolute;
+    width: 66px;
+    height: 56px;
+    right: -10px;
+    bottom: 48px;
+    z-index: 1;
+    pointer-events: none;
+    transform: rotate(-8deg);
+    transform-origin: center;
+    filter: drop-shadow(0 0 7px rgba(40, 190, 255, 0.85));
+}
+
+.portal-adloop .adloop-asteroid svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* =====================================
+   ADLOOP - SMALL COSMIC STARS
+===================================== */
+
+.portal-adloop .adloop-star {
+    position: absolute;
+    z-index: 3;
+    pointer-events: none;
+    color: #fff1cf;
+    text-shadow:
+        0 0 5px #ffffff,
+        0 0 10px #ff7777,
+        0 0 15px #ff3939;
+    animation: adloopStarTwinkle 2.2s ease-in-out infinite;
+}
+
+.portal-adloop .adloop-star-one {
+    top: 62px;
+    right: -7px;
+    font-size: 15px;
+    animation-delay: 0s;
+}
+
+.portal-adloop .adloop-star-two {
+    bottom: 82px;
+    left: -8px;
+    font-size: 13px;
+    color: #9cf7ff;
+    text-shadow:
+        0 0 5px #ffffff,
+        0 0 10px #34dfff,
+        0 0 15px #287bff;
+    animation-delay: 0.7s;
+}
+
+.portal-adloop .adloop-star-three {
+    bottom: 22px;
+    right: 20px;
+    font-size: 12px;
+    animation-delay: 1.3s;
+}
+
+/* =====================================
+   ADLOOP - BUTTON AND TIMER
+===================================== */
 
 .portal-adloop .adloop-bg {
     background: linear-gradient(135deg, #ff3939, #d91f1f);
@@ -6677,6 +6788,10 @@ h2 {
     background: rgba(255, 57, 57, 0.12);
     font-size: 10px;
 }
+
+/* =====================================
+   ADLOOP - PORTAL GLOW
+===================================== */
 
 .portal-adloop {
     animation: adloopPortalGlow 3s ease-in-out infinite alternate;
@@ -6697,6 +6812,23 @@ h2 {
             inset 0 0 22px rgba(255, 57, 57, 0.35);
     }
 }
+
+/* =====================================
+   ADLOOP - STAR TWINKLING
+===================================== */
+
+@keyframes adloopStarTwinkle {
+    0%, 100% {
+        opacity: 0.7;
+        transform: scale(0.9);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
 
 /* =====================================
    COSMIC REWARDS HISTORY BUTTON

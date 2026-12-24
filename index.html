@@ -1117,12 +1117,138 @@
 
 
 
+
                 <!-- 6. Adloop Fiery Red Cosmic Portal -->
                 <div class="ad-block-card portal-card portal-adloop border-adloop">
 
-                    <div class="portal-decoration portal-star portal-star-one" aria-hidden="true">✦</div>
-                    <div class="portal-decoration portal-star portal-star-two" aria-hidden="true">✧</div>
-                    <div class="portal-decoration portal-orbit" aria-hidden="true"></div>
+                    <!-- Colorful Rocket - Upper Left -->
+                    <div class="portal-decoration adloop-rocket" aria-hidden="true">
+                        <svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="adloopRocketBody" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="48%" stop-color="#d9f4ff"/>
+                                    <stop offset="100%" stop-color="#8b9fff"/>
+                                </linearGradient>
+                                <linearGradient id="adloopRocketRed" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#ff7777"/>
+                                    <stop offset="100%" stop-color="#e51b35"/>
+                                </linearGradient>
+                                <linearGradient id="adloopRocketFlame" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#fff77a"/>
+                                    <stop offset="55%" stop-color="#ff9d35"/>
+                                    <stop offset="100%" stop-color="#ff3b52"/>
+                                </linearGradient>
+                            </defs>
+
+                            <path d="M39 83 C30 96 31 108 39 116 C48 106 49 96 45 84Z"
+                                  fill="url(#adloopRocketFlame)"/>
+                            <path d="M53 83 C47 98 53 108 60 112 C66 99 63 90 59 82Z"
+                                  fill="#ffcf52"/>
+
+                            <path d="M27 76 L12 91 Q10 96 18 95 L37 87Z"
+                                  fill="url(#adloopRocketRed)" stroke="#ffb2bd" stroke-width="2"/>
+                            <path d="M61 76 L78 90 Q81 95 72 95 L54 86Z"
+                                  fill="url(#adloopRocketRed)" stroke="#ffb2bd" stroke-width="2"/>
+
+                            <path d="M25 76 C24 47 35 18 50 5 C66 19 77 47 75 76 L50 91Z"
+                                  fill="url(#adloopRocketBody)" stroke="#ffffff" stroke-width="2.5"/>
+
+                            <path d="M50 5 C61 14 70 29 74 43 L50 35 L26 43 C31 27 39 13 50 5Z"
+                                  fill="url(#adloopRocketRed)"/>
+
+                            <circle cx="50" cy="48" r="12"
+                                    fill="#087fe0" stroke="#d9fbff" stroke-width="4"/>
+                            <circle cx="46" cy="44" r="4" fill="#ffffff" opacity="0.9"/>
+                            <path d="M32 72 Q50 81 68 72"
+                                  fill="none" stroke="#9bbaff" stroke-width="2" opacity="0.8"/>
+                        </svg>
+                    </div>
+
+                    <!-- Satellite - Upper Right -->
+                    <div class="portal-decoration adloop-satellite" aria-hidden="true">
+                        <svg viewBox="0 0 130 100" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="adloopSatelliteBody" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="100%" stop-color="#8ca8e8"/>
+                                </linearGradient>
+                                <linearGradient id="adloopSolarPanel" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#39dfff"/>
+                                    <stop offset="100%" stop-color="#1553d9"/>
+                                </linearGradient>
+                            </defs>
+
+                            <path d="M42 44 L17 25 M88 44 L111 23"
+                                  stroke="#d8f7ff" stroke-width="4" stroke-linecap="round"/>
+
+                            <rect x="2" y="12" width="34" height="38" rx="5"
+                                  fill="url(#adloopSolarPanel)" stroke="#a9f6ff" stroke-width="2"/>
+                            <path d="M19 13 V49 M3 31 H35"
+                                  stroke="#b9faff" stroke-width="1.5" opacity="0.9"/>
+
+                            <rect x="94" y="10" width="34" height="38" rx="5"
+                                  fill="url(#adloopSolarPanel)" stroke="#a9f6ff" stroke-width="2"/>
+                            <path d="M111 11 V47 M95 29 H127"
+                                  stroke="#b9faff" stroke-width="1.5" opacity="0.9"/>
+
+                            <path d="M43 34 Q65 20 88 34 L85 69 Q65 84 45 69Z"
+                                  fill="url(#adloopSatelliteBody)" stroke="#ffffff" stroke-width="2.5"/>
+
+                            <circle cx="65" cy="50" r="12"
+                                    fill="#078de8" stroke="#c8fbff" stroke-width="3"/>
+                            <circle cx="61" cy="46" r="4" fill="#ffffff"/>
+
+                            <path d="M64 23 L65 9 M58 9 H72"
+                                  stroke="#e8fbff" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M48 73 L39 84 M82 73 L91 84"
+                                  stroke="#d7f8ff" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
+                    <!-- Blue Ringed Asteroid - Lower Right -->
+                    <div class="portal-decoration adloop-asteroid" aria-hidden="true">
+                        <svg viewBox="0 0 130 110" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <radialGradient id="adloopAsteroidBody" cx="35%" cy="28%" r="75%">
+                                    <stop offset="0%" stop-color="#a9f5ff"/>
+                                    <stop offset="38%" stop-color="#3c9ff4"/>
+                                    <stop offset="78%" stop-color="#2252bd"/>
+                                    <stop offset="100%" stop-color="#172b79"/>
+                                </radialGradient>
+                                <linearGradient id="adloopAsteroidRing" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#baffff"/>
+                                    <stop offset="45%" stop-color="#18eaff"/>
+                                    <stop offset="100%" stop-color="#477bff"/>
+                                </linearGradient>
+                            </defs>
+
+                            <ellipse cx="65" cy="57" rx="59" ry="20"
+                                     transform="rotate(-24 65 57)"
+                                     fill="none" stroke="url(#adloopAsteroidRing)"
+                                     stroke-width="5" opacity="0.95"/>
+
+                            <path d="M35 36 L48 23 L69 19 L91 31 L101 51
+                                     L94 76 L75 91 L49 86 L30 68 L27 49Z"
+                                  fill="url(#adloopAsteroidBody)"
+                                  stroke="#85dfff" stroke-width="2.5"/>
+
+                            <circle cx="48" cy="43" r="7" fill="#17418f" opacity="0.85"/>
+                            <circle cx="77" cy="35" r="5" fill="#17418f" opacity="0.8"/>
+                            <circle cx="78" cy="66" r="9" fill="#173b91" opacity="0.8"/>
+                            <circle cx="48" cy="70" r="4" fill="#b1f3ff" opacity="0.8"/>
+                            <circle cx="61" cy="54" r="5" fill="#173b91" opacity="0.75"/>
+
+                            <path d="M42 30 Q55 20 69 25"
+                                  fill="none" stroke="#d6ffff" stroke-width="3"
+                                  stroke-linecap="round" opacity="0.7"/>
+                        </svg>
+                    </div>
+
+                    <!-- Small Cosmic Stars -->
+                    <div class="portal-decoration adloop-star adloop-star-one" aria-hidden="true">✦</div>
+                    <div class="portal-decoration adloop-star adloop-star-two" aria-hidden="true">✧</div>
+                    <div class="portal-decoration adloop-star adloop-star-three" aria-hidden="true">✦</div>
 
                     <div class="portal-content">
 
