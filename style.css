@@ -6063,10 +6063,11 @@ h2 {
 /* Golden Shooting Star - Bottom Right */
 .portal-gigapub .gigapub-shooting-star {
     position: absolute;
-    width: 70px;
-    height: 47px;
-    bottom: -7px;
-    right: -9px;
+    width: 55px;
+    height: 37px;
+    bottom: 5px;
+    left: -8px;
+    right: auto;
     z-index: 1;
     pointer-events: none;
     transform: rotate(-12deg);
