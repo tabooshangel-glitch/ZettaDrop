@@ -1114,10 +1114,6 @@
                     </div>
                 </div>
 
-
-
-
-
                 <!-- 6. Adloop Fiery Red Cosmic Portal -->
                 <div class="ad-block-card portal-card portal-adloop border-adloop">
 
@@ -1127,41 +1123,121 @@
                             <defs>
                                 <linearGradient id="adloopRocketBody" x1="0" y1="0" x2="1" y2="1">
                                     <stop offset="0%" stop-color="#ffffff"/>
-                                    <stop offset="48%" stop-color="#d9f4ff"/>
-                                    <stop offset="100%" stop-color="#8b9fff"/>
+                                    <stop offset="42%" stop-color="#e4f8ff"/>
+                                    <stop offset="78%" stop-color="#a9c9ff"/>
+                                    <stop offset="100%" stop-color="#647ee8"/>
                                 </linearGradient>
-                                <linearGradient id="adloopRocketRed" x1="0" y1="0" x2="1" y2="1">
-                                    <stop offset="0%" stop-color="#ff7777"/>
-                                    <stop offset="100%" stop-color="#e51b35"/>
+                                <linearGradient id="adloopRocketNose" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#ffaaa8"/>
+                                    <stop offset="48%" stop-color="#ff5368"/>
+                                    <stop offset="100%" stop-color="#c9153d"/>
+                                </linearGradient>
+                                <linearGradient id="adloopRocketFin" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#ff777e"/>
+                                    <stop offset="100%" stop-color="#d71943"/>
                                 </linearGradient>
                                 <linearGradient id="adloopRocketFlame" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#fff77a"/>
-                                    <stop offset="55%" stop-color="#ff9d35"/>
-                                    <stop offset="100%" stop-color="#ff3b52"/>
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="22%" stop-color="#fff77a"/>
+                                    <stop offset="58%" stop-color="#ffad32"/>
+                                    <stop offset="100%" stop-color="#ff3b36"/>
                                 </linearGradient>
+                                <linearGradient id="adloopRocketInnerFlame" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="45%" stop-color="#fff59a"/>
+                                    <stop offset="100%" stop-color="#ff7a24"/>
+                                </linearGradient>
+                                <filter id="adloopRocketFireGlow" x="-100%" y="-100%" width="300%" height="300%">
+                                    <feGaussianBlur stdDeviation="4" result="blur"/>
+                                    <feMerge>
+                                        <feMergeNode in="blur"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
+                                <filter id="adloopRocketBodyGlow" x="-50%" y="-50%" width="200%" height="200%">
+                                    <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                                    <feMerge>
+                                        <feMergeNode in="blur"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
                             </defs>
 
-                            <path d="M39 83 C30 96 31 108 39 116 C48 106 49 96 45 84Z"
-                                  fill="url(#adloopRocketFlame)"/>
-                            <path d="M53 83 C47 98 53 108 60 112 C66 99 63 90 59 82Z"
-                                  fill="#ffcf52"/>
+                            <!-- Glowing Exhaust Flame -->
+                            <g filter="url(#adloopRocketFireGlow)">
+                                <path d="M39 79 C34 91 31 103 39 116
+                                         C44 108 47 98 46 83Z"
+                                      fill="url(#adloopRocketFlame)"/>
+                                <path d="M53 80 C49 93 52 106 60 115
+                                         C66 103 64 91 59 80Z"
+                                      fill="url(#adloopRocketFlame)"/>
+                                <path d="M45 83 C42 94 44 103 49 108
+                                         C53 98 53 91 51 82Z"
+                                      fill="url(#adloopRocketInnerFlame)"/>
+                            </g>
 
-                            <path d="M27 76 L12 91 Q10 96 18 95 L37 87Z"
-                                  fill="url(#adloopRocketRed)" stroke="#ffb2bd" stroke-width="2"/>
-                            <path d="M61 76 L78 90 Q81 95 72 95 L54 86Z"
-                                  fill="url(#adloopRocketRed)" stroke="#ffb2bd" stroke-width="2"/>
+                            <!-- Rocket Fins -->
+                            <path d="M34 69 L15 84 Q9 92 16 96
+                                     L39 84 L43 73Z"
+                                  fill="url(#adloopRocketFin)"
+                                  stroke="#ffd0d4" stroke-width="2.2"
+                                  stroke-linejoin="round"/>
 
-                            <path d="M25 76 C24 47 35 18 50 5 C66 19 77 47 75 76 L50 91Z"
-                                  fill="url(#adloopRocketBody)" stroke="#ffffff" stroke-width="2.5"/>
+                            <path d="M65 69 L84 84 Q91 92 84 96
+                                     L61 84 L57 73Z"
+                                  fill="url(#adloopRocketFin)"
+                                  stroke="#ffd0d4" stroke-width="2.2"
+                                  stroke-linejoin="round"/>
 
-                            <path d="M50 5 C61 14 70 29 74 43 L50 35 L26 43 C31 27 39 13 50 5Z"
-                                  fill="url(#adloopRocketRed)"/>
+                            <!-- Main Rocket Body -->
+                            <path d="M50 5
+                                     C61 15 70 31 72 48
+                                     L69 76
+                                     Q65 86 50 91
+                                     Q35 86 31 76
+                                     L28 48
+                                     C30 31 39 15 50 5Z"
+                                  fill="url(#adloopRocketBody)"
+                                  stroke="#ffffff" stroke-width="2.8"
+                                  stroke-linejoin="round"
+                                  filter="url(#adloopRocketBodyGlow)"/>
 
-                            <circle cx="50" cy="48" r="12"
-                                    fill="#087fe0" stroke="#d9fbff" stroke-width="4"/>
-                            <circle cx="46" cy="44" r="4" fill="#ffffff" opacity="0.9"/>
-                            <path d="M32 72 Q50 81 68 72"
-                                  fill="none" stroke="#9bbaff" stroke-width="2" opacity="0.8"/>
+                            <!-- Red Pointed Nose Cone -->
+                            <path d="M50 5
+                                     C59 13 67 25 70 39
+                                     Q50 32 30 39
+                                     C34 25 41 13 50 5Z"
+                                  fill="url(#adloopRocketNose)"
+                                  stroke="#ffd4d8" stroke-width="1.5"
+                                  stroke-linejoin="round"/>
+
+                            <!-- Rocket Window -->
+                            <circle cx="50" cy="52" r="12.5"
+                                    fill="#0757b8"
+                                    stroke="#e5fcff" stroke-width="4"/>
+                            <circle cx="50" cy="52" r="8.5"
+                                    fill="#19baff"/>
+                            <ellipse cx="46.5" cy="48.5" rx="4" ry="3"
+                                     fill="#ffffff" opacity="0.95"/>
+
+                            <!-- Body Highlights -->
+                            <path d="M38 43 Q34 58 39 73"
+                                  fill="none" stroke="#ffffff"
+                                  stroke-width="3" stroke-linecap="round"
+                                  opacity="0.8"/>
+                            <path d="M62 43 Q66 58 61 73"
+                                  fill="none" stroke="#7798ff"
+                                  stroke-width="2.5" stroke-linecap="round"
+                                  opacity="0.7"/>
+
+                            <!-- Lower Engine Rim -->
+                            <path d="M37 78 Q50 86 63 78"
+                                  fill="none" stroke="#718eea"
+                                  stroke-width="4" stroke-linecap="round"/>
+                            <path d="M42 83 Q50 87 58 83"
+                                  fill="none" stroke="#ffffff"
+                                  stroke-width="1.8" stroke-linecap="round"
+                                  opacity="0.9"/>
                         </svg>
                     </div>
 
@@ -1210,38 +1286,67 @@
                     <div class="portal-decoration adloop-asteroid" aria-hidden="true">
                         <svg viewBox="0 0 130 110" xmlns="http://www.w3.org/2000/svg">
                             <defs>
-                                <radialGradient id="adloopAsteroidBody" cx="35%" cy="28%" r="75%">
-                                    <stop offset="0%" stop-color="#a9f5ff"/>
-                                    <stop offset="38%" stop-color="#3c9ff4"/>
-                                    <stop offset="78%" stop-color="#2252bd"/>
-                                    <stop offset="100%" stop-color="#172b79"/>
+                                <radialGradient id="adloopAsteroidBody" cx="32%" cy="25%" r="78%">
+                                    <stop offset="0%" stop-color="#d4fbff"/>
+                                    <stop offset="30%" stop-color="#70d8ff"/>
+                                    <stop offset="62%" stop-color="#3689e8"/>
+                                    <stop offset="86%" stop-color="#2450b9"/>
+                                    <stop offset="100%" stop-color="#14276e"/>
                                 </radialGradient>
                                 <linearGradient id="adloopAsteroidRing" x1="0" y1="0" x2="1" y2="1">
-                                    <stop offset="0%" stop-color="#baffff"/>
-                                    <stop offset="45%" stop-color="#18eaff"/>
-                                    <stop offset="100%" stop-color="#477bff"/>
+                                    <stop offset="0%" stop-color="#d9ffff"/>
+                                    <stop offset="38%" stop-color="#48efff"/>
+                                    <stop offset="72%" stop-color="#258bff"/>
+                                    <stop offset="100%" stop-color="#8a8cff"/>
                                 </linearGradient>
+                                <filter id="adloopAsteroidGlow" x="-70%" y="-70%" width="240%" height="240%">
+                                    <feGaussianBlur stdDeviation="3" result="blur"/>
+                                    <feMerge>
+                                        <feMergeNode in="blur"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
                             </defs>
 
-                            <ellipse cx="65" cy="57" rx="59" ry="20"
-                                     transform="rotate(-24 65 57)"
+                            <!-- Glowing Planet Ring -->
+                            <ellipse cx="65" cy="57" rx="55" ry="18"
+                                     transform="rotate(-25 65 57)"
                                      fill="none" stroke="url(#adloopAsteroidRing)"
-                                     stroke-width="5" opacity="0.95"/>
+                                     stroke-width="5" opacity="0.95"
+                                     filter="url(#adloopAsteroidGlow)"/>
 
-                            <path d="M35 36 L48 23 L69 19 L91 31 L101 51
-                                     L94 76 L75 91 L49 86 L30 68 L27 49Z"
+                            <!-- Asteroid Surface -->
+                            <path d="M38 31
+                                     L53 21 L74 23
+                                     L91 36 L98 54
+                                     L88 75 L69 88
+                                     L48 82 L31 68
+                                     L28 49Z"
                                   fill="url(#adloopAsteroidBody)"
-                                  stroke="#85dfff" stroke-width="2.5"/>
+                                  stroke="#9beeff" stroke-width="2.5"
+                                  stroke-linejoin="round"/>
 
-                            <circle cx="48" cy="43" r="7" fill="#17418f" opacity="0.85"/>
-                            <circle cx="77" cy="35" r="5" fill="#17418f" opacity="0.8"/>
-                            <circle cx="78" cy="66" r="9" fill="#173b91" opacity="0.8"/>
-                            <circle cx="48" cy="70" r="4" fill="#b1f3ff" opacity="0.8"/>
-                            <circle cx="61" cy="54" r="5" fill="#173b91" opacity="0.75"/>
+                            <!-- Craters -->
+                            <ellipse cx="47" cy="43" rx="7" ry="6"
+                                     fill="#17418f" opacity="0.8"/>
+                            <ellipse cx="75" cy="37" rx="5.5" ry="4.5"
+                                     fill="#173b87" opacity="0.8"/>
+                            <ellipse cx="76" cy="65" rx="8" ry="7"
+                                     fill="#17377f" opacity="0.85"/>
+                            <ellipse cx="48" cy="68" rx="4.5" ry="3.5"
+                                     fill="#b8f5ff" opacity="0.85"/>
+                            <ellipse cx="61" cy="54" rx="5" ry="4"
+                                     fill="#18377e" opacity="0.8"/>
 
-                            <path d="M42 30 Q55 20 69 25"
-                                  fill="none" stroke="#d6ffff" stroke-width="3"
-                                  stroke-linecap="round" opacity="0.7"/>
+                            <!-- Surface Highlights -->
+                            <path d="M42 30 Q55 23 69 27"
+                                  fill="none" stroke="#e2ffff"
+                                  stroke-width="3" stroke-linecap="round"
+                                  opacity="0.85"/>
+                            <path d="M34 57 Q37 69 48 76"
+                                  fill="none" stroke="#8deaff"
+                                  stroke-width="2" stroke-linecap="round"
+                                  opacity="0.65"/>
                         </svg>
                     </div>
 
