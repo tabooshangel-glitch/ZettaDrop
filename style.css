@@ -6302,7 +6302,7 @@ h2 {
     position: absolute;
     width: 48px;
     height: 28px;
-    bottom: 1px;
+    bottom: 25px;
     left: -7px;
     z-index: 2;
     pointer-events: none;
