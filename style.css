@@ -6875,8 +6875,8 @@ h2 {
 
 
 /* =========================================
-   ZETTADROP PROFILE - TRUE BORDER LIGHT
-   8 colors | 4 seconds per lap
+   ZETTADROP PROFILE - BORDER ONLY LIGHT
+   8 COLORS | 4 SECONDS PER LAP
 ========================================= */
 
 @property --profile-edge-angle {
@@ -6895,42 +6895,67 @@ h2 {
 .balance-card,
 .channels-card,
 .ref-card {
-    --profile-edge-angle: 0deg;
-    --profile-edge-color: #ffffff;
+    position: relative;
+    isolation: isolate;
+    border: 1px solid rgba(0, 242, 254, 0.15);
+}
 
-    border: 1.5px solid transparent;
+.profile-card::before,
+.balance-card::before,
+.channels-card::before,
+.ref-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 0;
 
-    background:
-        linear-gradient(
-            rgba(22, 11, 41, 0.6),
-            rgba(22, 11, 41, 0.6)
-        ) padding-box,
+    background: conic-gradient(
+        from var(--profile-edge-angle),
+        transparent 0deg 320deg,
+        color-mix(in srgb, var(--profile-edge-color) 25%, transparent) 334deg,
+        color-mix(in srgb, var(--profile-edge-color) 65%, transparent) 345deg,
+        var(--profile-edge-color) 354deg,
+        transparent 360deg
+    );
 
-        conic-gradient(
-            from var(--profile-edge-angle),
-            transparent 0deg 320deg,
-            color-mix(in srgb, var(--profile-edge-color) 15%, transparent) 332deg,
-            color-mix(in srgb, var(--profile-edge-color) 55%, transparent) 342deg,
-            var(--profile-edge-color) 352deg,
-            transparent 360deg
-        ) border-box;
+    /* Cut out the entire center */
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+
+    filter:
+        drop-shadow(0 0 4px var(--profile-edge-color))
+        drop-shadow(0 0 9px var(--profile-edge-color))
+        drop-shadow(0 0 15px var(--profile-edge-color));
 
     animation:
         profileEdgeRotate 4s linear infinite,
         profileEdgeColor 32s steps(1, end) infinite;
-
-    box-shadow:
-        0 8px 25px rgba(0, 0, 0, 0.6),
-        0 0 8px color-mix(in srgb, var(--profile-edge-color) 35%, transparent);
 }
 
-/* Complete rotation around the border */
+/* Keep all card content above the light */
+.profile-card > *,
+.balance-card > *,
+.channels-card > *,
+.ref-card > * {
+    position: relative;
+    z-index: 1;
+}
+
 @keyframes profileEdgeRotate {
     from { --profile-edge-angle: 0deg; }
-    to   { --profile-edge-angle: 360deg; }
+    to { --profile-edge-angle: 360deg; }
 }
 
-/* One color per complete lap */
 @keyframes profileEdgeColor {
     0%      { --profile-edge-color: #FFFFFF; }
     12.5%   { --profile-edge-color: #A855F7; }
@@ -6942,3 +6967,4 @@ h2 {
     87.5%   { --profile-edge-color: #FF6B35; }
     100%    { --profile-edge-color: #FFFFFF; }
 }
+
