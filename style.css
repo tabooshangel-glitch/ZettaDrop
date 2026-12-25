@@ -6682,10 +6682,10 @@ h2 {
 /* Satellite - Slightly More Right and Higher */
 .portal-adloop .adloop-satellite {
     position: absolute;
-    width: 62px;
-    height: 48px;
+    width: 54px;
+    height: 42px;
     top: 55px;
-    right: -20px;
+    right: -26px;
     bottom: auto;
     left: auto;
     z-index: 1;
