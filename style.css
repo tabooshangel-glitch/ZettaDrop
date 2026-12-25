@@ -6679,13 +6679,13 @@ h2 {
     animation: adloopRocketFirePulse 1.15s ease-in-out infinite;
 }
 
-/* Satellite - Exact Marked Side Position */
+/* Satellite - Slightly More Right and Higher */
 .portal-adloop .adloop-satellite {
     position: absolute;
     width: 62px;
     height: 48px;
-    top: 70px;
-    right: -8px;
+    top: 62px;
+    right: -14px;
     bottom: auto;
     left: auto;
     z-index: 1;
