@@ -17,6 +17,20 @@ from flask import Flask, request, jsonify, send_from_directory
 TOKEN = os.environ.get("BOT_TOKEN")
 bot = telebot.TeleBot(TOKEN)
 app = Flask(__name__)
+
+
+@app.route("/assets/models/<path:filename>")
+def serve_3d_models(filename):
+    models_folder = os.path.join(
+        app.root_path,
+        "assets",
+        "models"
+    )
+
+    return send_from_directory(models_folder, filename)
+
+
+
 CLEANADS_PLACEMENT_ID = "YOUR_CLEANADS_PLACEMENT_ID"
 
 CLEANADS_CALLBACK_SECRET = os.getenv(
