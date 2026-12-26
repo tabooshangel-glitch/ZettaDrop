@@ -37,9 +37,16 @@ body::before {
 }
 
 .neon-avatar {
-    font-size: 32px; background: radial-gradient(#00f2fe, #4facfe);
-    width: 60px; height: 60px; line-height: 60px; border-radius: 50%;
-    margin: 0 auto 10px; box-shadow: 0 0 20px rgba(0, 242, 254, 0.6);
+    display: block;
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    background: radial-gradient(#00f2fe, #4facfe);
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.6);
+    overflow: hidden;
 }
 
 h2 { 
