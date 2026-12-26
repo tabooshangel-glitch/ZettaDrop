@@ -7084,11 +7084,31 @@ h2 {
     background-repeat: repeat;
 }
 
-/* Keep galaxy background extended with page content */
+/* =========================================
+   GALAXY PAGE FULL-BLEED FIX
+========================================= */
 
 #home-page,
 #wallet-page {
+    position: relative;
+    isolation: isolate;
+
+    width: calc(100% + 30px);
+    margin-left: -15px;
+
     min-height: 100%;
     box-sizing: border-box;
-    background-attachment: local;
+
+    padding-left: 15px;
+    padding-right: 15px;
+
+    background-attachment: scroll;
+}
+
+/* Restore vertical scrolling */
+.app-container {
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
 }
