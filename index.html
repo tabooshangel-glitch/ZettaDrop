@@ -27587,7 +27587,7 @@ window.exitCloudJumperGame = function() {
     });
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(66, 66, false);
+    renderer.setSize(80, 80, false);
     renderer.setClearColor(0x000000, 0);
 
     // LIGHTING
@@ -27639,11 +27639,11 @@ window.exitCloudJumperGame = function() {
                         size.z
                     );
 
-                    const scale = 2.1 / maxDimension;
+                    const scale = 2.7 / maxDimension;
                     astronaut.scale.setScalar(scale);
 
                     camera.position.set(0, 0, 4);
-                    camera.lookAt(0, 0, 0);
+                    camera.lookAt(0, 0.15, 0);
 
                     // Render once the model is ready.
                     renderer.render(scene, camera);
