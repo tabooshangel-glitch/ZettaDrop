@@ -6975,72 +6975,14 @@ h2 {
     100%    { --profile-edge-color: #FFFFFF; }
 }
 
-
 /* =========================================
    ZETTADROP — PROFILE & WALLET GALAXY
-   ========================================= */
+========================================= */
 
-#home-page,
-#wallet-page {
-    position: relative;
-    isolation: isolate;
-
+.app-container:has(#home-page.active),
+.app-container:has(#wallet-page.active) {
     background-color: #32105f;
 
-    background-image:
-        /* Pink nebula */
-        radial-gradient(
-            ellipse at 18% 18%,
-            rgba(255, 45, 190, 0.48) 0%,
-            transparent 42%
-        ),
-
-        /* Electric blue nebula */
-        radial-gradient(
-            ellipse at 88% 32%,
-            rgba(0, 190, 255, 0.42) 0%,
-            transparent 43%
-        ),
-
-        /* Violet nebula */
-        radial-gradient(
-            ellipse at 48% 58%,
-            rgba(145, 55, 255, 0.52) 0%,
-            transparent 48%
-        ),
-
-        /* Lavender glow */
-        radial-gradient(
-            ellipse at 12% 85%,
-            rgba(190, 105, 255, 0.35) 0%,
-            transparent 42%
-        ),
-
-        /* Magenta glow */
-        radial-gradient(
-            ellipse at 90% 92%,
-            rgba(255, 65, 165, 0.30) 0%,
-            transparent 40%
-        ),
-
-        /* Galaxy base */
-        linear-gradient(
-            145deg,
-            #35105f 0%,
-            #241052 45%,
-            #421064 100%
-        );
-
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-}
-
-/* =========================================
-   GALAXY STARS & CONSTELLATIONS
-   ========================================= */
-
-#home-page,
-#wallet-page {
     background-image:
         /* Bright stars */
         radial-gradient(circle at 8% 8%, #ffffff 1.5px, transparent 2px),
@@ -7060,11 +7002,11 @@ h2 {
         radial-gradient(circle, rgba(255,255,255,.9) 0.8px, transparent 1.3px),
         radial-gradient(circle, rgba(210,225,255,.8) 0.7px, transparent 1.2px),
 
-        /* Constellation lines */
+        /* Constellations */
         linear-gradient(28deg, transparent 49.7%, rgba(190,190,255,.35) 50%, transparent 50.3%),
         linear-gradient(145deg, transparent 49.8%, rgba(255,180,240,.28) 50%, transparent 50.2%),
 
-        /* Nebula colors */
+        /* Nebula */
         radial-gradient(ellipse at 18% 18%, rgba(255,45,190,.48), transparent 42%),
         radial-gradient(ellipse at 88% 32%, rgba(0,190,255,.42), transparent 43%),
         radial-gradient(ellipse at 48% 58%, rgba(145,55,255,.52), transparent 48%),
@@ -7084,31 +7026,26 @@ h2 {
     background-repeat: repeat;
 }
 
-/* =========================================
-   GALAXY PAGE FULL-BLEED FIX
-========================================= */
-
+/* Keep page dimensions natural */
 #home-page,
 #wallet-page {
-    position: relative;
-    isolation: isolate;
-
-    width: calc(100% + 30px);
-    margin-left: -15px;
-
-    min-height: 100%;
-    box-sizing: border-box;
-
-    padding-left: 15px;
-    padding-right: 15px;
-
-    background-attachment: scroll;
+    width: 100%;
+    margin-left: 0;
+    min-height: auto;
+    padding-left: 0;
+    padding-right: 0;
+    background: transparent;
 }
 
-/* Restore vertical scrolling */
+/* Prevent active page from shrinking */
+#home-page.active,
+#wallet-page.active {
+    flex: 0 0 auto;
+}
+
+/* Preserve the original vertical scrolling */
 .app-container {
     overflow-y: auto;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
-    touch-action: pan-y;
 }
