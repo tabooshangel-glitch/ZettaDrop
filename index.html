@@ -35,10 +35,44 @@
             </div>
 
             <div class="space-card balance-card">
-                <p id="total-energy-text">⚡ Total Accumulated Energy</p>
-                <h3><span id="points">0</span> <span id="core-text">Core Points</span></h3>
+                <div class="balance-heading">
+                <span class="diamond-wrap"></span>
+                    <svg class="zetta-diamond" viewBox="0 0 48 48" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="diamondMain" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#ffffff"/>
+                                <stop offset="28%" stop-color="#67f5ff"/>
+                                <stop offset="58%" stop-color="#b58aff"/>
+                                <stop offset="82%" stop-color="#ff72d2"/>
+                                <stop offset="100%" stop-color="#54dfff"/>
+                            </linearGradient>
+                            <linearGradient id="diamondLeft" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#eaffff"/>
+                                <stop offset="100%" stop-color="#36bfff"/>
+                            </linearGradient>
+                            <linearGradient id="diamondRight" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#f8baff"/>
+                                <stop offset="100%" stop-color="#8c55ff"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M12 5H36L45 17L24 44L3 17Z"
+                              fill="url(#diamondMain)" stroke="#e9fdff" stroke-width="1.2"/>
+                        <path d="M12 5L24 17L3 17Z" fill="#ffffff" opacity=".8"/>
+                        <path d="M12 5L24 17L24 44L3 17Z" fill="url(#diamondLeft)" opacity=".85"/>
+                        <path d="M36 5L24 17L24 44L45 17Z" fill="url(#diamondRight)" opacity=".9"/>
+                        <path d="M12 5H36L24 17Z" fill="#d9fbff" opacity=".8"/>
+                        <path d="M24 17L45 17L36 5Z" fill="#ffb5ef" opacity=".7"/>
+                        <path d="M7 17H41" fill="none" stroke="#ffffff" stroke-width="1.2" opacity=".8"/>
+                        <path d="M15 9L21 15" fill="none" stroke="#ffffff" stroke-width="1.5" opacity=".9"/>
+                        <path d="M31 8L26 15" fill="none" stroke="#ffffff" stroke-width="1.2" opacity=".8"/>
+                    </svg>
+                 </span>
+                    <p id="total-energy-text">TOTAL EARNED POINTS</p>
+                </div>
+                <h3><span id="points">0</span> <span id="core-text">Zetta Points</span></h3>
                 <span class="usd-equivalent">≈ $<span id="usd">0.00</span> USDT</span>
             </div>
+
             <!-- 🎯 قنوات تليجرام الرسمية ونظام مكافأة الـ 100 نقطة التفاعلي والتحقق الصارم -->
             <div id="channels-title" class="section-title">📢 Official Channels (+100 Pts Each)</div>
             <div class="space-card channels-card">
@@ -2622,7 +2656,7 @@
 
         const translations = {
             en: {
-                rank: "Galaxy Rank: Pioneer", totalEnergy: "⚡ Total Accumulated Energy", corePoints: "Core Points",
+                rank: "Galaxy Rank: Pioneer", totalEnergy: "TOTAL EARNED POINTS", corePoints: "Zetta Points",
                 refTitle: "👥 Share & Multiply", refDesc: "Invite your crew to earn +50 Points per recruit!", copyBtn: "Copy", crewTitle: "👥 Referral Crew", noCrew: "Your crew is currently empty.",
                 chanTitle: "📢 Official Channels (+100 Pts Each)", join: "Join", missionTitle: "🛸 Quantum Mission Board",
                 withdrawTitle: "💳 Withdraw Station", withdrawDesc: "Minimum threshold required to bridge assets: <span style='color:#00ff88; font-weight:bold;'>10,000 Points</span> (≈ $0.10)",
@@ -7149,8 +7183,8 @@ function toggleLanguage() {
     };
 
     setText('rank-text', 'Galaxy Rank: Pioneer', 'رتبة المجرة: رائد فضاء');
-    setText('total-energy-text', '⚡ Total Accumulated Energy', '⚡ إجمالي الطاقة المجمعة');
-    setText('core-text', 'Core Points', 'النقاط الأساسية');
+    setText('total-energy-text', 'TOTAL EARNED POINTS', 'إجمالي النقاط المكتسبة');
+    setText('core-text', 'Zetta Points', 'نقاط زيتا');
 
     setText('channels-title', '📢 Official Channels (+100 Pts Each)', '📢 القنوات الرسمية (+100 نقطة لكل قناة)');
     setText('news-join-btn', 'Join', 'انضمام');
