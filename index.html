@@ -27605,11 +27605,13 @@ window.exitCloudJumperGame = function() {
     const loader = new THREE.GLTFLoader();
 
     loader.load(
-        'assets/models/cartoon-green-robot.glb',
+        '/assets/models/cartoon-green-robot.glb',
 
         function (gltf) {
 
             const robot = gltf.scene;
+
+            console.log('ROBOT MODEL LOADED SUCCESSFULLY');
 
             scene.add(robot);
 
@@ -27640,6 +27642,7 @@ window.exitCloudJumperGame = function() {
 
         function (error) {
             console.error('Profile robot loading error:', error);
+            console.error('GLTFLoader:', THREE.GLTFLoader);
         }
     );
 
