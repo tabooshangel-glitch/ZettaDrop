@@ -9,6 +9,13 @@
     <script src="https://w.tads.me/widget.js" data-app="YOUR_TADS_APP_KEY"></script>
     <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
     <!-- Adloop SDK integration placeholder -->
+
+    <link
+    rel="preload"
+    href="/assets/models/cartoon-astronaut-character.glb"
+    as="fetch"
+    crossorigin="anonymous"
+>
 </head>
 <body>
 
@@ -27558,25 +27565,20 @@ window.exitCloudJumperGame = function() {
     <script src="https://api.cleanads.ai/sdk/v1.js"></script>
 
     <script>
-(function initProfileRobot() {
+(function initProfileAstronaut() {
 
     const canvas = document.getElementById('profile-avatar-canvas');
 
     if (!canvas || !window.THREE || !THREE.GLTFLoader) {
-        console.error('Profile robot: Canvas or GLTFLoader missing.');
+        console.error('Profile astronaut: Canvas or GLTFLoader missing.');
         return;
     }
 
     const scene = new THREE.Scene();
 
-    const camera = new THREE.PerspectiveCamera(
-        35,
-        1,
-        0.1,
-        100
-    );
-
+    const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
     camera.position.set(0, 0, 4);
+    camera.lookAt(0, 0, 0);
 
     const renderer = new THREE.WebGLRenderer({
         canvas: canvas,
@@ -27584,11 +27586,8 @@ window.exitCloudJumperGame = function() {
         antialias: true
     });
 
-    renderer.setPixelRatio(
-        Math.min(window.devicePixelRatio || 1, 2)
-    );
-
-    renderer.setSize(60, 60, false);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(66, 66, false);
     renderer.setClearColor(0x000000, 0);
 
     // LIGHTING
@@ -27604,47 +27603,67 @@ window.exitCloudJumperGame = function() {
 
     const loader = new THREE.GLTFLoader();
 
-    loader.load(
-        '/assets/models/cartoon-green-robot.glb',
+    // Start loading immediately and keep the prepared model.
+    window.__profileAstronautPromise = fetch(
+        '/assets/models/cartoon-astronaut-character.glb'
+    )
+    .then(function (response) {
+        if (!response.ok) {
+            throw new Error('Astronaut file not found: ' + response.status);
+        }
+        return response.arrayBuffer();
+    })
+    .then(function (data) {
 
-        function (gltf) {
+        return new Promise(function (resolve, reject) {
 
-            const robot = gltf.scene;
+            loader.parse(
+                data,
+                '/assets/models/',
 
-            console.log('ROBOT MODEL LOADED SUCCESSFULLY');
+                function (gltf) {
+                    const astronaut = gltf.scene;
 
-            scene.add(robot);
+                    scene.add(astronaut);
 
-            // CENTER AND FIT MODEL
-            const box = new THREE.Box3().setFromObject(robot);
-            const center = box.getCenter(new THREE.Vector3());
-            const size = box.getSize(new THREE.Vector3());
+                    // CENTER AND FIT MODEL
+                    const box = new THREE.Box3().setFromObject(astronaut);
+                    const center = box.getCenter(new THREE.Vector3());
+                    const size = box.getSize(new THREE.Vector3());
 
-            robot.position.sub(center);
+                    astronaut.position.sub(center);
 
-            const maxDimension = Math.max(
-                size.x,
-                size.y,
-                size.z
+                    const maxDimension = Math.max(
+                        size.x,
+                        size.y,
+                        size.z
+                    );
+
+                    const scale = 2.1 / maxDimension;
+                    astronaut.scale.setScalar(scale);
+
+                    camera.position.set(0, 0, 4);
+                    camera.lookAt(0, 0, 0);
+
+                    // Render once the model is ready.
+                    renderer.render(scene, camera);
+
+                    console.log('PROFILE ASTRONAUT READY');
+
+                    resolve(astronaut);
+                },
+
+                function (error) {
+                    reject(error);
+                }
             );
 
-            const scale = 2.1 / maxDimension;
-            robot.scale.setScalar(scale);
-
-            // KEEP ROBOT STATIC
-            camera.position.set(0, 0, 4);
-            camera.lookAt(0, 0, 0);
-
-            renderer.render(scene, camera);
-        },
-
-        undefined,
-
-        function (error) {
-            console.error('Profile robot loading error:', error);
-            console.error('GLTFLoader:', THREE.GLTFLoader);
-        }
-    );
+        });
+    })
+    .catch(function (error) {
+        console.error('Profile astronaut loading error:', error);
+        throw error;
+    });
 
 })();
 </script>
