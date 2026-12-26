@@ -85,6 +85,7 @@ h2 {
     justify-content: center;
     gap: 8px;
     margin-bottom: 4px;
+    transform: translateX(-8px);
 }
 
 .zetta-diamond {
@@ -107,37 +108,6 @@ h2 {
     border-radius: 50%;
 }
 
-.diamond-wrap::after {
-    content: "";
-    position: absolute;
-    top: -30%;
-    left: -60%;
-    width: 35%;
-    height: 160%;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255,255,255,.95),
-        transparent
-    );
-    transform: rotate(30deg);
-    animation: diamondShine 2.4s ease-in-out infinite;
-    pointer-events: none;
-}
-
-@keyframes diamondShine {
-    0%, 20% {
-        left: -60%;
-        opacity: 0;
-    }
-    35% {
-        opacity: 1;
-    }
-    65%, 100% {
-        left: 130%;
-        opacity: 0;
-    }
-}
 
 .balance-card p {
     margin: 0;
