@@ -85,7 +85,7 @@ h2 {
     justify-content: center;
     gap: 8px;
     margin-bottom: 4px;
-    transform: translateX(-8px);
+    transform: translateX(-10px);
 }
 
 .zetta-diamond {
