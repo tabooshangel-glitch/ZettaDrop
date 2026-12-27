@@ -1556,13 +1556,57 @@
             </div>
 
             <button
-                id="rewards-history-btn"
                 class="action-btn ref-btn rewards-history-cosmic"
                 style="margin-top:20px;"
                 onclick="openRewardsHistory()"
             >
-                <span class="rewards-history-icon">🎁</span>
-                <span>Rewards History</span>
+                <svg class="rewards-history-icon" viewBox="0 0 48 48" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="giftBoxGem" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="35%" stop-color="#ff91df"/>
+                            <stop offset="70%" stop-color="#a16aff"/>
+                            <stop offset="100%" stop-color="#43dcff"/>
+                        </linearGradient>
+                        <linearGradient id="giftLidGem" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#fff2ff"/>
+                            <stop offset="45%" stop-color="#d77cff"/>
+                            <stop offset="100%" stop-color="#52eaff"/>
+                        </linearGradient>
+                        <linearGradient id="giftRibbonGem" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="50%" stop-color="#65f3ff"/>
+                            <stop offset="100%" stop-color="#a879ff"/>
+                        </linearGradient>
+                    </defs>
+
+                    <path d="M8 19L40 19L37 43L11 43Z"
+                          fill="url(#giftBoxGem)" stroke="#f5eaff" stroke-width="1.3"/>
+                    <path d="M8 19L24 25L24 43L11 43Z"
+                          fill="#ff91df" opacity=".55"/>
+                    <path d="M24 25L40 19L37 43L24 43Z"
+                          fill="#55dfff" opacity=".35"/>
+
+                    <path d="M5 13L43 13L41 21L7 21Z"
+                          fill="url(#giftLidGem)" stroke="#ffffff" stroke-width="1.2"/>
+                    <path d="M5 13L24 17L7 21Z" fill="#ffffff" opacity=".65"/>
+                    <path d="M24 17L43 13L41 21Z" fill="#65eaff" opacity=".65"/>
+
+                    <path d="M21 13C10 13 10 3 17 4C22 4 24 10 24 13Z"
+                          fill="url(#giftRibbonGem)" stroke="#ffffff" stroke-width="1"/>
+                    <path d="M27 13C38 13 38 3 31 4C26 4 24 10 24 13Z"
+                          fill="url(#giftRibbonGem)" stroke="#ffffff" stroke-width="1"/>
+
+                    <path d="M21 19L21 43M27 19L27 43"
+                          stroke="#ffffff" stroke-width="1.8" opacity=".9"/>
+                    <path d="M24 18L24 43"
+                          stroke="#5ff0ff" stroke-width="1.2"/>
+
+                    <path d="M10 9L12 7M36 7L38 9"
+                          stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+
+                <span id="rewards-history-btn">Rewards History</span>
                 <span class="rewards-history-arrow">✦</span>
             </button>
 
@@ -7394,10 +7438,8 @@ function toggleLanguage() {
     setText('no-crew-text', 'Your crew is currently empty.', 'فريقك فارغ حالياً');
 
     setText('mission-board-title', 'Cosmic Mission Board', 'لوحة المهام الكونية');
-    setText('rewards-history-btn', '🎁 Rewards History', '🎁 سجل المكافآت');
-
     setText('rewards-title', '🎁 Rewards History', '🎁 سجل المكافآت');
-
+    setText('rewards-history-btn', 'Rewards History', 'سجل المكافآت');
     setText('rewards-back-btn', '← Back to Missions', '← العودة إلى المهام');
     document.querySelectorAll('.next-ad-title').forEach(el => {
         el.innerText = ar ? '🔵 الإعلان التالي' : '🔵 NEXT AD';
