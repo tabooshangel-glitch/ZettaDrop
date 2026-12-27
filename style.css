@@ -7340,3 +7340,33 @@ h2 {
     -webkit-overflow-scrolling: touch;
 }
 
+
+/* 🌙 LUNAR FORTUNE CRYSTAL ICON */
+
+.lunar-fortune-icon {
+    width: 18px;
+    height: 18px;
+    display: inline-block;
+    vertical-align: middle;
+    flex-shrink: 0;
+    overflow: visible;
+    margin-inline-end: 7px;
+    filter:
+        drop-shadow(0 0 3px rgba(190, 130, 255, 0.7))
+        drop-shadow(0 0 6px rgba(66, 234, 255, 0.4));
+    animation: lunarFortuneGlow 3.5s ease-in-out infinite;
+}
+
+@keyframes lunarFortuneGlow {
+    0%, 100% {
+        filter:
+            drop-shadow(0 0 3px rgba(190, 130, 255, 0.55))
+            drop-shadow(0 0 5px rgba(66, 234, 255, 0.3));
+    }
+
+    50% {
+        filter:
+            drop-shadow(0 0 5px rgba(190, 130, 255, 0.95))
+            drop-shadow(0 0 8px rgba(66, 234, 255, 0.6));
+    }
+}
