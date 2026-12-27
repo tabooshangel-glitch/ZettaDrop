@@ -2864,7 +2864,20 @@ if (data.ref_link) {
 
                     const crewContainer = document.getElementById('crew-container');
                     if(data.crew && data.crew.length > 0) {
-                        crewContainer.innerHTML = data.crew.map(name => `<div class='channel-row'><span>👤 ${name}</span><span style='color:#00ff88;'>+50 Pts</span></div>`).join('');
+            crewContainer.innerHTML = data.crew.map(name => `
+                <div class='channel-row'>
+                    <span class='crew-name'>
+                        <svg class='crew-avatar-icon' viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="7.5" r="4.2" fill="#FFB5D8"/>
+                            <path d="M4.2 20.5c.35-4.3 3.45-7 7.8-7s7.45 2.7 7.8 7c.04.55-.4 1-1 1H5.2c-.6 0-1.04-.45-1-1Z" fill="#A98BFF"/>
+                            <path d="M9.2 5.9c.7-1.1 1.65-1.65 2.8-1.65" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity=".85"/>
+                            <path d="M6.2 19.2c.9-2.4 2.7-3.8 5.2-4.1" fill="none" stroke="#E9D9FF" stroke-width="1.1" stroke-linecap="round" opacity=".8"/>
+                        </svg>
+                        ${name}
+                    </span>
+                    <span class='crew-points'>+50 Pts</span>
+                </div>
+                `).join('');                        
                     } else {
                         crewContainer.innerHTML = `<p id="no-crew-text" style="color: #555; font-size: 11px; margin: 5px 0;">${translations[currentLang].noCrew}</p>`;
                     }
