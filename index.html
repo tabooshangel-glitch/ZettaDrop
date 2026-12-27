@@ -263,7 +263,38 @@
 
         <!-- 💎 التبويب الثاني: لوحة المهام والشركات (Missions Tab) -->
         <div id="tasks-page" class="page">
-            <div id="mission-board-title" class="section-title" style="margin-top:0;">🛸 Quantum Mission Board</div>
+            <div class="section-title mission-board-heading" style="margin-top:0;">
+                <svg class="mission-board-icon" viewBox="0 0 48 48" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="missionGem" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="30%" stop-color="#62f3ff"/>
+                            <stop offset="65%" stop-color="#a16aff"/>
+                            <stop offset="100%" stop-color="#ff72d2"/>
+                        </linearGradient>
+                        <linearGradient id="missionCore" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#fff4ff"/>
+                            <stop offset="50%" stop-color="#b58aff"/>
+                            <stop offset="100%" stop-color="#42dfff"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M24 3L39 11L44 25L34 41L17 45L5 32L7 15Z"
+                          fill="url(#missionGem)" stroke="#eaffff" stroke-width="1.4"/>
+                    <path d="M24 3L24 19L7 15Z" fill="#ffffff" opacity=".75"/>
+                    <path d="M24 3L39 11L24 19Z" fill="#70eaff" opacity=".9"/>
+                    <path d="M7 15L24 19L17 45L5 32Z" fill="#6d8dff" opacity=".85"/>
+                    <path d="M39 11L44 25L24 19Z" fill="#ed8bff" opacity=".9"/>
+                    <path d="M24 19L44 25L34 41Z" fill="#a46aff" opacity=".9"/>
+                    <path d="M24 19L34 41L17 45Z" fill="url(#missionCore)"/>
+                    <path d="M17 22L24 15L31 22L24 31Z"
+                          fill="#ffffff" stroke="#eaffff" stroke-width="1"/>
+                    <path d="M24 17V29M18 23H30"
+                          stroke="#65eaff" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M12 12L15 15M34 7L36 10"
+                          stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <span id="mission-board-title">Cosmic Mission Board</span>
+            </div>
 
             <div class="platform-container">
 
@@ -2809,7 +2840,7 @@
             en: {
                 rank: "Galaxy Rank: Pioneer", totalEnergy: "TOTAL EARNED POINTS", corePoints: "Zetta Points",
                 refTitle: "Share & Multiply", refDesc: "Invite your crew to earn +50 Points per recruit!", copyBtn: "Copy", crewTitle: "Referral Crew", noCrew: "Your crew is currently empty.",
-                chanTitle: "Official Channels (+100 Pts Each)", join: "Join", missionTitle: "🛸 Quantum Mission Board",
+                chanTitle: "Official Channels (+100 Pts Each)", join: "Join", missionTitle: "Cosmic Mission Board",
                 withdrawTitle: "💳 Withdraw Station", withdrawDesc: "Minimum threshold required to bridge assets: <span style='color:#00ff88; font-weight:bold;'>10,000 Points</span> (≈ $0.10)",
                 placeholder: "Enter your Wallet Address", netPlaceholder: "Select Network Protocol",
                 doubleCheck: "⚠️ Double check your wallet address! Any error will result in permanent loss of assets.",
@@ -2820,7 +2851,7 @@
             ar: {
                 rank: "رتبة المجرة: رائد فضاء", totalEnergy: "إجمالي الطاقة المجمعة", corePoints: "نقاط أساسية",
                 refTitle: " ضاعف أرباحك بالإحالة", refDesc: "ادعُ طاقمك لربح +50 نقطة عن كل مجند جديد!", copyBtn: "نسخ", crewTitle: "طاقم الإحالة", noCrew: "طاقمك الحالي فارغ تماماً.",
-                chanTitle: "القنوات الرسمية (+100 نقطة لكل قناة)", join: "انضمام", missionTitle: "🛸 لوحة المهام الكمية",
+                chanTitle: "القنوات الرسمية (+100 نقطة لكل قناة)", join: "انضمام", missionTitle: "لوحة المهام الكونية",
                 withdrawTitle: "💳 محطة السحب", withdrawDesc: "الحد الأدنى المطلوب لسحب الأصول: <span style='color:#00ff88; font-weight:bold;'>10,000 نقطة</span> (≈ $0.10)",
                 placeholder: "أدخل عنوان محفظتك الرقمية", netPlaceholder: "اختر شبكة التحويل",
                 doubleCheck: "⚠️ تحقق جيداً من عنوان المحفظة! أي خطأ سيؤدي إلى فقدان أموالك للأبد دون إمكانية استعادتها.",
@@ -7362,7 +7393,7 @@ function toggleLanguage() {
     setText('crew-title', 'Referral Crew', 'فريق الإحالة');
     setText('no-crew-text', 'Your crew is currently empty.', 'فريقك فارغ حالياً');
 
-    setText('mission-board-title', '🛸 Quantum Mission Board', '🛸 لوحة المهام الكمية');
+    setText('mission-board-title', 'Cosmic Mission Board', 'لوحة المهام الكونية');
     setText('rewards-history-btn', '🎁 Rewards History', '🎁 سجل المكافآت');
 
     setText('rewards-title', '🎁 Rewards History', '🎁 سجل المكافآت');
