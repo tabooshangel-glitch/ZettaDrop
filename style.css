@@ -224,7 +224,16 @@ h2 {
 }
 
 .section-title:has(> .share-people),
-.section-title:has(> .crew-people),
+.section-title:has(> .crew-people) {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: start;
+    width: 100%;
+    max-width: 100%;
+    gap: 7px;
+}
+
 .section-title:has(> .official-megaphone) {
     display: inline-flex;
     align-items: center;
