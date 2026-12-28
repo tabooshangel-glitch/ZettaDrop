@@ -1639,18 +1639,30 @@
                     <span id="withdraw-title-text">Withdraw Station</span>
                 </div>
 
-                <p id="withdraw-desc" style="color: #a19bb0; font-size: 12px; margin-bottom: 15px;">Minimum threshold required to bridge assets: <span style='color:#00ff88; font-weight:bold;'>10,000 Points</span> (≈ $0.10)</p>
+                <p id="withdraw-desc" class="withdraw-desc">
+                    <span id="withdraw-desc-label">Minimum withdrawal:</span>
+                    <span id="withdraw-minimum-value">10,000 Points</span>
+                    <span id="withdraw-desc-suffix">(≈ $0.10)</span>
+                </p>
 
                 <input type="text" id="wallet-input" placeholder="Enter your Wallet Address" class="space-input">
 
-                <input
-                    type="number"
-                    id="withdraw-points"
-                    class="space-input"
-                    placeholder="Enter Points Amount (Minimum 10000)"
-                    min="10000"
-                    step="1"
-                >
+                <div class="withdraw-amount-row">
+                    <input
+                        type="number"
+                        id="withdraw-points"
+                        class="space-input withdraw-amount-input"
+                        placeholder="Enter Points Amount (Minimum 10000)"
+                        min="10000"
+                        step="1"
+                    >
+                    <button
+                        type="button"
+                        id="withdraw-max-btn"
+                        class="withdraw-max-btn"
+                        onclick="setMaxWithdrawAmount()"
+                    >MAX</button>
+                </div>
 
                 <select id="network-select" class="space-input space-select">
                     <option id="select-net-placeholder" value="" disabled selected>Select Network Protocol</option>
@@ -7304,6 +7316,25 @@ async function sendRewardToken(platform, type, isDouble, customPoints = 0) {
     }
 }
 
+        function setMaxWithdrawAmount() {
+            const pointsElement = document.getElementById('points');
+            const amountInput = document.getElementById('withdraw-points');
+
+            if (!pointsElement || !amountInput) return;
+
+            const balanceText = pointsElement.innerText.replace(/,/g, '').trim();
+            const balance = Number(balanceText);
+
+            if (!Number.isFinite(balance) || balance < 0) {
+                alert(currentLang === 'en'
+                    ? 'Could not load your current points balance. Please try again.'
+                    : 'تعذر تحميل رصيد نقاطك الحالي. يرجى المحاولة مجدداً.');
+                return;
+            }
+
+            amountInput.value = Math.floor(balance);
+        }
+
         async function submitWithdraw() {
             const addr = document.getElementById('wallet-input').value.trim();
             const network = document.getElementById('network-select').value;
@@ -7605,10 +7636,21 @@ function toggleLanguage() {
     );
     setText('spin-title-text', 'Lunar Fortune', 'الحظ القمري');
 
-    setText('withdraw-title-text', 'Withdraw Station', 'محطة السحب');    
-    setText('withdraw-desc',
-        'Minimum threshold required to bridge assets: 10,000 Points (≈ $0.10)',
-        'الحد الأدنى المطلوب: 10,000 نقطة (≈ $0.10)'
+    setText('withdraw-title-text', 'Withdraw Station', 'محطة السحب');
+
+    setText('withdraw-desc-label',
+        'Minimum withdrawal:',
+        'الحد الأدنى للسحب:'
+    );
+
+    setText('withdraw-minimum-value',
+        '10,000 Points',
+        '10,000 نقطة'
+    );
+
+    setText('withdraw-desc-suffix',
+        '(≈ $0.10)',
+        '(حوالي 0.10 دولار)'
     );
 
     document.getElementById('wallet-input').placeholder =

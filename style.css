@@ -398,6 +398,76 @@ h2 {
     width: 100%; background: rgba(10, 5, 20, 0.7); border: 1px solid rgba(0, 242, 254, 0.2);
     border-radius: 12px; padding: 14px; color: white; box-sizing: border-box; font-size: 13px; margin-bottom: 12px; outline: none;
 }
+
+/* ✨ WITHDRAWAL AMOUNT & MAX BUTTON */
+
+.withdraw-desc {
+    color: #a19bb0;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+#withdraw-minimum-value {
+    font-weight: 800;
+    background: linear-gradient(
+        90deg,
+        #FF8FCB,
+        #C99BFF,
+        #8C9DFF,
+        #75DFFF,
+        #8CFFD5,
+        #FFE08A,
+        #FF8FCB
+    );
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: withdrawMarshmallowFlow 7s linear infinite;
+    filter: drop-shadow(0 0 5px rgba(201, 155, 255, 0.3));
+}
+
+@keyframes withdrawMarshmallowFlow {
+    from { background-position: 0% 50%; }
+    to { background-position: 300% 50%; }
+}
+
+.withdraw-amount-row {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+}
+
+.withdraw-amount-input {
+    flex: 1;
+    min-width: 0;
+    margin-bottom: 12px;
+}
+
+.withdraw-max-btn {
+    flex: 0 0 62px;
+    height: 45px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(190, 130, 255, 0.55);
+    border-radius: 12px;
+    background: linear-gradient(135deg, #7928ca, #b388ff, #ff70d5);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.7px;
+    cursor: pointer;
+    box-shadow:
+        0 0 8px rgba(179, 136, 255, 0.4),
+        0 0 15px rgba(255, 112, 213, 0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.withdraw-max-btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 0 12px rgba(255, 112, 213, 0.55);
+}
+
 .space-select option { background: #140a26; color: white; }
 .copy-link-container { display: flex; gap: 8px; align-items: center; margin-bottom: 5px; }
 .ref-input { margin-bottom: 0 !important; text-overflow: ellipsis; font-size: 12px !important; background: rgba(0, 0, 0, 0.3) !important; border-color: rgba(179, 136, 255, 0.2) !important; }
