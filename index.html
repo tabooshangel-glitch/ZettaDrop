@@ -1616,8 +1616,29 @@
 
         <!-- 💳 التبويب الثالث: محطة السحب والمحفظة (Wallet Tab) -->
         <div id="wallet-page" class="page">
+
             <div class="space-card wallet-card">
-                <div id="withdraw-title" class="section-title" style="margin-top:0;">💳 Withdraw Station</div>
+                <div id="withdraw-title" class="section-title withdraw-heading" style="margin-top:0;">
+                    <svg class="withdraw-card-icon" viewBox="0 0 48 48" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="withdrawCardGem" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#ffffff"/>
+                                <stop offset="40%" stop-color="#8cefff"/>
+                                <stop offset="75%" stop-color="#8b5cff"/>
+                                <stop offset="100%" stop-color="#e58cff"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="5" y="10" width="38" height="28" rx="6"
+                              fill="url(#withdrawCardGem)" fill-opacity=".2"
+                              stroke="url(#withdrawCardGem)" stroke-width="2"/>
+                        <path d="M6 19H42" stroke="#8cefff" stroke-width="4"/>
+                        <rect x="11" y="27" width="10" height="4" rx="2" fill="#ffffff"/>
+                        <path d="M30 27H37" stroke="#bda5ff" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M30 32H35" stroke="#8cefff" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span id="withdraw-title-text">Withdraw Station</span>
+                </div>
+
                 <p id="withdraw-desc" style="color: #a19bb0; font-size: 12px; margin-bottom: 15px;">Minimum threshold required to bridge assets: <span style='color:#00ff88; font-weight:bold;'>10,000 Points</span> (≈ $0.10)</p>
 
                 <input type="text" id="wallet-input" placeholder="Enter your Wallet Address" class="space-input">
@@ -1637,14 +1658,51 @@
                     <option value="TRC20">TRON Network (USDT-TRC20)</option>
                     <option value="BEP20">BNB Smart Chain (USDT-BEP20)</option>
                 </select>
-                <p id="double-check-text" class="double-check-warning">⚠️ Double check your wallet address! Any error will result in permanent loss of assets.</p>
-                <p id="fee-text" class="fee-warning">⚠️ Note: Network transfer fees will be automatically deducted from your payout balance.</p>
+
+                <p class="double-check-warning">
+                    <svg class="withdraw-warning-icon" viewBox="0 0 48 48" aria-hidden="true">
+                        <path d="M24 4L45 41H3Z" fill="#ffb84d" fill-opacity=".16"
+                              stroke="#ffbd55" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M24 16V28" stroke="#fff0bd" stroke-width="3.5" stroke-linecap="round"/>
+                        <circle cx="24" cy="34" r="2" fill="#fff0bd"/>
+                    </svg>
+                    <span id="double-check-text">Double check your wallet address! Any error will result in permanent loss of assets.</span>
+                </p>
+
+                <p class="fee-warning">
+                    <svg class="withdraw-warning-icon fee-warning-icon" viewBox="0 0 48 48" aria-hidden="true">
+                        <path d="M24 4L45 41H3Z" fill="#ff6b9d" fill-opacity=".15"
+                              stroke="#ff79b5" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M24 16V28" stroke="#ffd9ec" stroke-width="3.5" stroke-linecap="round"/>
+                        <circle cx="24" cy="34" r="2" fill="#ffd9ec"/>
+                    </svg>
+                    <span id="fee-text">Note: Network transfer fees will be automatically deducted from your payout balance.</span>
+                </p>
 
                 <button id="bridge-btn-text" class="action-btn withdraw-btn" onclick="submitWithdraw()">Withdraw Now</button>
             </div>
 
-            <div id="history-title" class="section-title">📜 Withdrawal History</div>
-            <div class="space-card history-card" id="history-container"></div>
+            <div id="history-title" class="section-title withdrawal-history-heading">
+                <svg class="withdrawal-history-icon" viewBox="0 0 48 48" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="withdrawHistoryGem" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="45%" stop-color="#72efff"/>
+                            <stop offset="100%" stop-color="#a875ff"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M9 7H30L40 17V39H9Z" fill="url(#withdrawHistoryGem)"
+                          fill-opacity=".15" stroke="url(#withdrawHistoryGem)" stroke-width="2"/>
+                    <path d="M30 7V17H40" fill="none" stroke="#ffffff" stroke-width="2"/>
+                    <path d="M16 24H33M16 30H33M16 36H27" stroke="#9cefff"
+                          stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M5 15L8 18L13 12" fill="none" stroke="#d9aaff"
+                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span id="history-title-text">Withdrawal History</span>
+            </div>
+
+           <div class="space-card history-card" id="history-container"></div>
         </div>
                 <!-- 🎁 Rewards History Page -->
         <div id="rewards-page" class="page">
@@ -7547,7 +7605,7 @@ function toggleLanguage() {
     );
     setText('spin-title-text', 'Lunar Fortune', 'الحظ القمري');
 
-    setText('withdraw-title', '💳 Withdraw Station', '💳 محطة المحفظة');
+    setText('withdraw-title-text', 'Withdraw Station', 'محطة السحب');    
     setText('withdraw-desc',
         'Minimum threshold required to bridge assets: 10,000 Points (≈ $0.10)',
         'الحد الأدنى المطلوب: 10,000 نقطة (≈ $0.10)'
@@ -7559,18 +7617,18 @@ function toggleLanguage() {
     setText('select-net-placeholder', 'Select Network Protocol', 'اختر شبكة التحويل');
 
     setText('double-check-text',
-        '⚠️ Double check your wallet address! Any error will result in permanent loss of assets.',
-        '⚠️ تأكد جيداً من عنوان المحفظة قبل استخدامه.'
+        'Double check your wallet address! Any error will result in permanent loss of assets.',
+        'تأكد جيداً من عنوان المحفظة قبل استخدامه.'
     );
 
     setText('fee-text',
-        '⚠️ Note: Network transfer fees will be automatically deducted from your payout balance.',
-        '⚠️ قد تُطبّق رسوم شبكة على التحويل.'
+        'Note: Network transfer fees will be automatically deducted from your payout balance.',
+        'ملاحظة: سيتم خصم رسوم شبكة التحويل تلقائياً من رصيد السحب الخاص بك'
+
     );
 
     setText('bridge-btn-text', 'Withdraw Now', 'متابعة');
-    setText('history-title', '📜 Withdrawal History', '📜 سجل العمليات');
-
+    setText('history-title-text', 'Withdrawal History', 'سجل عمليات السحب');
     setText('tab-profile', '🪐 Profile', '🪐 البروفايل');
     setText('tab-missions', '💎 Missions', '💎 المهمات');
     setText('tab-spin', '🎰 Spin', '🎰 الحظ');
